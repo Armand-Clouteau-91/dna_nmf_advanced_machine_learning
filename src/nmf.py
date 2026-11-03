@@ -73,12 +73,16 @@ def normaliser(W, H):
 
 
 def nmf(X, K=None, perte='kl', n_iter_max=2000, tol=1e-6, graine=0,
-        W_init=None, H_init=None, W_fixe=None):
+        W_init=None, H_init=None, W_fixe=None, H_masque=None, W_figees=None, W_depart=None):
     """Apprend W et H par mises à jour multiplicatives alternées.
 
     tol : on s'arrête quand la perte baisse de moins de tol, en valeur relative.
           tol=None fait toutes les itérations.
     W_fixe : si donnée, W ne bouge pas et on n'apprend que H (attribution).
+    H_masque : matrice 0/1 de la taille de H. H part de 0 là où le masque vaut 0, et une
+          mise à jour multiplicative laisse ces zéros à 0.
+    W_figees : {colonne : profil}, ces colonnes de W ne bougent jamais.
+    W_depart : {colonne : profil}, ces colonnes partent de ce profil, puis restent libres.
 
     Renvoie un dictionnaire : W, H, pertes (une valeur par itération), n_iter.
     """
@@ -93,11 +97,21 @@ def nmf(X, K=None, perte='kl', n_iter_max=2000, tol=1e-6, graine=0,
     else:
         W, H = initialiser(X, K, graine)
 
+    figees = {k: np.asarray(p, float) / np.sum(p) for k, p in (W_figees or {}).items()}
+    for k, profil in (W_depart or {}).items():
+        W[:, k] = np.asarray(profil, float) / np.sum(profil) * W[:, k].sum()
+    for k, profil in figees.items():
+        W[:, k] = profil
+    if H_masque is not None:
+        H = H * np.asarray(H_masque, float)
+
     pertes = [f_perte(X, W, H)]
     for _ in range(n_iter_max):
         H = maj_H(X, W, H)
         if W_fixe is None:
             W = maj_W(X, W, H)
+            for k, profil in figees.items():
+                W[:, k] = profil
         pertes.append(f_perte(X, W, H))
         if tol is not None and pertes[-2] - pertes[-1] < tol * abs(pertes[-2]):
             break
@@ -114,9 +128,9 @@ def meilleure_nmf(X, K, n_init=5, graine=0, **options):
     return {**meilleur, 'essais': essais}
 
 
-def attribution(X, W, perte='kl', n_iter_max=5000, tol=1e-8):
+def attribution(X, W, perte='kl', n_iter_max=5000, tol=1e-8, H_masque=None):
     """W fixée, on n'apprend que H. Problème convexe : l'initialisation ne compte pas."""
-    return nmf(X, perte=perte, n_iter_max=n_iter_max, tol=tol, W_fixe=W)['H']
+    return nmf(X, perte=perte, n_iter_max=n_iter_max, tol=tol, W_fixe=W, H_masque=H_masque)['H']
 
 
 # --- L'évaluation -------------------------------------------------------------

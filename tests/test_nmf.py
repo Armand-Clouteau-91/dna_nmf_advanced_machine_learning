@@ -74,6 +74,48 @@ def test_attribution_suit_l_echelle():
     assert np.allclose(H_brut, H_reduit * 10, rtol=1e-3, atol=1e-2)
 
 
+def _masque(X, K=3):
+    rng = np.random.default_rng(1)
+    masque = np.ones((K, X.shape[1]))
+    masque[0] = rng.random(X.shape[1]) < 0.3
+    return masque
+
+
+def test_masque_garde_les_zeros_a_zero():
+    X, W, _ = donnees()
+    masque = _masque(X)
+    for perte in ['kl', 'ls']:
+        r = nmf(X, 3, perte=perte, n_iter_max=300, tol=None, H_masque=masque)
+        assert (r['H'][masque == 0] == 0).all(), 'une valeur masquée a bougé'
+        assert (r['H'][masque == 1] > 0).any(), 'les valeurs libres doivent vivre'
+    H = attribution(X, W, H_masque=masque)
+    assert (H[masque == 0] == 0).all(), 'une valeur masquée a bougé en attribution'
+
+
+def test_colonnes_figees_ne_bougent_pas():
+    X, W, _ = donnees()
+    profil = W[:, 1] / W[:, 1].sum()
+    r = nmf(X, 3, n_iter_max=100, tol=None, W_figees={1: W[:, 1]})
+    assert np.allclose(r['W'][:, 1], profil, atol=1e-12), 'la colonne figée a bougé'
+
+
+def test_colonne_de_depart_reste_libre():
+    X, W, _ = donnees()
+    profil = W[:, 1] / W[:, 1].sum()
+    tres_court = nmf(X, 3, n_iter_max=1, tol=None, W_depart={1: W[:, 1]})
+    long = nmf(X, 3, n_iter_max=200, tol=None, W_depart={1: W[:, 1]})
+    assert np.abs(long['W'][:, 1] - profil).max() > 1e-6, 'la colonne de départ doit pouvoir bouger'
+    assert tres_court['pertes'][1] < tres_court['pertes'][0]
+
+
+def test_perte_ne_remonte_pas_avec_contraintes():
+    X, W, _ = donnees()
+    for perte in ['kl', 'ls']:
+        pertes = nmf(X, 3, perte=perte, n_iter_max=200, tol=None, H_masque=_masque(X), W_figees={1: W[:, 1]})['pertes']
+        remontees = np.diff(pertes) / np.maximum(np.abs(pertes[:-1]), 1e-12)
+        assert remontees.max() <= TOLERANCE, f'la perte remonte : {remontees.max():.2e}'
+
+
 if __name__ == '__main__':
     tests = [(nom, f) for nom, f in list(globals().items()) if nom.startswith('test_')]
     echecs = 0
