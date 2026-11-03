@@ -19,6 +19,7 @@ Sur Google Colab : téléverser tout le dossier dans Google Drive, monter le Dri
 | `tests/` | `python tests/test_nmf.py` vérifie la NMF |
 | `notebooks/` | Un notebook par étape : 01 exploration, puis 02 NMF sur données simulées, 03 NMF sur TCGA… |
 | `figures/` | Les figures du rapport |
+| `resultats/` | Les résultats par graine des calculs longs |
 | `rapport/` | Le rapport |
 
 Le notebook 01 est livré déjà exécuté : tu peux lire les résultats sans rien lancer. Certaines de ses interprétations restent à corriger (liste dans `notes.md`).

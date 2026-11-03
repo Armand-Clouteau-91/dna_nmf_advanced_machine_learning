@@ -1,0 +1,4 @@
+regle,composante_trouvee,vraies_retrouvees,vraies_total,vraies_petites_total,vraies_petites_retrouvees,fausses,fausses_petites,composantes_significatives,cos_SBS4,cos_SBS4_reference,cos_rare,cos_rare_reference,ecart,ecart_reference,controle,rare,graine
+BH 5 %,True,0,0,0,0,0,0,2,0.21927105025837232,0.21927105025837232,0.9638618613067478,0.9638618613067478,0.4685857891774863,0.4685857891774863,tabac variable par plaque,SBS18,208
+BH 20 %,True,0,0,0,0,0,0,2,0.21927105025837232,0.21927105025837232,0.9638618613067478,0.9638618613067478,0.4685857891774863,0.4685857891774863,tabac variable par plaque,SBS18,208
+"p < 0,05",True,0,0,0,0,2,0,2,0.9666813407854438,0.21927105025837232,0.9683753117921701,0.9638618613067478,0.4509878618756954,0.4685857891774863,tabac variable par plaque,SBS18,208

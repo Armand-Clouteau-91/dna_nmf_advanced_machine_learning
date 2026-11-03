@@ -1,5 +1,7 @@
 """Repérer une composante liée aux plaques de séquençage et les plaques touchées.
 
+detecter_plaques() est la procédure du notebook 02b, detecter_plaques_queue() celle du 02c.
+
 La détection ne reçoit aucune information sur la forme de l'artefact : elle ne regarde que
 le lien entre les expositions et les plaques. Procédure décidée dans notes.md :
 Kruskal-Wallis par composante, puis Mann-Whitney par plaque, avec des permutations
@@ -137,6 +139,66 @@ def detecter_plaques(E, plaques, types, n_perm=10_000, alpha=0.05, graine=0, pro
     table = tables[k]
     touchees = sorted(table.loc[table['q'] <= alpha, 'plaque'].unique())
     return dict(composantes=composantes, composante=k, plaques=table, touchees=touchees, plaques_par_composante=nombres)
+
+
+def _queue_plaques(v, strates, n_perm, percentile):
+    """Une ligne par couple (type, plaque) : la plaque a-t-elle trop de tumeurs très chargées ?
+
+    Très chargée : au-dessus du percentile de la part de la composante dans le même type de cancer.
+    Une plaque touchée en partie reste surtout normale, ce qu'un test sur les rangs voit mal.
+    """
+    lignes = []
+    for s in strates:
+        valeurs = v[s['lignes']]
+        chargee = (valeurs > np.percentile(valeurs, percentile)).astype(float)
+        observe = chargee @ s['G']
+        permute = chargee[s['perms']] @ s['G']
+        p = (1 + (permute >= observe).sum(axis=0)) / (n_perm + 1)
+        for etiquette, taille, nombre, valeur in zip(s['etiquettes'], s['G'].sum(axis=0), observe, p):
+            lignes.append(dict(type=s['type'], plaque=etiquette, taille=int(taille), chargees=int(nombre), p=valeur))
+    return pd.DataFrame(lignes)
+
+
+REGLES_OUVERTURE = {
+    'BH 5 %': lambda t: t['q'] <= 0.05,
+    'BH 20 %': lambda t: t['q'] <= 0.20,
+    'p < 0,05': lambda t: t['p'] < 0.05,
+}
+
+
+def detecter_plaques_queue(E, plaques, types, n_perm=10_000, alpha=0.05, percentile=90, graine=0):
+    """Détection du dernier tour : plus grand z, puis test de la queue haute par plaque.
+
+    Toujours sur les proportions. La composante candidate est celle dont le z de Kruskal-Wallis
+    est le plus grand parmi les significatives (Benjamini-Hochberg sur les K composantes).
+
+    Renvoie un dictionnaire : composantes, composante (ou None), plaques (p et q par couple
+    (type, plaque)) et ouvertures (plaques déclarées touchées, pour chaque règle).
+    """
+    E = np.asarray(E, float)
+    plaques, types = np.asarray(plaques), np.asarray(types)
+    v = E / np.maximum(E.sum(axis=0), 1e-12)
+    strates = _strates(plaques, types, n_perm, np.random.default_rng(graine))
+
+    lignes = []
+    for k in range(E.shape[0]):
+        observe, permute = _kruskal_stratifie(v[k], strates, n_perm)
+        lignes.append(dict(composante=k, H=observe,
+                           z=(observe - permute.mean()) / max(permute.std(), 1e-12),
+                           p=(1 + (permute >= observe).sum()) / (n_perm + 1)))
+    composantes = pd.DataFrame(lignes)
+    composantes['q'] = benjamini_hochberg(composantes['p'])
+
+    significatives = composantes[composantes['q'] <= alpha]
+    if significatives.empty:
+        return dict(composantes=composantes, composante=None, plaques=None,
+                    ouvertures={nom: [] for nom in REGLES_OUVERTURE})
+
+    k = int(significatives.loc[significatives['z'].idxmax(), 'composante'])
+    table = _queue_plaques(v[k], strates, n_perm, percentile)
+    table['q'] = benjamini_hochberg(table['p'])
+    ouvertures = {nom: sorted(table.loc[regle(table), 'plaque'].unique()) for nom, regle in REGLES_OUVERTURE.items()}
+    return dict(composantes=composantes, composante=k, plaques=table, ouvertures=ouvertures)
 
 
 def masque_plaques(plaques, touchees, k, K):

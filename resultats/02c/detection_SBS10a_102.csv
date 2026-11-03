@@ -1,0 +1,4 @@
+regle,cos_candidate_SBS45,composante_trouvee,vraies_retrouvees,vraies_total,vraies_petites_total,vraies_petites_retrouvees,fausses,fausses_petites,composantes_significatives,rare,graine
+BH 5 %,0.15453510653148977,True,1,5,0,0,0,0,3,SBS10a,102
+BH 20 %,0.15453510653148977,True,2,5,0,0,0,0,3,SBS10a,102
+"p < 0,05",0.15453510653148977,True,2,5,0,0,1,0,3,SBS10a,102

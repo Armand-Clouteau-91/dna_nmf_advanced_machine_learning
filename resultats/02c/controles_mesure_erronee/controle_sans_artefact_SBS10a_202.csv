@@ -1,0 +1,4 @@
+regle,composante_trouvee,vraies_retrouvees,vraies_total,vraies_petites_total,vraies_petites_retrouvees,fausses,fausses_petites,composantes_significatives,cos_SBS4,cos_SBS4_reference,cos_rare,cos_rare_reference,ecart,ecart_reference,controle,rare,graine
+BH 5 %,True,0,0,0,0,0,0,2,0.277485752364442,0.277485752364442,0.9998821330774154,0.9998821330774154,0.48911465752086,0.48911465752086,sans artefact,SBS10a,202
+BH 20 %,True,0,0,0,0,0,0,2,0.277485752364442,0.277485752364442,0.9998821330774154,0.9998821330774154,0.48911465752086,0.48911465752086,sans artefact,SBS10a,202
+"p < 0,05",True,0,0,0,0,1,0,2,0.9871206739789187,0.277485752364442,0.9998506121560018,0.9998821330774154,0.16993342448884313,0.48911465752086,sans artefact,SBS10a,202
