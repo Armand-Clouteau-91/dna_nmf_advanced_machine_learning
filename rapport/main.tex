@@ -374,8 +374,8 @@ both fixed before any result), never from \sbs{45} itself.
 
 \subsection{Choosing $K$ and judging the result}
 \label{sec:choiceK}
-Three criteria are compared on simulations where the true $K$ is known, before any use on real
-tumours: the Bayesian information criterion computed on the raw counts with the Poisson likelihood
+Four criteria are compared on simulations where the true $K$ is known, before any use on real
+tumours: the elbow of the error curve, as a naive reference; the Bayesian information criterion computed on the raw counts with the Poisson likelihood
 and $K(95+n)$ free parameters; a five-fold cross-validation in which each fold hides 20\% of the
 entries of $\X$ by giving them a zero weight, then predicts them by $[\Sig\E]_{ij}$; and the stability of the signatures
 across bootstrap samples and initialisations. On simulated data, signatures are compared with the
@@ -449,10 +449,9 @@ bootstrap stability of free NMF recovered it every time, the elbow in 17, cross-
 therefore keep stability and cross-validation for real data, validated here only for $K$ between 6 and
 10. The BIC, which selects too few components, is dropped, and the elbow, which depends on its grid,
 remains a naive reference, as planned.
-On simulations where $K = 8$ is true, the masked variant at $K = 6$ recovers \sbs{4} as often as at
-$K = 8$, on simulations where the candidate is the artefact (14 of 18 at $K = 6$, 12 of 17 at $K = 8$,
-cosine at least 0.95), while losing other signatures, so a good \sbs{4} profile does not justify the
-choice of $K$. Stability across initialisations, applied to the masked variant, still recovered $K = 8$
+On simulations where $K = 8$ is true and the candidate is the artefact, the masked variant at $K = 6$
+recovers \sbs{4} as often as at $K = 8$ (14 of 18 at $K = 6$, 12 of 17 at $K = 8$, cosine at least 0.95)
+while losing other signatures, so a good \sbs{4} profile does not justify the choice of $K$. Stability across initialisations, applied to the masked variant, still recovered $K = 8$
 in 17 of 20 simulations.
 
 % ===========================================================================
