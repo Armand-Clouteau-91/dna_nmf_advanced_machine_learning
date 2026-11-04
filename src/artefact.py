@@ -1,6 +1,7 @@
 """Repérer une composante liée aux plaques de séquençage et les plaques touchées.
 
-detecter_plaques() est la procédure du notebook 02b, detecter_plaques_queue() celle du 02c.
+detecter_plaques() est la procédure du notebook 02b, detecter_plaques_queue() celle du 02c,
+detecter_sequentiel() celle du 04.
 
 La détection ne reçoit aucune information sur la forme de l'artefact : elle ne regarde que
 le lien entre les expositions et les plaques. Procédure décidée dans notes.md :
@@ -199,6 +200,75 @@ def detecter_plaques_queue(E, plaques, types, n_perm=10_000, alpha=0.05, percent
     table['q'] = benjamini_hochberg(table['p'])
     ouvertures = {nom: sorted(table.loc[regle(table), 'plaque'].unique()) for nom, regle in REGLES_OUVERTURE.items()}
     return dict(composantes=composantes, composante=k, plaques=table, ouvertures=ouvertures)
+
+
+def _couples(table, alpha):
+    """Les couples (type, plaque) significatifs d'une table de tests par plaque."""
+    return set(zip(*[table.loc[table['q'] <= alpha, c] for c in ('type', 'plaque')]))
+
+
+def detecter_sequentiel(E, plaques, types, masquees=(), n_perm=10_000, alpha=0.05, graine=0, garde_fou=False):
+    """Un tour du masque séquentiel (notebook 04) : la meilleure candidate parmi les colonnes pas encore masquées.
+
+    Les parts sont calculées sans les colonnes masquées : les parts somment à 1, donc une colonne
+    d'artefact gardée dans le calcul ferait paraître les autres causes élevées sur les plaques propres.
+    masquees : colonnes déjà masquées, ni testées ni comptées dans les parts.
+    garde_fou : écarte les composantes qui sont l'écho d'une autre (voir la boucle plus bas).
+
+    Renvoie un dictionnaire : composantes (K-W par colonne testée), plaques_par_composante, composante
+    (ou None), touchees, plaques (table de la candidate), ecartees ({colonne écartée : colonne dont elle est l'écho}).
+    """
+    E = np.asarray(E, float)
+    plaques, types = np.asarray(plaques), np.asarray(types)
+    libres = [k for k in range(E.shape[0]) if k not in set(masquees)]
+    v = np.zeros_like(E)
+    v[libres] = E[libres] / np.maximum(E[libres].sum(axis=0), 1e-12)
+    strates = _strates(plaques, types, n_perm, np.random.default_rng(graine))
+
+    lignes = []
+    for k in libres:
+        observe, permute = _kruskal_stratifie(v[k], strates, n_perm)
+        lignes.append(dict(composante=k, H=observe, z=(observe - permute.mean()) / max(permute.std(), 1e-12),
+                           p=(1 + (permute >= observe).sum()) / (n_perm + 1)))
+    composantes = pd.DataFrame(lignes)
+    composantes['q'] = benjamini_hochberg(composantes['p'])
+    z = dict(zip(composantes['composante'], composantes['z']))
+
+    tables, nombres = {}, {}
+    for k in libres:
+        table = _mann_whitney_plaques(v[k], strates, n_perm)
+        table['q'] = benjamini_hochberg(table['p'])
+        tables[k] = table
+        nombres[k] = int(table.loc[table['q'] <= alpha, 'plaque'].nunique())
+
+    significatives = [int(k) for k, q in zip(composantes['composante'], composantes['q']) if q <= alpha and nombres[int(k)] > 0]
+    significatives.sort(key=lambda k: (nombres[k], z[k]), reverse=True)  # du meilleur au moins bon
+
+    # j est l'écho de i si sa part est plus basse sur au moins la moitié des plaques élevées de i.
+    # Si chacune est l'écho de l'autre, seule la moins bien classée est écartée.
+    ecartees = {}
+    if garde_fou:
+        hautes = {k: _couples(tables[k], alpha) for k in significatives}
+        basses = {}
+        for k in significatives:
+            table = _mann_whitney_plaques(-v[k], strates, n_perm)
+            table['q'] = benjamini_hochberg(table['p'])
+            basses[k] = _couples(table, alpha)
+        echo = lambda j, i: len(basses[j] & hautes[i]) >= len(hautes[i]) / 2
+        for rang, j in enumerate(significatives):
+            for i in significatives:
+                if i != j and echo(j, i) and not (echo(i, j) and significatives.index(i) > rang):
+                    ecartees[j] = i
+                    break
+
+    eligibles = [k for k in significatives if k not in ecartees]
+    resultat = dict(composantes=composantes, plaques_par_composante=nombres, ecartees=ecartees,
+                    significatives=significatives, composante=None, touchees=[], plaques=None)
+    if eligibles:
+        k = eligibles[0]
+        table = tables[k]
+        resultat.update(composante=k, plaques=table, touchees=sorted(table.loc[table['q'] <= alpha, 'plaque'].unique()))
+    return resultat
 
 
 def masque_plaques(plaques, touchees, k, K):

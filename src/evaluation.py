@@ -1,7 +1,8 @@
 """La NMF en deux temps et sa comparaison à la bonne réponse, sur données simulées."""
 import numpy as np
+from scipy.optimize import linear_sum_assignment
 
-from artefact import detecter_plaques, detecter_plaques_queue, masque_plaques
+from artefact import detecter_plaques, detecter_plaques_queue, detecter_sequentiel, masque_plaques
 from nmf import apparier, attribution, meilleure_nmf
 from preparation import plafonner
 from signatures import cosine_matrix
@@ -257,6 +258,13 @@ def verifier_appariement(sim, synthetique, K=8, seuil=1000, n_init=30, graine=0,
     return lignes
 
 
+def _apparier_complet(S, S_vrai):
+    """Comme apparier(), mais marche aussi avec moins de composantes que de signatures. Renvoie {signature : colonne}."""
+    C = cosine_matrix(S_vrai.values, S)
+    lignes, colonnes = linear_sum_assignment(-C)
+    return {S_vrai.columns[i]: int(k) for i, k in zip(lignes, colonnes)}
+
+
 def apparier_presentes(S, E, sim):
     """Apparie S aux seules signatures qui ont des mutations simulées, et compare les proportions.
 
@@ -267,12 +275,15 @@ def apparier_presentes(S, E, sim):
     """
     S_vrai, E_vrai = sim['S_vrai'], sim['E_vrai']
     presentes = [s for s in S_vrai.columns if E_vrai.loc[s].sum() > 0]
-    ordre, cosinus = apparier(S, S_vrai[presentes])
-    reste = [k for k in range(S.shape[1]) if k not in ordre]
-    E_range = E[list(ordre) + reste]
+    colonne = _apparier_complet(S, S_vrai[presentes])
+    C = cosine_matrix(S_vrai[presentes].values, S)
+    # Moins de composantes que de signatures : une signature sans composante garde son meilleur cosinus
+    cosinus = {s: C[i, colonne[s]] if s in colonne else C[i].max() for i, s in enumerate(presentes)}
+    reste = [k for k in range(S.shape[1]) if k not in colonne.values()]
+    E_range = np.vstack([E[colonne[s]] if s in colonne else np.zeros(E.shape[1]) for s in presentes] + [E[k] for k in reste])
     E_vrai_range = np.vstack([E_vrai.loc[presentes].values, np.zeros((len(reste), E.shape[1]))])
-    noms = {**dict(zip(ordre, presentes)), **{k: 'en trop' for k in reste}}
-    return dict(zip(presentes, cosinus)), erreurs_E(E_range, E_vrai_range)['ecart_proportions'], noms
+    noms = {**{k: s for s, k in colonne.items()}, **{k: 'en trop' for k in reste}}
+    return cosinus, erreurs_E(E_range, E_vrai_range)['ecart_proportions'], noms
 
 
 def controle_dernier_tour(sim, synthetique, K=8, seuil=1000, n_init=30, graine=0, n_perm=10_000):
@@ -307,3 +318,80 @@ def controle_dernier_tour(sim, synthetique, K=8, seuil=1000, n_init=30, graine=0
                            cos_moyen=float(np.mean(list(cos.values()))), cos_moyen_reference=float(np.mean(list(cos_ref.values()))),
                            ecart=ecart, ecart_reference=ecart_ref))
     return lignes
+
+
+def lire_colonne(W, k, sim):
+    """Ce que contient la colonne k au moment où on la masque, d'après les signatures présentes.
+
+    Mesurée à ce moment-là : une colonne libre peut ensuite reprendre la cause masquée.
+    Renvoie apparie, plus_proche, cos_plus_proche, cos_SBS45 et vraie_cause : la colonne est appariée à une
+    signature qui n'est pas un artefact, ou la plus proche n'en est pas un, à au moins 0,8.
+    """
+    S_vrai, E_vrai = sim['S_vrai'], sim['E_vrai']
+    presentes = [s for s in S_vrai.columns if E_vrai.loc[s].sum() > 0]
+    apparie = {c: s for s, c in _apparier_complet(W, S_vrai[presentes]).items()}.get(k, 'en trop')
+    cos = cosine_matrix(W[:, [k]], S_vrai[presentes].values)[0]
+    proche = presentes[int(cos.argmax())]
+    artefacts = set(sim['artefacts'])
+    vraie = (apparie != 'en trop' and apparie not in artefacts) or (proche not in artefacts and cos.max() >= 0.8)
+    cos_45 = float(cosine_matrix(W[:, [k]], S_vrai[[ARTEFACT]].values)[0, 0])
+    return dict(apparie=apparie, plus_proche=proche, cos_plus_proche=float(cos.max()), cos_SBS45=cos_45, vraie_cause=bool(vraie))
+
+
+def masque_sequentiel(X, X_plaf, plaques, types, passage1, sim=None, n_init=30, graine=0, n_perm=10_000,
+                      garde_fou=False, max_tours=3):
+    """Le masque séquentiel du notebook 04 : un masque par tour, jusqu'à ce que plus rien ne soit significatif.
+
+    passage1 : la NMF libre (W, H). X, X_plaf : DataFrames des comptes bruts et plafonnés.
+    sim : si donnée, chaque tour note ce que contient la colonne masquée.
+    Renvoie un dictionnaire : W, E (temps 2 sur les comptes bruts), H_masque, masquees et tours (une ligne par tour).
+    """
+    K = passage1['W'].shape[1]
+    masque = np.ones((K, len(plaques)))
+    resultat, masquees, tours = passage1, [], []
+    for tour in range(1, max_tours + 1):
+        det = detecter_sequentiel(resultat['H'], plaques, types, masquees, n_perm=n_perm, graine=graine, garde_fou=garde_fou)
+        ligne = dict(tour=tour, composante=det['composante'], plaques=det['touchees'], significatives=det['significatives'],
+                     ecartees=det['ecartees'])
+        k = det['composante']
+        if k is None:
+            tours.append(ligne)
+            break
+        if sim is not None:
+            ligne.update(lire_colonne(resultat['W'], k, sim))
+        tours.append(ligne)
+        masque[k] = np.isin(plaques, det['touchees']).astype(float)
+        masquees.append(k)
+        depart = {j: resultat['W'][:, j].copy() for j in masquees}
+        resultat = meilleure_nmf(X_plaf.values, K, n_init=n_init, graine=graine, H_masque=masque, W_depart=depart)
+    E = attribution(X.values, resultat['W'], H_masque=masque)
+    return dict(W=resultat['W'], E=E, H_masque=masque, masquees=masquees, tours=tours)
+
+
+def mesurer_masque(sim, S, E, seuil_forme=0.9):
+    """Les indicateurs du notebook 04 : une solution contre la bonne réponse, avec un ou deux artefacts.
+
+    La masse d'artefact hors plaques compte la colonne appariée et toute colonne à au moins seuil_forme
+    de l'artefact : un artefact coupé en deux n'échappe pas à la mesure. masse_apparie_* est celle du 02c.
+    """
+    cos, ecart, _ = apparier_presentes(S, E, sim)
+    S_vrai, plaques = sim['S_vrai'], sim['info']['plaque'].values.astype(str)
+    presentes = list(cos)
+    colonne = _apparier_complet(S, S_vrai[presentes])
+    ligne = {f'cos_{s}': c for s, c in cos.items()}
+    ligne.update(ecart_proportions=ecart, cos_moyen=float(np.mean(list(cos.values()))))
+    total = E.sum()
+    masse = masse_apparie = 0.0
+    for artefact, ses_plaques in sim['artefacts'].items():
+        if artefact not in presentes:
+            continue
+        hors = ~np.isin(plaques, ses_plaques)
+        forme = cosine_matrix(S, S_vrai[[artefact]].values)[:, 0] >= seuil_forme
+        if artefact in colonne:
+            forme[colonne[artefact]] = True
+        ligne[f'colonnes_forme_{artefact}'] = int(forme.sum())
+        ligne[f'masse_{artefact}'] = float(E[forme][:, hors].sum() / total)
+        masse += ligne[f'masse_{artefact}']
+        masse_apparie += float(E[colonne[artefact], hors].sum() / total) if artefact in colonne else 0.0
+    ligne.update(masse_hors_plaques=masse, masse_apparie_hors_plaques=masse_apparie)
+    return ligne
