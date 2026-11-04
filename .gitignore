@@ -2,3 +2,6 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .DS_Store
+rapport/rapport_overleaf.zip
+rapport/main.pdf
+rapport/main.bbl
