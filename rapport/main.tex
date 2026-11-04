@@ -92,7 +92,7 @@
       \emph{signature}. Recovering these signatures from mutation counts is an unsupervised,
       non-negative factorisation problem. We implement non-negative matrix factorisation (NMF) with the
       Kullback--Leibler loss, which is the maximum-likelihood estimator under a Poisson model of the
-      counts, and apply it to 9,493 tumour exomes from The Cancer Genome Atlas. A simulation study shows
+      counts, and apply it to 1,344 tumour exomes (lung cancers and melanomas) from The Cancer Genome Atlas. A simulation study shows
       that a laboratory artefact present in 5\% of tumours, whose pattern resembles the tobacco
       signature, is enough to distort the recovered tobacco signature, and that constraining the
       artefact to the preparation plates where it occurred removes the distortion when those plates are
@@ -377,8 +377,8 @@ both fixed before any result), never from \sbs{45} itself.
 \label{sec:choiceK}
 Three criteria are compared on simulations where the true $K$ is known, before any use on real
 tumours: the Bayesian information criterion computed on the raw counts with the Poisson likelihood
-and $K(95+n)$ free parameters; a cross-validation in which 10\% of the entries of $\X$ are hidden by
-giving them a zero weight, then predicted by $[\Sig\E]_{ij}$; and the stability of the signatures
+and $K(95+n)$ free parameters; a five-fold cross-validation in which each fold hides 20\% of the
+entries of $\X$ by giving them a zero weight, then predicts them by $[\Sig\E]_{ij}$; and the stability of the signatures
 across bootstrap samples and initialisations. On simulated data, signatures are compared with the
 truth by cosine similarity after optimal matching of components. On real tumours, where no truth
 exists, four external judges are used: stability, similarity to COSMIC, whether the tobacco exposure
@@ -400,47 +400,61 @@ proportions drawn from Dirichlet distributions. The artefact is placed on 73 tum
 the five affected plates of the real data, where it touches between 11\% and 52\% of the tumours
 of a plate. Counts are then drawn from the Poisson model. The rare signature defines two scenarios:
 \sbs{10a} in scenario~A (cosine at most 0.20 with the seven others) and \sbs{18} in scenario~B
-(0.69 with \sbs{4}). Every fit uses $K = 8$, the KL loss, a cap of $c = 1{,}000$ and 30
+(0.69 with \sbs{4}). Unless stated otherwise, fits use $K = 8$, the KL loss, a cap of $c = 1{,}000$ and 30
 initialisations. Signatures are scored by their cosine with the truth after optimal matching;
 exposures by the share of mutations misassigned in a tumour, averaged over tumours. The
-implementation matches scikit-learn to $10^{-15}$ after one iteration, and the KL loss outperformed
-the squared loss, which lost \sbs{13} in scenario~B (cosine 0.02).
+implementation matches scikit-learn to about $10^{-15}$ after one iteration, and in a first version of
+the simulation, with the artefact on a single plate, the KL loss outperformed the squared loss, which
+lost \sbs{13} in scenario~B (cosine 0.02).
 
 \paragraph{A 5\% artefact distorts the tobacco signature.}
 Without the artefact, free NMF recovers \sbs{4} with a cosine of 0.987 (A) and 0.971 (B). With it,
 the cosine falls to 0.78 in both scenarios (\cref{fig:simulation}, top row). The artefact component
 does not stay on its plates: in tumours outside the affected plates, it absorbs about 7\% of all
 mutations of the cohort, at the expense of tobacco. A low loss does not reveal
-the problem: in a first version of the simulation, the fitted factorisation reached a lower loss than
-the true one (56,242 against 58,073), because NMF also fits the Poisson noise.
+the problem: in that first version (scenario~A), the fitted factorisation reached a lower loss (56,242)
+than the true signatures with their fitted exposures (58,073) and than the true signatures and
+exposures (61,851).
 
 \paragraph{The mask works; detection is the weak link.}
 With the true plates, the mask restores \sbs{4} (0.987 and 0.969), keeps the rare signature intact
 (1.000 and 0.969) and gives the lowest exposure error (0.17 and 0.23, against 0.27 and 0.30 for free
 NMF). Excluding the artefact tumours and fitting $K-1$ components also restores tobacco in
-scenario~A, but degrades the rare signature in scenario~B (0.77). With the plates detected by the
-procedure of \cref{sec:masking}, the mask helps on average (\sbs{4} at 0.93 in both scenarios) but
-not always: \sbs{4} exceeds 0.95 in only 6 of 10 simulations per scenario. Detection explains the
-gap: the artefact component is designated in 5 (A) and 9 (B) of 10 simulations, and only 2.4 and 2.5
-of the 5 affected plates are found, with 0.2 and 0.3 false plates. This variant was selected among
-the candidates by a decision rule written before the runs, but the selection is fragile: paired differences
-have large standard errors, and the rule only monitored \sbs{4} and the rare signature, while this
+scenario~A (0.985), less so in scenario~B (0.890), and degrades the rare signature in scenario~B
+(0.77). With the plates detected by the procedure of \cref{sec:masking}, and the artefact column
+starting from the literature-based profile, the mask improves \sbs{4} on average (from 0.78 to 0.93 in
+both scenarios) but not always: \sbs{4} exceeds 0.95 in only 6 of 10 simulations per scenario. The
+rare signature falls in scenario~B (from 0.950 to 0.905, a gap the decision rule does not count as
+clear), and the exposure error barely changes in A (0.265 to 0.262) while improving in B (0.303 to
+0.248). Detection is the most likely explanation of the gap to the oracle, although this was not
+tested directly: the artefact component is designated in 5 (A) and 9 (B) of 10 simulations (8 and 8,
+then 7 and 10, on other seeds), and only 2.4 and 2.5 of the 5 affected plates are found, with 0.2 and
+0.3 false plates. This variant was selected among the candidates by a decision rule written before the
+runs, but the selection is fragile: the rule did not rank every variant and had to be interpreted
+(another reading selects a different variant), paired differences have large standard errors, and the
+rule only monitored \sbs{4} and the rare signature, while this
 variant loses \sbs{2} in scenario~A (mean cosine 0.77).
 
 \paragraph{False alarms.}
 Testing shares rather than raw exposures is essential: in cohorts without any artefact, tests on raw
-exposures declared 3.0 (A) and 3.4 (B) affected plates on average, against none with shares. The
-selected procedure still raised an alarm in 10\% of artefact-free cohorts, and in 40\% when the
-tobacco share varied between plates, as real biology may. Most alarms were harmless, but in 3 of 40
-control runs the mask fell on a real cause, and the exposure error then rose to 0.42--0.47.
+exposures declared 3.0 (A) and 3.4 (B) affected plates on average, against none with shares. In a
+later run on other seeds, the selected procedure raised an alarm in 10\% of artefact-free cohorts, and
+in 40\% when the tobacco share varied between plates, as real biology may. Of these 10 alarms in 40
+control runs, 7 fell on a superfluous component and did not noticeably raise the exposure error, but in
+the other 3 the mask fell on a real cause, and the error then rose to 0.42--0.47.
 
 \paragraph{Choosing $K$.}
-Over 20 simulations where the true $K$ is known, stability recovered it every time, the elbow in 17,
-cross-validation in 11 of 19 (mean error $-0.4$) and the BIC in none of 6 (mean error $-1.8$). We
-therefore keep stability and cross-validation for real data, and treat the BIC and the elbow as
-references only.
-\todo{Add the result of notebook 03e: on simulations where the true $K$ is 8, does the masked variant
-at $K = 6$ also give a high \sbs{4}, and does the stability rule recover $K = 8$?}
+Over 20 simulations where the true $K$ is known (8 with the artefact, 7 without, 10 of each), the
+bootstrap stability of free NMF recovered it every time, the elbow in 17, cross-validation in 11 of 20
+(19 within one, mean error $-0.4$) and the BIC in none of 20 (6 within one, mean error $-1.8$). We
+therefore keep stability and cross-validation for real data, validated here only for $K$ between 6 and
+10. The BIC, which selects too few components, is dropped, and the elbow, which depends on its grid,
+remains a naive reference, as planned.
+On simulations where $K = 8$ is true, the masked variant at $K = 6$ recovers \sbs{4} as often as at
+$K = 8$, on simulations where the candidate is the artefact (14 of 18 at $K = 6$, 12 of 17 at $K = 8$,
+cosine at least 0.95), while losing other signatures, so a good \sbs{4} profile does not justify the
+choice of $K$. Stability across initialisations, applied to the masked variant, still recovered $K = 8$
+in 17 of 20 simulations.
 
 % ===========================================================================
 \section{Results on TCGA tumours}
