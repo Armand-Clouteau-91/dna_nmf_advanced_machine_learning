@@ -7,3 +7,4 @@
 
 Orange numbers come from exploratory scripts and must be reproduced in notebook 01 before submission.
 - `data/sim_02c_variants.csv`: per-simulation results of notebook 02c (four variants), copied from `resultats/02c/variantes_*.csv`; used for Figure 3.
+- `data/tcga_tobacco_profiles.csv`: three columns of the masked variant on TCGA, for Figure 4, written by `figures/export_tcga_profiles.py` from `../resultats/03b/solutions/` (this script needs the whole project; the others do not).

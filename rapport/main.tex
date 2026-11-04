@@ -1,7 +1,6 @@
 % ===========================================================================
 %  Advanced Machine Learning (MSc DSBA) -- individual project report
-%  Draft of 3 November 2026: Introduction, Background, Data and Methods written;
-%  Experiments, Results and Discussion are placeholders.
+%  Draft of 4 November 2026: all sections written except the Discussion, a placeholder.
 %  Compile with pdfLaTeX + BibTeX (Overleaf default).
 % ===========================================================================
 \documentclass[10pt,twocolumn]{article}
@@ -459,9 +458,94 @@ in 17 of 20 simulations.
 % ===========================================================================
 \section{Results on TCGA tumours}
 \label{sec:results}
-\todo{Notebook 03b: choice of $K$, baselines (mean profile, $k$-means), three variants side by side,
-the four judges. Figure: recovered signatures next to their closest COSMIC match. Table: smoking
-AUC with confidence intervals, against the baseline ``total mutations + histology''.}
+% ---- Figure 4: the tobacco signature on real tumours -----------------------
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_tcga_tobacco.pdf}
+\caption{Tobacco in the masked variant on real tumours, lowest-loss solutions. Left: the COSMIC
+signature and the column found at $K = 6$. Right: at $K = 7$, part of the C$>$A block moves from the
+tobacco column to a second free column resembling the artefact. Same vertical scale in all panels.}
+\label{fig:tobacco}
+\end{figure*}
+
+% ---- Table 1: variants side by side ----------------------------------------
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Cosine with} & & \\
+\cmidrule(lr){3-5}
+Variant & $K$ & \sbs{7a} & \sbs{4} & \sbs{45} & Stab. & $\Delta$AUC \\
+\midrule
+Free NMF  & 6 & 0.974 & 0.798$^\dagger$ & 0.991 & 0.360 & $-$0.011 \\
+          & 7 & 0.974 & 0.798$^\dagger$ & 0.991 & 0.499 & $-$0.011 \\
+          & 8 & 0.974 & 0.757$^\dagger$ & 0.942 & 0.012 & $-$0.007 \\
+\addlinespace[2pt]
+Mask      & 6 & 0.974 & \textbf{0.984} & 0.990 & 0.999 & $-$0.001 \\
+          & 7 & 0.974 & 0.791$^\dagger$ & 0.984 & 0.284 & $-$0.009 \\
+          & 8 & 0.974 & 0.807 & 0.982 & 0.377 & $+$0.004 \\
+\addlinespace[2pt]
+Exclusion & 6 & 0.974 & 0.816$^\dagger$ & 0.995 & 0.996 & $-$0.010 \\
+          & 7 & 0.974 & 0.814$^\dagger$ & 0.994 & 0.998 & $-$0.011 \\
+          & 8 & 0.974 & 0.811$^\dagger$ & 0.994 & 0.534 & $-$0.011 \\
+\bottomrule
+\end{tabular}
+\caption{The three variants on real tumours (exclusion fits $K-1$ components). Cosine: closest column
+of the lowest-loss solution; $^\dagger$this column is closer to \sbs{45} than to \sbs{4}. Stab.: least
+stable component, across initialisations. $\Delta$AUC: smoking AUC against total mutations + histology.}
+\label{tab:tcga}
+\end{table}
+
+\paragraph{Choice of $K$.}
+We fit the 1,344 tumours of \cref{sec:data} with the KL loss and a cap of 1,000. The two criteria kept
+from simulation disagree: cross-validation selects $K = 6$ (0.6280, against 0.6296 at $K = 5$) and
+bootstrap stability $K = 8$ (0.96). As planned in that case, we compare $K = 6$, 7 and 8. As references,
+the BIC gives 5 and the elbow 4 or 7, depending on its grid.
+
+\paragraph{What does not depend on the method.}
+Naive baselines already find ultraviolet light: the mean melanoma catalogue is closest to \sbs{7a}
+(0.91). They miss tobacco: the mean lung catalogues are closest to the flat \sbs{40a} (0.83 and 0.85).
+NMF recovers \sbs{7a} at 0.974 in every fit (\cref{tab:tcga}) and, in the free and masked variants,
+APOBEC as one column (0.987--0.988 with a mixture of \sbs{2} and \sbs{13}). On free NMF, the cap
+matters little (cosines at least 0.945 between caps of 500, 1,000 and 2,000). The automatic detection
+designates the \sbs{45}-like component at all three $K$ (0.99, 0.99, 0.94) and always opens plates A196,
+A197 and A19A, plus two others. This is a consistency check, not independent evidence, since these
+plates were first noticed through their resemblance to \sbs{45}.
+
+\paragraph{The tobacco signature depends on the method.}
+The family analysis of this paragraph was decided after the results and is exploratory. Only the mask
+at $K = 6$ gives a column close to \sbs{4} (0.984, and 0.975 with its look-alike \sbs{100}). All other
+fits stay between 0.757 and 0.816, and in 7 of 9 the closest column is itself artefact-like.
+$k$-means centroids reach 0.91--0.92 but isolate no signature. At $K = 7$ and 8, the lowest-loss masked
+solution cuts the C$>$A of lung tumours in two (\cref{fig:tobacco}): a tobacco piece (0.757 and 0.807)
+and a free column close to \sbs{45} (0.964 and 0.937). At $K = 7$, this column holds 46,768 melanoma
+mutations, 44,746 of them on opened plates, and 50,838 lung mutations spread across plates. In lung
+tumours, the two pieces add up to a profile at 0.977 and 0.983 with \sbs{4}, which is partly expected
+since the mutations are the same. Yet this cut is not what most runs find: 29 of 30 initialisations at
+$K = 7$ and 25 of 30 at $K = 8$ keep an \sbs{4} column, at a loss 0.83\% and 0.65\% above the best one.
+
+\paragraph{The smoking judge does not separate the variants.}
+On 73 never-smokers against 797 smokers and former smokers, no exposure beats total mutations +
+histology (AUC 0.820, 95\% CI [0.755, 0.878]): the differences range from $-0.011$ to $+0.004$, and
+all their intervals contain 0. These intervals ignore the uncertainty of NMF and the refitting of the regression. The share of C$>$A + histology is
+lower (0.763, difference $-0.057$ [$-0.112$, $-0.008$]). As planned, this judge reads the column closest
+to \sbs{4}, hence artefact-like columns in 7 of 9 fits. In an exploratory rereading that sets them aside,
+the tobacco share in adenocarcinomas separates smokers from never-smokers (0.536 against 0.140 for the
+mask at $K = 6$, 0.476 against 0.153 for free NMF), still without an AUC gain.
+
+\paragraph{The $K$ we present.}
+This choice was also made after the results. We wrote a stability rule from the course~\citep{dubois2026nmf}:
+the largest $K$ from 6 to 8 whose components all reach a median cosine of 0.8, both across initialisations
+and in bootstrap, and a range if none does. The stabilities across initialisations were already known, so
+the rule is not blind. For the mask, it gives $K = 6$ (minimum 0.999 and 0.987), against 0.284 and 0.689 at
+$K = 7$, and 0.377 and 0.752 at $K = 8$. Free NMF designates no $K$: it stays above 0.96 in bootstrap but
+falls to 0.360, 0.499 and 0.012 across initialisations. We therefore present $K = 6$ for the masked
+variant according to this rule, with $K = 7$--8 and $K = 5$ as sensitivity analyses. The \sbs{4} profile is
+present in most initialisations of this variant, but the lowest-loss solution at $K = 7$ and 8 cuts it in
+two. Two limits apply: the bootstrap keeps the mask fixed, so the uncertainty of detection is not counted,
+and $K = 5$ merges \sbs{6} with the flat component (\sbs{6} falls from 0.962 to 0.838). Stable does not mean
+true: on simulations where $K = 8$ is true, $K = 6$ also passes this threshold across initialisations in 17
+of 20 runs. We do not claim that six causes exist, and we name no winning variant.
 
 % ===========================================================================
 \section{Discussion and limitations}
@@ -469,7 +553,9 @@ AUC with confidence intervals, against the baseline ``total mutations + histolog
 \todo{Main limitation already known: the mask corrects the artefact when the right component is
 designated, but designating it automatically is unreliable in simulation, and no reliable correction
 exists yet for an unknown artefact. Also: overlap between TCGA and PCAWG patients; non-identifiability;
-link to layer 2 (detecting a cause missing from the catalogue).}
+link to layer 2 (detecting a cause missing from the catalogue). Moved here from Section 6: the two
+families of solutions are almost never reproduced on simulation (1 case of 34), so they remain unexplained;
+a weak, diffuse artefact in lung tumours is not excluded; plate 1632 is a probable false alarm.}
 
 % ===========================================================================
 \renewcommand{\bibfont}{\footnotesize}

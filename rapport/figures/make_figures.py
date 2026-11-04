@@ -176,8 +176,34 @@ def fig_simulation():
     plt.close(fig)
 
 
+def fig_tcga_tobacco():
+    """Tobacco in the masked variant on real tumours: one column at K = 6, two pieces at K = 7.
+
+    Data: data/tcga_tobacco_profiles.csv, written by figures/export_tcga_profiles.py.
+    """
+    P = pd.read_csv(ROOT / "data" / "tcga_tobacco_profiles.csv", index_col=0).loc[ORDER]
+    rows = [  # one panel each, left column then right column
+        (C["SBS4"].values, "COSMIC SBS4", "tobacco smoking"),
+        (P["tobacco_K6"].values, "K = 6, tobacco column", None),
+        (P["tobacco_K7"].values, "K = 7, tobacco piece", None),
+        (P["second_K7"].values, "K = 7, second free column", None),
+    ]
+    ymax = max(v.max() for v, _, _ in rows) * 100 * 1.08
+    fig, axes = plt.subplots(2, 2, figsize=(7.0, 1.75), sharey=True, gridspec_kw=dict(
+        hspace=0.42, wspace=0.05, top=0.72, bottom=0.02, left=0.055, right=0.995))
+    for ax, (v, title, note) in zip(axes.T.ravel(), rows):
+        cosines = f"cos SBS4 {cosine(v, C['SBS4'].values):.2f}, SBS45 {cosine(v, C['SBS45'].values):.2f}"
+        top = ax in axes[0]
+        profile_axis(ax, v, title=title, note=note or cosines, ymax=ymax, show_classes=top)
+    fig.text(0.003, 0.37, "share of mutations", rotation=90, ha="left", va="center", fontsize=6.5,
+             color=MUTED)
+    fig.savefig(HERE / "fig_tcga_tobacco.pdf", bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_simulation()
+    fig_tcga_tobacco()
     cos = fig_signatures()
     # Pieces of Figure 1. The tumour profile is an illustrative mixture, not a real tumour.
     mix = 0.5 * C["SBS4"] + 0.3 * C["SBS5"] + 0.2 * C["SBS1"]
