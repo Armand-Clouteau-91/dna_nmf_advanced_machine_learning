@@ -16,9 +16,10 @@
 \usepackage{microtype}
 \linespread{1.03}
 \raggedbottom
-\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
 
 % ---- Maths, tables, figures
 \usepackage{amsmath,amssymb,bm}
@@ -52,6 +53,8 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
+\definecolor{decl}{HTML}{B3261E}
+\definecolor{declbg}{HTML}{FDF0EF}
 
 % ---- Notation
 \newcommand{\X}{\bm{X}}
@@ -100,7 +103,27 @@
       of the time, and a sequential version that masks every plate-linked component repairs the tobacco
       signature but does not know when to stop, masking a real cause in almost every run.
     \end{minipage}\end{center}
-    \vspace{1.2em}
+    \vspace{0.8em}
+    \begin{center}\begin{minipage}{0.86\textwidth}
+      \setlength{\fboxsep}{6pt}%
+      \colorbox{declbg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\footnotesize\color{decl}%
+      \textbf{\sffamily Declaration on the use of AI.} The subject, the research question and the
+      design of this study are my own, and grew out of a personal interest in biology and in working on
+      health. I chose the topic, found and read the literature, decided what to test and in what order,
+      and wrote down every decision rule before the corresponding run. I used a large language model
+      (Claude) as an assistant, and I declare the following uses. \textbf{Research (maths and code):}
+      yes --- it wrote parts of the code to my specification (data preparation, the permutation tests,
+      the implementation of the multiplicative updates and of the selection criteria, the figures),
+      corrected errors in code I had written, and helped me cut ideas that were too costly to carry out.
+      \textbf{Analysis of the results:} yes --- it helped me read outputs I could not yet interpret on
+      my own, and I used it to challenge or confirm methodological choices as they came up; the
+      conclusions, and the decision to report the failures below, are mine. \textbf{Rephrasing the
+      report:} yes --- the English prose was drafted and rewritten with its help, in the form of a
+      research article. Every figure and number comes from the code in the repository, and the full
+      decision journal is in \texttt{notes.md} there.\\[2pt]
+      \textbf{\sffamily Code.} \url{https://github.com/Armand-Clouteau-91/dna_nmf_advanced_machine_learning}}}
+    \end{minipage}\end{center}
+    \vspace{1.0em}
   \end{@twocolumnfalse}
 ]
 
@@ -186,14 +209,18 @@ equally well. A low loss is therefore no proof that the signatures are right. Se
 pattern in the data is biological: errors introduced in the laboratory also produce reproducible
 patterns, and some of them resemble real causes.
 
-This project studies both difficulties on public data. We implement Kullback--Leibler NMF from
-scratch as Poisson maximum likelihood, with a two-stage fit that learns the signatures under a weight
-and the exposures on the raw counts (\cref{sec:methods}). On simulated cohorts with known ground truth,
-we show that an artefact carried by 5\% of tumours lowers the recovered tobacco signature from about
-0.98 to about 0.80, and that constraining the artefact to the laboratory plates where it occurred
-restores it when those plates are known (\cref{sec:simulation}). We then apply the three resulting
-variants to lung cancers and melanomas from The Cancer Genome Atlas (TCGA), judged against information
-the model never sees: smoking status and laboratory batches (\cref{sec:results}).
+These two difficulties meet in one place. A known sequencing artefact, produced by oxidation during
+sample preparation, has almost the same shape as the tobacco signature. Our question is therefore:
+\emph{can an unsupervised factorisation still read tobacco correctly when a laboratory artefact
+imitates it, and can the artefact be removed using only information the model does not see?} The idea
+we test is that an artefact, unlike a biological process, must follow the laboratory: it can only be
+present in tumours prepared in the batches where it occurred. We implement Kullback--Leibler NMF from
+scratch as Poisson maximum likelihood (\cref{sec:methods}), show on simulated cohorts that a 5\%
+artefact lowers the recovered tobacco signature from about 0.98 to 0.80 and that the constraint
+restores it when the batches are known (\cref{sec:simulation}), and apply three variants to lung
+cancers and melanomas from The Cancer Genome Atlas (\cref{sec:results}). The constraint helps, but
+making it automatic failed in three successive attempts, which we report in \cref{sec:failures}
+because the way it failed is itself the main finding.
 
 % ---- Figure 2: three reference signatures (single column) -----------------
 \begin{figure}[t]
@@ -206,29 +233,28 @@ resembles \sbs{4} because both are dominated by C$>$A changes.}
 \end{figure}
 
 % ===========================================================================
-\section{Biological background}
+\section{Background and data}
 \label{sec:background}
 
 \paragraph{From a tumour to 96 counts.}
-To find the mutations of a tumour, its DNA and the DNA of a normal sample of the same patient, usually
-blood, are sequenced and compared (\cref{fig:pipeline}). Differences shared by both were inherited;
-those present only in the tumour are \emph{somatic}. Our data come from \emph{exome} sequencing, which
-reads only the protein-coding 1--2\% of the genome: cheaper, so many tumours exist, but few mutations
-each. We keep single-base substitutions. Since the two DNA strands are complementary, every
-substitution can be written from the C or T of the pair, which leaves six classes: C$>$A, C$>$G, C$>$T,
-T$>$A, T$>$C and T$>$G. Most processes are also sensitive to the neighbouring bases, so each
-substitution carries the base before and the base after it --- a C turned into a T between a T and an A
-is written T[C$>$T]A. This gives $6\times4\times4 = 96$ categories, and counting a tumour's mutations in
-each one produces its \emph{mutational catalogue}, a vector of 96 non-negative integers.
+To find the mutations of a tumour, its DNA and that of a normal sample from the same patient are
+sequenced and compared (\cref{fig:pipeline}); differences present only in the tumour are
+\emph{somatic}. Our data come from \emph{exome} sequencing, which reads only the protein-coding
+1--2\% of the genome: cheaper, so many tumours exist, but few mutations each. We keep single-base
+substitutions. As the two DNA strands are complementary, each can be written from the C or T of the
+pair, leaving six classes, and since most processes also depend on the neighbouring bases, each
+substitution carries the base before and after it --- a C turned into a T between a T and an A is
+written T[C$>$T]A. That gives $6\times4\times4 = 96$ categories, and counting a tumour's mutations in
+each produces its \emph{mutational catalogue}, a vector of 96 non-negative integers.
 
 \paragraph{Processes leave signatures.}
 Each process has its own probabilities over the 96 categories (\cref{fig:signatures}). Ultraviolet
-light mostly produces C$>$T changes next to another pyrimidine, the signature \sbs{7a} of the COSMIC
-catalogue, which dominates melanomas; chemicals in tobacco smoke bind to guanine and mostly produce
-C$>$A changes (\sbs{4}), frequent in lung cancers of smokers~\citep{alexandrov2016tobacco}. When
+light mostly produces C$>$T changes next to another pyrimidine --- signature \sbs{7a} of the COSMIC
+catalogue, which dominates melanomas --- while chemicals in tobacco smoke bind to guanine and produce
+mostly C$>$A changes (\sbs{4}), frequent in lung cancers of smokers~\citep{alexandrov2016tobacco}. When
 several processes act on one tumour, its expected catalogue is the sum of their signatures, each
-weighted by the number of mutations that process caused. This additive, non-negative structure is
-exactly the assumption behind NMF.
+weighted by the number of mutations that process caused: the additive, non-negative structure NMF
+assumes.
 
 \paragraph{Not every mutation is real.}
 Some reported mutations are made in the laboratory. While DNA is cut into fragments during library
@@ -236,53 +262,31 @@ preparation, oxidation turns some guanines into 8-oxoguanine, which the sequence
 C$>$A change~\citep{costello2013artifacts}, with a preferred sequence context~\citep{stewart2018comment}.
 The pattern is reproducible enough to be catalogued in COSMIC as a probable artefact (\sbs{45}), and it
 resembles the tobacco signature (cosine 0.85, \cref{fig:signatures}). Samples are prepared in batches on
-one plate, so such an artefact should concentrate on a few plates. That link to the laboratory, rather
-than to the biology of the tumour, is what we exploit in \cref{sec:masking}.
+one plate, so such an artefact should concentrate on a few plates --- a link to the laboratory rather
+than to the tumour, which is what we exploit in \cref{sec:masking}.
 
 
-% ===========================================================================
-\section{Data}
-\label{sec:data}
-
-\paragraph{Sources.}
+\paragraph{Data.}
 We use the mutation catalogues released with the latest COSMIC study~\citep{alexandrov2020repertoire}:
-9,493 TCGA exomes from 32 cancer types (median 83 mutations per tumour) and, for replication, 2,780
-whole genomes from the PCAWG consortium (median 5,260). Signatures are compared with the COSMIC
-catalogue, version~3.6, in its exome-normalised form, since the frequency of each sequence context
-differs between exomes and whole genomes. Smoking status, available for 884 lung tumours, comes from
-cBioPortal~\citep{cerami2012cbioportal}.
-
-\paragraph{Preparation.}
-We never modify the source files; all four steps are applied in code. The 512 tumours labelled as
-lymphoma (DLBC) come from the hospitals of the TCGA low-grade glioma study, according to the site code
-in their identifier, and are relabelled; the 31 other labels are consistent. When a patient has several
-samples we keep the primary tumour, since keeping the most mutated one would favour hypermutated
-recurrences (9,455 left). Tumours with fewer than 20 mutations carry almost no information on
-signatures and are dropped, which costs 0.40\% of all mutations and leaves 8,459. Finally, the
-preparation plate and the sequencing centre are read from each identifier; they are never given to the
-model and serve only to check its output. All experiments use lung adenocarcinomas (516), lung squamous
-cell carcinomas (421) and melanomas (407), 1,344 tumours, because their main causes are known and
-partly measurable.
+9,493 TCGA exomes from 32 cancer types, median 83 mutations per tumour. Signatures are later compared
+with COSMIC v3.6 in its exome-normalised form, since context frequencies differ between exomes and
+whole genomes; smoking status for 884 lung tumours comes from cBioPortal~\citep{cerami2012cbioportal}.
+Preparation never modifies the source files and is detailed in \cref{app:data}: we correct one
+mislabelled cancer type, keep one sample per patient and drop tumours with fewer than 20 mutations,
+which costs 0.40\% of all mutations and leaves 8,459. The preparation plate and the sequencing centre
+are read from each identifier; they are never given to the model and serve only to check its output.
+All experiments use lung adenocarcinomas (516), lung squamous cell carcinomas (421) and melanomas
+(407), \textbf{1,344 tumours}, because their main causes are known and partly measurable.
 
 \paragraph{Two properties that shape the method.}
-First, counts are small and very unequal. The median tumour in this cohort has 342 mutations spread
-over 96 categories, while the most mutated 5\% carry 29.8\% of all of them; without care, a few tumours
-would decide the signatures. Second, the data contain a probable artefact: 73 of the 1,344 tumours, 65
-of them melanomas, have at least 50 mutations and a catalogue within cosine 0.9 of \sbs{45}. Across
-TCGA, all 114 such tumours come from one sequencing centre, and the 65 melanomas sit on 3 of the 16
-melanoma plates (29, 24 and 12 tumours), a concentration that none of 2,000 random permutations of the
-plate labels reaches.
+Counts are small and very unequal: the median tumour has 342 mutations over 96 categories, while the
+most mutated 5\% carry 29.8\% of them, so without care a few tumours would decide the signatures. And
+the artefact really is there: 73 of the 1,344 tumours, 65 of them melanomas, have at least 50 mutations
+and a catalogue within cosine 0.9 of \sbs{45}. Across TCGA all 114 such tumours come from one sequencing
+centre, and the 65 melanomas sit on 3 of the 16 melanoma plates (29, 24 and 12 tumours), a
+concentration that none of 2,000 random permutations of the plate labels reaches.
 
 % ---- Figure 3: simulation results -----------------------------------------
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_simulation.pdf}
-\caption{Four ways of handling the artefact (10 simulations per scenario, one point each, bar = mean).
-Scenario A hides an easy rare signature (\sbs{10a}), B one close to tobacco (\sbs{18}). The mask with
-the true plates is an oracle, not a usable method: it shows what the mask achieves when detection is
-perfect.}
-\label{fig:simulation}
-\end{figure*}
 
 % ===========================================================================
 \section{Methods}
@@ -294,11 +298,11 @@ Let $\X \in \mathbb{N}^{96\times n}$ hold the catalogues of $n$ tumours in its c
   \X \approx \Sig\E, \qquad \Sig \in \R_+^{96\times K},\ \ \E \in \R_+^{K\times n},
 \end{equation}
 where each column of $\Sig$ is a signature, a probability distribution over the 96 categories, and
-$E_{kj}$ is the number of mutations that process $k$ caused in tumour $j$. Since $\X$ holds counts,
-we model each entry as an independent Poisson variable, $X_{ij} \sim \mathrm{Poisson}([\Sig\E]_{ij})$.
-Its variance equals its mean, which matches counts better than the constant variance implied by
-the squared loss. The negative log-likelihood is then, up to a term that does not depend on
-$(\Sig,\E)$, the generalised Kullback--Leibler divergence
+$E_{kj}$ is the number of mutations process $k$ caused in tumour $j$. Since $\X$ holds counts we model
+each entry as independent Poisson, $X_{ij} \sim \mathrm{Poisson}([\Sig\E]_{ij})$, whose variance equals
+its mean --- a better match for counts than the constant variance implied by the squared loss. Up to a
+term independent of $(\Sig,\E)$, the negative log-likelihood is then the generalised
+Kullback--Leibler divergence
 \begin{equation}
   \KL(\X\,\|\,\Sig\E) = \sum_{i,j} X_{ij}\log\frac{X_{ij}}{[\Sig\E]_{ij}} - X_{ij} + [\Sig\E]_{ij},
   \label{eq:kl}
@@ -310,124 +314,96 @@ We minimise it with the multiplicative updates of Lee and Seung~\citep{lee2001al
   \qquad
   \Sig \leftarrow \Sig \odot \frac{\left(\X \oslash \Sig\E\right)\E^{\top}}{\mathbf{1}\,\E^{\top}},
 \end{equation}
-where $\odot$, $\oslash$ and the fraction bar act entry by entry and $\mathbf{1}$ is a matrix of ones.
-After each step the columns of $\Sig$ are rescaled to sum to one, and $\E$ accordingly; the loss never
-increases. The problem is not convex, so we run 30 random initialisations and never judge a solution by
-its loss alone (\cref{sec:choiceK}).
+where $\odot$, $\oslash$ and the fraction bar act entry by entry. After each step the columns of
+$\Sig$ are rescaled to sum to one, and $\E$ accordingly; the loss never increases. The problem is not
+convex, so we run 30 random initialisations and never judge a solution by its loss alone.
 
 \subsection{Two stages and weight capping}
 \label{sec:twostage}
-In~\eqref{eq:kl}, a tumour weighs in proportion to its number of mutations $n_j$, so a few
-hypermutated tumours would dominate the signatures. In the first stage, we therefore scale each
-column by $q_j = \min(1, c/n_j)$, which caps every tumour at $c$ mutations while keeping its
-proportions. Because the divergence is homogeneous, $\KL(qx\,\|\,qy) = q\,\KL(x\,\|\,y)$, fitting the
-capped matrix is the same as fitting the raw matrix with a weight $q_j$ on tumour $j$: this is the
-column-weighted NMF of the course~\citep{dubois2026nmf}. Stage~1 keeps only the signatures
-$\hat\Sig$. In stage~2, $\hat\Sig$ is fixed and the exposures are re-estimated on the raw counts,
+In~\eqref{eq:kl} a tumour weighs in proportion to its number of mutations $n_j$, so a few hypermutated
+tumours would dominate. Stage~1 therefore scales each column by $q_j = \min(1, c/n_j)$, capping every
+tumour at $c$ mutations while keeping its proportions; because the divergence is homogeneous,
+$\KL(qx\,\|\,qy) = q\,\KL(x\,\|\,y)$, this is exactly column-weighted NMF with weight
+$q_j$~\citep{dubois2026nmf}, and only the signatures $\hat\Sig$ are kept. In stage~2, $\hat\Sig$ is
+fixed and the exposures re-estimated on the raw counts,
 \begin{equation}
   \hat\E = \arg\min_{\E \ge 0} \KL(\X\,\|\,\hat\Sig\E),
 \end{equation}
-a convex problem with a unique solution in practice. The cap $c$ has no theoretical value: it is a
-hyperparameter, like $K$, chosen on simulations ($c = 1{,}000$; 187 tumours of the cohort are capped,
-which takes the share of mutations held by the most mutated 5\% from 29.8\% to 11.4\%).
+a convex problem. The cap $c$ has no theoretical value: like $K$, it is a hyperparameter chosen on
+simulations ($c = 1{,}000$, which caps 187 tumours; cosines between the signatures obtained with
+$c = 500$, 1,000 and 2,000 stay above 0.945).
 
 \subsection{Constraining an artefact to its plates}
 \label{sec:masking}
 An artefact arises during preparation, so it can only be present in tumours prepared on affected
-plates. We encode this with a mask on the exposures: for the artefact component $a$, $E_{aj}$ is
-fixed to zero for every tumour $j$ outside the affected plates and is free elsewhere. With
-multiplicative updates, an entry initialised at zero stays at zero, so the constraint costs nothing
-to implement. The component can then learn its shape only from tumours where it may exist, and can
-no longer absorb tobacco mutations from tumours on clean plates.
+plates. We encode this as a mask on the exposures: for the artefact component $a$, $E_{aj}$ is fixed to
+zero for every tumour $j$ outside the affected plates and free elsewhere. With multiplicative updates
+an entry initialised at zero stays at zero, so the constraint is free to implement. The component then
+learns its shape only from tumours where it may exist, and can no longer absorb tobacco mutations from
+tumours on clean plates.
 
-The affected plates must be detected without the catalogue. After a first unconstrained fit, we take
-the share of each component in each tumour and test whether it differs between plates (Kruskal--Wallis);
-for the component selected, a one-sided Mann--Whitney test compares each plate with the other plates of
-the same cancer type. Benjamini--Hochberg~\citep{benjamini1995fdr} controls the false discovery rate at
-5\% at both steps. All $p$-values come from stratified permutation --- plate labels are shuffled only
-among tumours of the same cancer type, 10,000 times --- so that differences between cancer types are not
-mistaken for plate effects. Testing shares rather than raw exposures matters, because some plates simply
-hold more mutated tumours. The masked column is initialised with a profile built from the published
-description of 8-oxoguanine damage (90\% C$>$A, peaking at C[C$>$A]G, both fixed before any result), never
-from \sbs{45} itself.
+The affected plates must be detected without the catalogue. After a first unconstrained fit we take the
+share of each component in each tumour, test whether it differs between plates, and then test each plate
+of the selected component against the other plates of the same cancer type; all $p$-values come from
+permutations stratified by cancer type, with Benjamini--Hochberg~\citep{benjamini1995fdr} control at 5\%
+(\cref{app:detect}). Two choices matter. Testing shares rather than raw exposures avoids flagging plates
+that simply hold more mutated tumours. And the masked column is initialised with a profile built from the
+published description of 8-oxoguanine damage (90\% C$>$A, peaking at C[C$>$A]G, both fixed before any
+result), never from \sbs{45} itself, so the catalogue never enters the fit.
 
 \subsection{Choosing $K$ and judging the result}
 \label{sec:choiceK}
-Four criteria are compared on simulations where the true $K$ is known, before any use on real
-tumours: the elbow of the error curve, as a naive reference; the Bayesian information criterion computed on the raw counts with the Poisson likelihood
-and $K(95+n)$ free parameters; a five-fold cross-validation in which each fold hides 20\% of the
-entries of $\X$ by giving them a zero weight, then predicts them by $[\Sig\E]_{ij}$; and the stability of the signatures
-across bootstrap samples and initialisations. On simulated data, signatures are compared with the
-truth by cosine similarity after optimal matching of components. On real tumours, where no truth
-exists, four external judges are used: stability, similarity to COSMIC, whether the tobacco exposure
-separates smokers from never-smokers once histology is accounted for, and whether the candidate
-artefact concentrates on the plates found during exploration.
+Four criteria are compared on simulations where the true $K$ is known, before any use on real tumours:
+the elbow of the error curve as a naive reference, the Bayesian information criterion under the Poisson
+likelihood, a five-fold cross-validation that hides 20\% of the entries of $\X$ by giving them a zero
+weight and predicts them by $[\Sig\E]_{ij}$ --- itself a weighted NMF, so the same machinery serves ---
+and the stability of the signatures across bootstrap samples and initialisations (\cref{app:K}). On
+simulated data signatures are scored by cosine with the truth after optimal matching. On real tumours,
+where no truth exists, four external judges are used instead: stability, similarity to COSMIC, whether
+the tobacco exposure separates smokers from never-smokers once histology is accounted for, and whether
+the candidate artefact concentrates on the plates found during exploration.
 
 % ===========================================================================
-\section{Experiments on simulated data}
+\section{Does the method work when we know the answer?}
 \label{sec:simulation}
+Before touching real tumours we built cohorts whose causes we chose ourselves: 1,344 simulated tumours
+with the real cancer types, plate labels and mutation counts, eight known signatures, and the artefact
+placed on the same five plates it occupies in the data, where it touches 11\% to 52\% of a plate.
+Counts are drawn from the Poisson model, and two scenarios differ only in a rare signature, easy in A
+(\sbs{10a}) or close to tobacco in B (\sbs{18}). \cref{app:sim} gives the full design. Our
+implementation matches scikit-learn to about $10^{-15}$ after one iteration.
 
 
-\paragraph{Design.}
-Each simulated cohort copies the real one: 1,344 tumours with their real cancer types and plate
-labels, and a number of mutations drawn from the real counts of the same plate. The truth contains
-eight signatures from COSMIC: \sbs{1}, \sbs{2}, \sbs{4}, \sbs{5}, \sbs{7a}, \sbs{13}, a rare signature
-carried by 30 tumours (half of them hypermutated), and the artefact \sbs{45}, with mixing proportions
-drawn from Dirichlet distributions. The artefact is placed on 73 tumours reproducing the five affected
-plates of the real data, where it touches 11\% to 52\% of a plate; counts are then drawn from the
-Poisson model. The rare signature defines two scenarios: \sbs{10a} in A (cosine at most 0.20 with the
-seven others) and \sbs{18} in B (0.69 with \sbs{4}). Unless stated otherwise, fits use $K = 8$, the KL
-loss, $c = 1{,}000$ and 30 initialisations. Signatures are scored by their cosine with the truth after
-optimal matching, exposures by the share of mutations misassigned in a tumour. Our implementation
-matches scikit-learn to about $10^{-15}$ after one iteration, and an earlier version of the simulation
-confirmed that the KL loss beats the squared loss, which lost \sbs{13} entirely in B (cosine 0.02).
 
 \paragraph{A 5\% artefact distorts the tobacco signature.}
-Without the artefact, free NMF recovers \sbs{4} with a cosine of 0.987 (A) and 0.971 (B). With it,
-the cosine falls to 0.78 in both scenarios (\cref{fig:simulation}, top row). The artefact component
-does not stay on its plates: in tumours outside the affected plates, it absorbs about 7\% of all
-mutations of the cohort, at the expense of tobacco. A low loss does not reveal
-the problem: in that first version (scenario~A), the fitted factorisation reached a lower loss (56,242)
-than the true signatures with their fitted exposures (58,073) and than the true signatures and
-exposures (61,851).
+Without the artefact, free NMF recovers \sbs{4} with a cosine of 0.987 (A) and 0.971 (B); with it the
+cosine falls to 0.78 in both scenarios (\cref{fig:simulation}). The artefact component does not stay on
+its plates: outside the affected plates it absorbs about 7\% of all mutations of the cohort, at the
+expense of tobacco. The loss gives no warning --- in scenario~A the fitted factorisation reached a lower
+loss (56,242) than the true signatures with fitted exposures (58,073), and lower than the truth itself
+(61,851), so the model fits the data better by being wrong about the biology.
 
 \paragraph{The mask works; detection is the weak link.}
-With the true plates, the mask restores \sbs{4} (0.987 and 0.969), keeps the rare signature intact
+Given the true plates, the mask restores \sbs{4} (0.987 and 0.969), keeps the rare signature intact
 (1.000 and 0.969) and gives the lowest exposure error (0.17 and 0.23, against 0.27 and 0.30 for free
-NMF). Excluding the artefact tumours and fitting $K-1$ components also restores tobacco in
-scenario~A (0.985), less so in scenario~B (0.890), and degrades the rare signature in scenario~B
-(0.77). With the plates detected by the procedure of \cref{sec:masking}, and the artefact column
-starting from the literature-based profile, the mask improves \sbs{4} on average (from 0.78 to 0.93 in
-both scenarios) but not always: \sbs{4} exceeds 0.95 in only 6 of 10 simulations per scenario. The
-rare signature falls in scenario~B (from 0.950 to 0.905, a gap the decision rule does not count as
-clear), and the exposure error barely changes in A (0.265 to 0.262) while improving in B (0.303 to
-0.248). Detection is the most likely explanation of the gap to the oracle, although we did not test this
-directly: the artefact component is designated in only 5 (A) and 9 (B) of 10 simulations --- 8 and 8,
-then 7 and 10, on other seeds --- and just 2.4 and 2.5 of the 5 affected plates are found, with 0.2 and
-0.3 false ones. This variant was selected among the candidates by a decision rule written before the
-runs, but the selection is fragile: the rule did not rank every variant and had to be interpreted
-(another reading picks a different one), paired differences have large standard errors, and the rule
-watched only \sbs{4} and the rare signature, while this variant loses \sbs{2} in scenario~A (0.77).
+NMF). That is an oracle rather than a method, but it shows the constraint is the right one. With the plates
+detected automatically, and the artefact column starting from the literature-based profile, the mask
+improves \sbs{4} on average --- 0.78 to 0.93 in both scenarios --- but not reliably: it exceeds 0.95 in
+only 6 of 10 simulations per scenario, and the rare signature falls in B (0.950 to 0.905). Detection is
+the most likely explanation of the gap to the oracle, though we did not test that directly: the
+artefact component is designated in only 5 (A) and 9 (B) of 10 simulations, and 2.4 of the 5 affected
+plates are found on average. \cref{app:extra} records how fragile the selection of this variant was.
 
-\paragraph{False alarms.}
-Testing shares rather than raw exposures is essential: in cohorts without any artefact, tests on raw
-exposures declared 3.0 (A) and 3.4 (B) affected plates on average, against none with shares. The
-selected procedure still raised an alarm in 10\% of artefact-free cohorts and in 40\% of cohorts where
-the tobacco share varied between plates, as real biology may. Of those 10 alarms in 40 control runs, 7
-fell on a superfluous component and barely moved the exposure error; in the other 3 the mask fell on a
-real cause, and the error rose to 0.42--0.47.
 
-\paragraph{Choosing $K$.}
-Over 20 simulations where the true $K$ is known (8 with the artefact, 7 without, 10 of each), the
-bootstrap stability of free NMF recovered it every time, the elbow in 17, cross-validation in 11 of 20
-(19 within one, mean error $-0.4$) and the BIC in none of 20 (6 within one, mean error $-1.8$). We
-therefore keep stability and cross-validation for real data, validated here only for $K$ between 6 and
-10; the BIC, which selects too few components, is dropped, and the elbow, which depends on its grid,
-stays a naive reference. One warning for \cref{sec:results}: on simulations where $K = 8$ is true and
-the candidate is the artefact, the masked variant at $K = 6$ recovers \sbs{4} as often as at $K = 8$
-(14 of 18 against 12 of 17, cosine at least 0.95) while losing other signatures, so a good \sbs{4}
-profile is no argument for a value of $K$. Stability across initialisations, applied to the same
-variant, still recovered $K = 8$ in 17 of 20 simulations.
+
+\paragraph{Choosing $K$, and a warning.}
+Over 20 simulations with known $K$, bootstrap stability recovered it every time, the elbow in 17,
+cross-validation in 11 of 20 and the BIC in none (\cref{app:K}). We therefore keep stability and
+cross-validation for real data and treat the other two as references. One warning matters for
+\cref{sec:results}: on simulations where $K = 8$ is true, the masked variant at $K = 6$ recovers
+\sbs{4} as often as at $K = 8$ (14 of 18 against 12 of 17, cosine at least 0.95) while losing other
+signatures. A good tobacco profile is therefore no argument for a value of $K$ --- a trap we had to
+write down before reading the real results, because we would otherwise have fallen into it.
 
 % ===========================================================================
 \section{Results on TCGA tumours}
@@ -438,7 +414,7 @@ variant, still recovered $K = 8$ in 17 of 20 simulations.
 \includegraphics[width=\textwidth]{figures/fig_tcga_tobacco.pdf}
 \caption{Tobacco in the masked variant on real tumours, lowest-loss solutions. Left: the COSMIC
 signature and the column found at $K = 6$. Right: at $K = 7$ part of the C$>$A block moves to a second,
-free column resembling the artefact. Same vertical scale throughout.}
+free column resembling the artefact. Same vertical scale.}
 \label{fig:tobacco}
 \end{figure*}
 
@@ -465,122 +441,241 @@ Exclusion & 6 & 0.974 & 0.816$^\dagger$ & 0.995 & 0.996 & $-$0.010 \\
 \bottomrule
 \end{tabular}
 \caption{The three variants on real tumours (exclusion fits $K-1$ components). Cosine: closest column
-of the lowest-loss solution; $^\dagger$this column is closer to \sbs{45} than to \sbs{4}. Stab.: least
-stable component, across initialisations. $\Delta$AUC: smoking AUC against total mutations + histology.}
+of the lowest-loss solution; $^\dagger$closer to \sbs{45} than to \sbs{4}. Stab.: least stable
+component across initialisations. $\Delta$AUC: smoking AUC against total mutations + histology.}
 \label{tab:tcga}
 \end{table}
 
 \paragraph{Choice of $K$.}
-We fit the 1,344 tumours of \cref{sec:data} with the KL loss and a cap of 1,000. The two criteria kept
-from simulation disagree --- cross-validation selects $K = 6$ (0.6280, against 0.6296 at $K = 5$),
-bootstrap stability $K = 8$ (0.96) --- so, as planned in that case, we compare $K = 6$, 7 and 8. For
-reference, the BIC gives 5 and the elbow 4 or 7, depending on its grid.
+We fit the 1,344 tumours with the KL loss and a cap of 1,000. The two criteria kept from simulation
+disagree --- cross-validation selects $K = 6$, bootstrap stability $K = 8$ --- so, as planned for that
+case, we compare $K = 6$, 7 and 8 (\cref{app:K}).
 
 \paragraph{What does not depend on the method.}
 Naive baselines already find ultraviolet light --- averaging the per-tumour profiles of melanomas gives
 a catalogue closest to \sbs{7a} (0.91) --- but miss tobacco, the two lung averages being closest to the
-flat \sbs{40a} (0.83 and 0.85). NMF recovers \sbs{7a} at 0.974 in every fit (\cref{tab:tcga}) and, in the free and masked
-variants, APOBEC as a single column (0.987--0.988 with a mixture of \sbs{2} and \sbs{13}); the cap
-matters little (cosines at least 0.945 between caps of 500, 1,000 and 2,000). The automatic detection
-designates the \sbs{45}-like component at all three $K$ (0.99, 0.99, 0.94), never tobacco or
-ultraviolet light, and always opens plates A196, A197 and A19A, plus two others. This is a consistency
-check rather than independent evidence, since those plates were first noticed through their
-resemblance to \sbs{45}.
+flat \sbs{40a} (0.83 and 0.85). NMF recovers \sbs{7a} at 0.974 in every fit (\cref{tab:tcga}) and, in
+the free and masked variants, APOBEC as a single column (0.987--0.988 against a mixture of \sbs{2} and
+\sbs{13}). The automatic detection designates the \sbs{45}-like component at all three $K$ (0.99, 0.99,
+0.94), never tobacco or ultraviolet light, and always opens plates A196, A197 and A19A --- a
+consistency check rather than independent evidence, since those plates were first noticed through
+their resemblance to \sbs{45}.
 
 \paragraph{The tobacco signature depends on the method.}
-The family analysis in this paragraph was decided after the results and is exploratory. Only the mask
-at $K = 6$ gives a column close to \sbs{4} (0.984, and 0.975 with its look-alike \sbs{100}); all other
-fits stay between 0.757 and 0.816, and in 7 of 9 the closest column is itself artefact-like. $k$-means
-centroids reach 0.91--0.92 but isolate no signature. At $K = 7$ and 8 the lowest-loss masked solution
-cuts the C$>$A of lung tumours in two (\cref{fig:tobacco}): a tobacco piece (0.757 and 0.807) and a
-free column close to \sbs{45} (0.964 and 0.937). At $K = 7$ that column holds 46,768 melanoma mutations,
-96\% of them on opened plates, and 50,838 lung mutations spread across every plate; in lung tumours the
-two pieces add back up to 0.977 with \sbs{4}, which is partly expected since the mutations are the same.
-Yet this cut is not what most runs find: 29 of 30 initialisations at $K = 7$ and 25 of 30 at $K = 8$
-keep an \sbs{4} column, at a loss 0.83\% and 0.65\% above the best one.
+Only the mask at $K = 6$ gives a column close to \sbs{4} (0.984); every other fit stays between 0.757
+and 0.816, and in 7 of 9 the closest column is itself artefact-like; $k$-means centroids reach 0.91--0.92 but
+isolate no signature. At $K = 7$ and 8 the lowest-loss masked solution cuts the C$>$A of
+lung tumours in two (\cref{fig:tobacco}): a tobacco piece (0.757 and 0.807) and a free column close to
+\sbs{45} (0.964 and 0.937); in lung tumours the two pieces add back up to 0.977 with \sbs{4}. Yet this
+cut is not what most runs find: 29 of 30 initialisations at $K = 7$ and 25 of 30 at $K = 8$ keep a
+single \sbs{4} column, at a loss only 0.83\% above the best one. The lowest loss and the most frequent
+answer disagree, and nothing in the objective says which to believe.
 
 \paragraph{The smoking judge does not separate the variants.}
 On 73 never-smokers against 797 smokers and former smokers, no exposure beats total mutations +
-histology (AUC 0.820, 95\% CI [0.755, 0.878]): the differences range from $-0.011$ to $+0.004$ and every
-interval contains 0, and these intervals ignore the uncertainty of NMF itself. The share of C$>$A +
-histology is clearly lower (0.763, difference $-0.057$ [$-0.112$, $-0.008$]), and histology alone gives
-0.626. As planned, this judge reads the column closest to \sbs{4}, hence an artefact-like column in 7 of
-9 fits. In an exploratory rereading that sets those aside, the tobacco share in adenocarcinomas does
-separate smokers from never-smokers (0.536 against 0.140 for the mask at $K = 6$, 0.476 against 0.153 for
-free NMF), still without an AUC gain.
+histology (AUC 0.820, 95\% CI [0.755, 0.878]): differences range from $-0.011$ to $+0.004$ and every
+interval contains 0 --- and these intervals ignore the uncertainty of NMF itself. Histology alone gives
+0.626, the share of C$>$A plus histology clearly less (0.763, $-0.057$ [$-0.112$, $-0.008$]). As planned,
+this judge reads the column closest to \sbs{4}, hence an artefact-like column in 7 of 9 fits, which is
+probably why it discriminates so little. Setting those aside, the tobacco share in adenocarcinomas does
+separate the groups (0.536 against 0.140 at $K = 6$), still without an AUC gain.
 
 \paragraph{The $K$ we present.}
-This choice was also made after the results. We wrote a stability rule from the course~\citep{dubois2026nmf}:
-the largest $K$ from 6 to 8 whose components all reach a median cosine of 0.8, both across initialisations
-and in bootstrap, and a range if none does. The stabilities across initialisations were already known, so
-the rule is not blind. For the mask, it gives $K = 6$ (minimum 0.999 and 0.987), against 0.284 and 0.689 at
-$K = 7$, and 0.377 and 0.752 at $K = 8$. Free NMF designates no $K$: it stays above 0.96 in bootstrap but
-falls to 0.360, 0.499 and 0.012 across initialisations. We therefore present $K = 6$ for the masked
-variant according to this rule, with $K = 7$--8 and $K = 5$ as sensitivity analyses. The \sbs{4} profile is
-present in most initialisations of this variant, but the lowest-loss solution at $K = 7$ and 8 cuts it in
-two. Two limits apply: the bootstrap keeps the mask fixed, so the uncertainty of detection is not counted,
-and $K = 5$ merges \sbs{6} with the flat component (\sbs{6} falls from 0.962 to 0.838). Stable does not mean
-true: on simulations where $K = 8$ is true, $K = 6$ also passes this threshold across initialisations in 17
-of 20 runs. We do not claim that six causes exist, and we name no winning variant.
+This choice was made after the results, which we state plainly. We applied a stability rule taken from
+the course~\citep{dubois2026nmf}: the largest $K$ from 6 to 8 whose components all reach a median cosine
+of 0.8 across initialisations and in bootstrap. For the mask it gives $K = 6$ (minimum 0.999 and 0.987,
+against 0.284 at $K = 7$ and 0.377 at $K = 8$); free NMF qualifies at no $K$, staying above 0.96 in
+bootstrap but falling to 0.360, 0.499 and 0.012 across initialisations. We therefore present the masked
+variant at $K = 6$, with $K = 7$--8 and $K = 5$ as sensitivity analyses (\cref{app:K}). Three caveats:
+the stabilities were already known when we wrote the rule, so it is not blind; the bootstrap keeps the
+mask fixed, so the uncertainty of detection is not counted; and stable does not mean true --- on
+simulations where $K = 8$ is true, $K = 6$ passes the same threshold in 17 of 20 runs. We do not claim
+that six causes exist, and we name no winning variant.
+
+% ===========================================================================
+\section{What did not work}
+\label{sec:failures}
+Three attempts at making the correction automatic failed, in three different ways. Together they say
+more about the problem than the one variant that worked.
+
+\paragraph{Attempt 1: remove the suspect tumours.}
+Drop the tumours that look like the artefact before learning the signatures, then put them back to
+estimate exposures. On simulation this restores tobacco in scenario~A (0.985) but not in B (0.890), and
+costs the rare signature (0.77). On real tumours it fails outright: the 73 excluded tumours are not all
+of the problem, 20\% of the mutations still reach an \sbs{45}-like column, and tobacco stays at
+0.81--0.82 (\cref{tab:tcga}). The criterion also needs the catalogue, which defeats the purpose. We kept
+it as a baseline only.
+
+\paragraph{Attempt 2: trust the automatic detection.}
+The plate test designates the right component on these tumours at all three $K$, which is reassuring
+until one looks at simulation: at the true $K$ it picks the artefact in only 4 of 10 runs in scenario~A,
+and when it picks wrongly the mask removes a real cause. Three tuning rounds (\cref{app:extra}) raised
+the hit rate but never made it dependable, and each round risked fitting the rule to the simulation
+rather than to the problem. We stopped after the third and recorded the limitation instead.
+
+\paragraph{Attempt 3: mask every plate-linked component.}
+At $K = 7$ and 8 a second, unmasked column takes over part of the artefact, which is what cuts the
+tobacco column in two (\cref{fig:tobacco}). The natural repair is to mask every component the test
+links to plates, one per round. It works on the symptom: fitting one component too many ($K = 9$ when 8
+is true) reproduces the split --- with a single mask the artefact appears as two columns in all 20 runs,
+one masked and one free, whereas free NMF keeps a single one --- and the sequential mask lifts \sbs{4}
+from 0.846 and 0.849 to 0.972 and 0.949, above free NMF, with the free artefact-like column almost gone.
+But the procedure does not know when to stop. In 34 of the 40 cohorts carrying an artefact it used all
+three allowed rounds, and \textbf{71 of the 74 masks placed after the first fell on a real cause}; at
+the true $K$ it drops \sbs{2} to 0.52. A guard-rail meant to catch components that merely echo the
+artefact changed no mask at all, because the echo it looks for runs in the wrong direction. A rule
+written before these runs rejected the variant, so we did not re-analyse the real tumours with it.
+
+\paragraph{What the failures taught us.}
+First, the split of the tobacco column at $K = 7$ and 8 is not a property of the tumours but a side
+effect of masking a single column at too large a $K$: the correction created the pattern we were trying
+to explain. Second, detecting \emph{that} a component follows the laboratory is easy, while deciding
+\emph{when to stop} is the hard part --- and no criterion we tried could supply it.
 
 % ===========================================================================
 \section{Discussion and limitations}
 \label{sec:discussion}
 
-\paragraph{Where the cut at $K = 7$ and 8 comes from.}
-The split of the tobacco column is the one result we could not explain, so we ran one further
-simulation, decided after seeing the real tumours and therefore exploratory. Fitting one component too
-many ($K = 9$ when 8 is true) reproduces it: with a single mask the artefact appears as two columns in
-all 20 runs, one masked and one free, whereas free NMF keeps a single one. The split is therefore a
-side effect of masking one column at too large a $K$, not a feature of the tumours. Masking every
-plate-linked component in turn, one per round, repairs the damage --- \sbs{4} rises from 0.846 and 0.849
-to 0.972 and 0.949, above free NMF (0.872 and 0.837), and the free artefact-like column almost
-disappears --- but the procedure does not know when to stop. In 34 of the 40 cohorts carrying an
-artefact it used all three allowed rounds, and 71 of the 74 masks placed after the first fell on a real
-cause; at the true $K$ it drops \sbs{2} to 0.52 and 0.61. A rule written before these runs therefore
-rejected it, and we did not re-analyse the real tumours. A guard-rail meant to spot components that
-merely echo the artefact changed no mask at all.
-
 \paragraph{Related work.}
-Switching a signature off for part of a cohort is not new in itself. Bayesian multi-study
-NMF~\citep{grabski2025multistudy} learns a binary indicator of which signatures are present in each
-study, and single-cell integration methods such as LIGER~\citep{welch2019liger} split factors into
-shared and dataset-specific ones. What differs here is the variable used: those indicators follow
-biological groups, whereas ours follows the preparation plate, and is estimated from the data rather
-than supplied. Batch effects on TCGA somatic calls are documented~\citep{choi2017batch}, but as a
-filtering problem upstream of signature extraction; supervised NMF has been steered towards an
-oxidation artefact with an external damage score, and its authors raise adapting such models to
-confounders without testing it~\citep{lyu2020supervised}. To our knowledge, constraining an artefact
-component to detected laboratory batches inside the factorisation has not been evaluated before.
+Switching a signature off for part of a cohort is not new. Bayesian multi-study
+NMF~\citep{grabski2025multistudy} learns which signatures are present in each study, and single-cell
+methods such as LIGER~\citep{welch2019liger} split factors into shared and dataset-specific ones. What
+differs here is the variable: those indicators follow biological groups, ours follows the preparation
+plate and is estimated from the data rather than supplied. Batch effects on TCGA calls are
+documented~\citep{choi2017batch}, but as a filtering problem upstream of extraction; supervised NMF has
+been steered towards an oxidation artefact with an external damage score, whose authors raise adapting
+such models to confounders without testing it~\citep{lyu2020supervised}. To our knowledge, constraining
+an artefact component to detected laboratory batches inside the factorisation has not been evaluated.
 
 \paragraph{Limitations.}
-Detection is the weak link throughout. It behaves well here --- the designated component is
-artefact-like at all three $K$ --- but on simulated cohorts at the true $K$ it picks the right component
-in only 4 of 10 runs in one scenario, and a mask placed on the wrong component removes a real cause.
-Only one artefact is handled, and none that is not already suspected. The evidence is also partly
-circular: the plates were first noticed through their resemblance to \sbs{45}, COSMIC was itself derived
-in part from TCGA, and several analyses, the choice of $K$ included, were decided after seeing the
-results. Non-identifiability is exposed rather than resolved, since the lowest-loss solution is not the
-one most initialisations find and no criterion we tested separates them. Finally the scope is narrow ---
-three cancer types, exomes, 73 never-smokers with self-reported history --- plate 1632 is probably a
-false alarm, and an artefact spread evenly over all plates would be invisible to our test by
-construction.
+Beyond the failures above, three caveats matter. The evidence is partly circular: the plates were first
+noticed through their resemblance to \sbs{45}, COSMIC was itself derived in part from TCGA, and several
+analyses, the choice of $K$ included, were decided after seeing the results. Non-identifiability is
+exposed rather than resolved, since the lowest-loss solution is not the one most initialisations find
+and no criterion we tested separates them. And the scope is narrow --- three cancer types, exomes,
+73 never-smokers with self-reported history --- while an artefact spread evenly over all plates would be
+invisible to our test by construction.
 
 \paragraph{Outlook.}
-The missing piece is a stopping criterion: a likelihood-ratio test calibrated by parametric bootstrap
-would say when a further plate-linked component is worth masking. A softer constraint would also help.
-KL-NMF is the EM algorithm of a multinomial mixture, so the mask is really a prior on which tumours may
-carry which cause; replacing the hard zeros by a plate-dependent Dirichlet prior would limit the damage
-when detection errs, instead of making it irreversible. Beyond that, the whole-genome PCAWG cohort,
-with roughly sixty times more mutations per tumour, would test whether the ambiguity between tobacco
-and the artefact is a small-count problem, and the same residual machinery would serve the question
-this project started from: deciding when a tumour carries a process that the catalogue does not
-contain.
+The missing piece is a stopping criterion, for instance a likelihood-ratio test calibrated by
+parametric bootstrap. A softer constraint would also help: KL-NMF is the EM algorithm of a multinomial
+mixture, so the mask is really a prior on which tumours may carry which cause, and a plate-dependent
+Dirichlet prior in place of hard zeros would limit the damage when detection errs instead of making it
+irreversible. Whole genomes, with sixty times more mutations per tumour, would then show whether this
+ambiguity is simply a small-count problem.
 
 % ===========================================================================
+\clearpage
 \renewcommand{\bibfont}{\footnotesize}
 \setlength{\bibsep}{1.5pt plus 0.5pt}
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
+
+\onecolumn
+\appendix
+\section{Data preparation}
+\label{app:data}
+Source files are never modified; every step is applied in code (\texttt{src/preparation.py}). The 512
+tumours labelled as lymphoma (DLBC) come from the hospitals of the TCGA low-grade glioma study,
+according to the site code in their identifier, and are relabelled; an audit of the site codes found
+the 31 other labels consistent. When a patient has several samples we keep the primary tumour, a rule
+fixed in advance: keeping the most mutated sample instead would systematically favour hypermutated
+recurrences (one patient has 2,626 mutations in the recurrence against 33 in the primary). This leaves
+9,455 tumours, and dropping those with fewer than 20 mutations leaves 8,459, at a cost of 0.40\% of all
+mutations. The cap of $c = 1{,}000$ reduces 187 tumours of the working cohort and takes the share of
+mutations held by the most mutated 5\% from 29.8\% to 11.4\%, and the share held by melanomas from
+55.7\% to 43.2\%.
+
+\section{Simulation design}
+\label{app:sim}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_simulation.pdf}
+\caption{Four ways of handling the artefact (10 simulations per scenario, one point each, bar = mean).
+Scenario A hides an easy rare signature (\sbs{10a}), B one close to tobacco (\sbs{18}). The mask with
+the true plates is an oracle, not a usable method: it shows what the mask achieves when detection is
+perfect.}
+\label{fig:simulation}
+\end{figure}
+
+Each cohort reuses the real cancer types and plate labels of the 1,344 tumours, and draws each tumour's
+number of mutations from the real counts of its own plate. The truth contains eight COSMIC signatures
+--- \sbs{1}, \sbs{2}, \sbs{4}, \sbs{5}, \sbs{7a}, \sbs{13}, a rare signature carried by 30 tumours, half
+of them hypermutated, and the artefact \sbs{45} --- mixed per tumour with Dirichlet proportions that
+differ between lung tumours and melanomas. The artefact is placed on 73 tumours reproducing the five
+affected plates of the real data (29, 24, 12, 5 and 3 tumours), so that it touches 11\% to 52\% of a
+plate rather than all of it: this partial occupancy turned out to be what makes detection hard. Counts
+are then drawn from the Poisson model. The rare signature defines the two scenarios: \sbs{10a} in A,
+whose cosine with the seven others is at most 0.20, and \sbs{18} in B, at 0.69 with \sbs{4}. Unless
+stated otherwise, fits use $K = 8$, the KL loss, $c = 1{,}000$ and 30 initialisations; signatures are
+scored by cosine with the truth after optimal matching of components, exposures by the share of
+mutations misassigned in a tumour, averaged over tumours. An earlier version of the simulation also
+compared losses: the squared loss lost \sbs{13} entirely in scenario~B (cosine 0.02), which is why the
+KL loss is used throughout.
+
+\section{Detecting the affected plates}
+\label{app:detect}
+After the unconstrained fit we form the share of each component in each tumour, that is, the columns of
+$\E$ normalised to sum to one. A Kruskal--Wallis statistic then asks, for each component, whether those
+shares differ between plates; the candidate is the significant component with the most significant
+plates, ties broken by the largest departure from chance. For that component a one-sided
+Mann--Whitney test compares each plate with the other plates of the same cancer type. Both steps use
+Benjamini--Hochberg at 5\%, and all $p$-values come from 10,000 stratified permutations in which plate
+labels are shuffled only among tumours of the same cancer type, so that a plate holding mostly one
+cancer type is not mistaken for a plate effect. Testing shares rather than raw exposures is not
+cosmetic: in cohorts containing no artefact at all, tests on raw exposures declared 3.0 (A) and 3.4 (B)
+affected plates on average, against none when shares are used.
+
+\section{Choosing \texorpdfstring{$K$}{K}}
+\label{app:K}
+Over 20 simulations where the true $K$ is known (8 with the artefact, 7 without, 10 of each):
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Criterion & Exact & Mean error \\
+\midrule
+Bootstrap stability & 20 of 20 & $0.00$ \\
+Elbow of the error curve & 17 of 20 & $-0.15$ \\
+Cross-validation (hidden entries) & 11 of 20 & $-0.40$ \\
+Bayesian information criterion & 0 of 20 & $-1.80$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent These criteria are validated only for $K$ between 6 and 10. The BIC selects far too few
+components, probably because the number of free parameters, $K(95+n)$, grows with the number of
+tumours, which is outside the setting the criterion was derived for; it is reported but not used. The
+elbow depends on the grid of $K$ it is given (4 on a grid of 2--12, 7 on 5--11), so it serves as a naive
+reference only. On the real tumours the two retained criteria disagree --- cross-validation gives
+$K = 6$, with $K = 5$ almost tied (0.6280 against 0.6296), bootstrap stability gives $K = 8$ --- which is
+why the body compares $K = 6$, 7 and 8. As a sensitivity check, $K = 5$ merges \sbs{6} with the flat
+component (\sbs{6} falls from 0.962 to 0.838) while leaving tobacco, ultraviolet light and APOBEC
+almost unchanged.
+
+\section{Additional results}
+\label{app:extra}
+\paragraph{False alarms.}
+The selected procedure raised an alarm in 10\% of artefact-free cohorts, and in 40\% of cohorts where the
+tobacco share was made to vary between plates, as real biology may. Of those 10 alarms in 40 control
+runs, 7 fell on a superfluous component and barely moved the exposure error; in the other 3 the mask
+fell on a real cause and the error rose to 0.42--0.47. A false alarm is therefore usually harmless, but
+not always, and that asymmetry is what makes a loose detection threshold dangerous.
+
+\paragraph{The three tuning rounds.}
+The masked variant was selected among seven candidates by a rule written before the runs, but the
+selection is fragile: the rule did not rank every variant and had to be interpreted, with another
+reading selecting a different one; paired differences have large standard errors; and the rule watched
+only \sbs{4} and the rare signature, while the selected variant loses \sbs{2} in scenario~A (0.77).
+Detection itself improved across rounds without becoming dependable: the artefact component was
+designated in 5 and 9 of 10 simulations in one round, 8 and 8 in another, 7 and 10 in a third, and only
+about half of the five affected plates were ever found.
+
+\paragraph{Plate 1632.}
+This plate of 18 lung squamous tumours is opened at $K = 6$ and 7 although none of its tumours has an
+\sbs{45}-like profile (highest cosine 0.701). Its average profile is simply richer in C$>$A than other
+plates of the same histology, and it contributes 196 of the 108,658 mutations of the masked column. It
+is most likely a false alarm driven by biology rather than by the laboratory, which we could not rule
+out.
 
 \end{document}
