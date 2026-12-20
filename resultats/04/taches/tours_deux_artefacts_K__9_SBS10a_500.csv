@@ -1,0 +1,8 @@
+config,rare,graine,K,variante,tour,composante,plaques,apparie,plus_proche,cos_plus_proche,cos_SBS45,vraie_cause,significatives,ecartees
+"deux artefacts, K = 9",SBS10a,500,9,C,1,7,0746;2244;A26M;A372,SBS60,SBS60,0.9998086076923608,0.0020514764484497834,False,,
+"deux artefacts, K = 9",SBS10a,500,9,S,1,7,0746;2244;A26M;A372,SBS60,SBS60,0.9998086076923608,0.0020514764484497834,False,"[7, 0, 4, 3]",{}
+"deux artefacts, K = 9",SBS10a,500,9,S,2,5,A196;A197;A19A,SBS45,SBS45,0.9990384087659482,0.9990384087659484,False,"[5, 0]",{}
+"deux artefacts, K = 9",SBS10a,500,9,S,3,4,A196;A19A,SBS10a,SBS10a,0.999918223741035,0.15088218111067725,True,"[4, 3, 0]",{}
+"deux artefacts, K = 9",SBS10a,500,9,S + garde-fou,1,7,0746;2244;A26M;A372,SBS60,SBS60,0.9998086076923608,0.0020514764484497834,False,"[7, 0, 4, 3]",{3: 7}
+"deux artefacts, K = 9",SBS10a,500,9,S + garde-fou,2,5,A196;A197;A19A,SBS45,SBS45,0.9990384087659482,0.9990384087659484,False,"[5, 0]",{}
+"deux artefacts, K = 9",SBS10a,500,9,S + garde-fou,3,4,A196;A19A,SBS10a,SBS10a,0.999918223741035,0.15088218111067725,True,"[4, 3, 0]",{}

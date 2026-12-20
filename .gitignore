@@ -5,3 +5,12 @@ __pycache__/
 rapport/rapport_overleaf.zip
 rapport/main.pdf
 rapport/main.bbl
+graphify-out/
+.claude/
+rapport/*.aux
+rapport/*.log
+rapport/*.fls
+rapport/*.fdb_latexmk
+rapport/*.blg
+rapport/*.out
+rapport/rapport_overleaf.zip

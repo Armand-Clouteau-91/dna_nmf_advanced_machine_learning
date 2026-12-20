@@ -1,0 +1,6 @@
+config,rare,graine,K,variante,tour,composante,plaques,apparie,plus_proche,cos_plus_proche,cos_SBS45,vraie_cause,significatives,ecartees
+contrôle tabac variable,SBS10a,603,8,C,1,4.0,A26M,SBS4,SBS4,0.9876639655621364,0.8426305854225367,True,,
+contrôle tabac variable,SBS10a,603,8,S,1,4.0,A26M,SBS4,SBS4,0.9876639655621364,0.8426305854225367,True,[4],{}
+contrôle tabac variable,SBS10a,603,8,S,2,,,,,,,,[],{}
+contrôle tabac variable,SBS10a,603,8,S + garde-fou,1,4.0,A26M,SBS4,SBS4,0.9876639655621364,0.8426305854225367,True,[4],{}
+contrôle tabac variable,SBS10a,603,8,S + garde-fou,2,,,,,,,,[],{}

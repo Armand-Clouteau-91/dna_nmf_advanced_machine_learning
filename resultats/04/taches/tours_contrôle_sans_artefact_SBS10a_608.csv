@@ -1,0 +1,8 @@
+config,rare,graine,K,variante,tour,composante,plaques,apparie,plus_proche,cos_plus_proche,cos_SBS45,vraie_cause,significatives,ecartees
+contrôle sans artefact,SBS10a,608,8,C,1,2,A197,SBS10a,SBS10a,0.9998457877165461,0.1490907101172839,True,,
+contrôle sans artefact,SBS10a,608,8,S,1,2,A197,SBS10a,SBS10a,0.9998457877165461,0.1490907101172839,True,[2],{}
+contrôle sans artefact,SBS10a,608,8,S,2,5,A197,SBS10a,SBS10a,0.999860834158028,0.149686390620709,True,[5],{}
+contrôle sans artefact,SBS10a,608,8,S,3,7,A197,SBS10a,SBS10a,0.9998731434475419,0.14898425886382208,True,"[7, 4, 6, 1]",{}
+contrôle sans artefact,SBS10a,608,8,S + garde-fou,1,2,A197,SBS10a,SBS10a,0.9998457877165461,0.1490907101172839,True,[2],{}
+contrôle sans artefact,SBS10a,608,8,S + garde-fou,2,5,A197,SBS10a,SBS10a,0.999860834158028,0.149686390620709,True,[5],{}
+contrôle sans artefact,SBS10a,608,8,S + garde-fou,3,7,A197,SBS10a,SBS10a,0.9998731434475419,0.14898425886382208,True,"[7, 4, 6, 1]",{}

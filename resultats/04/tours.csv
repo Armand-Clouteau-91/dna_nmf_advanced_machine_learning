@@ -1,0 +1,705 @@
+config,rare,graine,K,variante,tour,composante,plaques,significatives,ecartees,apparie,plus_proche,cos_plus_proche,cos_SBS45,vraie_cause
+contrôle sans artefact,SBS10a,600,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS10a,600,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,600,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,601,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS10a,601,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,601,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,602,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS10a,602,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,602,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,603,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS10a,603,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,603,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,604,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS10a,604,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,604,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,605,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS10a,605,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,605,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,606,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS10a,606,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,606,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,607,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS10a,607,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,607,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,608,8,C,1,2.0,A197,,,SBS10a,SBS10a,0.999845787716546,0.1490907101172839,True
+contrôle sans artefact,SBS10a,608,8,S,1,2.0,A197,[2],{},SBS10a,SBS10a,0.999845787716546,0.1490907101172839,True
+contrôle sans artefact,SBS10a,608,8,S,2,5.0,A197,[5],{},SBS10a,SBS10a,0.999860834158028,0.149686390620709,True
+contrôle sans artefact,SBS10a,608,8,S,3,7.0,A197,"[7, 4, 6, 1]",{},SBS10a,SBS10a,0.999873143447542,0.148984258863822,True
+contrôle sans artefact,SBS10a,608,8,S + garde-fou,1,2.0,A197,[2],{},SBS10a,SBS10a,0.999845787716546,0.1490907101172839,True
+contrôle sans artefact,SBS10a,608,8,S + garde-fou,2,5.0,A197,[5],{},SBS10a,SBS10a,0.999860834158028,0.149686390620709,True
+contrôle sans artefact,SBS10a,608,8,S + garde-fou,3,7.0,A197,"[7, 4, 6, 1]",{},SBS10a,SBS10a,0.999873143447542,0.148984258863822,True
+contrôle sans artefact,SBS10a,609,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS10a,609,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS10a,609,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,600,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS18,600,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,600,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,601,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS18,601,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,601,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,602,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS18,602,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,602,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,603,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS18,603,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,603,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,604,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS18,604,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,604,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,605,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS18,605,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,605,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,606,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS18,606,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,606,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,607,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS18,607,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,607,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,608,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS18,608,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,608,8,S + garde-fou,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,609,8,C,1,,,,,,,,,
+contrôle sans artefact,SBS18,609,8,S,1,,,[],{},,,,,
+contrôle sans artefact,SBS18,609,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS10a,600,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS10a,600,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS10a,600,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS10a,601,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS10a,601,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS10a,601,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS10a,602,8,C,1,0.0,1522.0,,,SBS4,SBS4,0.9866608918963928,0.8470585238529269,True
+contrôle tabac variable,SBS10a,602,8,S,1,0.0,1522.0,[0],{},SBS4,SBS4,0.9866608918963928,0.8470585238529269,True
+contrôle tabac variable,SBS10a,602,8,S,2,,,[],{},,,,,
+contrôle tabac variable,SBS10a,602,8,S + garde-fou,1,0.0,1522.0,[0],{},SBS4,SBS4,0.9866608918963928,0.8470585238529269,True
+contrôle tabac variable,SBS10a,602,8,S + garde-fou,2,,,[],{},,,,,
+contrôle tabac variable,SBS10a,603,8,C,1,4.0,A26M,,,SBS4,SBS4,0.9876639655621364,0.8426305854225367,True
+contrôle tabac variable,SBS10a,603,8,S,1,4.0,A26M,[4],{},SBS4,SBS4,0.9876639655621364,0.8426305854225367,True
+contrôle tabac variable,SBS10a,603,8,S,2,,,[],{},,,,,
+contrôle tabac variable,SBS10a,603,8,S + garde-fou,1,4.0,A26M,[4],{},SBS4,SBS4,0.9876639655621364,0.8426305854225367,True
+contrôle tabac variable,SBS10a,603,8,S + garde-fou,2,,,[],{},,,,,
+contrôle tabac variable,SBS10a,604,8,C,1,2.0,2284.0,,,SBS4,SBS4,0.9872631566142878,0.8436979572532199,True
+contrôle tabac variable,SBS10a,604,8,S,1,2.0,2284.0,[2],{},SBS4,SBS4,0.9872631566142878,0.8436979572532199,True
+contrôle tabac variable,SBS10a,604,8,S,2,1.0,2284.0,[1],{},SBS10a,SBS10a,0.9998350958752884,0.1462155507014807,True
+contrôle tabac variable,SBS10a,604,8,S,3,,,[],{},,,,,
+contrôle tabac variable,SBS10a,604,8,S + garde-fou,1,2.0,2284.0,[2],{},SBS4,SBS4,0.9872631566142878,0.8436979572532199,True
+contrôle tabac variable,SBS10a,604,8,S + garde-fou,2,1.0,2284.0,[1],{},SBS10a,SBS10a,0.9998350958752884,0.1462155507014807,True
+contrôle tabac variable,SBS10a,604,8,S + garde-fou,3,,,[],{},,,,,
+contrôle tabac variable,SBS10a,605,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS10a,605,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS10a,605,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS10a,606,8,C,1,4.0,2042;2167;A24D,,,SBS4,SBS4,0.9873741621787108,0.8425159919031152,True
+contrôle tabac variable,SBS10a,606,8,S,1,4.0,2042;2167;A24D,"[4, 2]",{},SBS4,SBS4,0.9873741621787108,0.8425159919031152,True
+contrôle tabac variable,SBS10a,606,8,S,2,7.0,A197,[7],{},SBS10a,SBS10a,0.9998913844811,0.1495191294755881,True
+contrôle tabac variable,SBS10a,606,8,S,3,,,[],{},,,,,
+contrôle tabac variable,SBS10a,606,8,S + garde-fou,1,4.0,2042;2167;A24D,"[4, 2]",{},SBS4,SBS4,0.9873741621787108,0.8425159919031152,True
+contrôle tabac variable,SBS10a,606,8,S + garde-fou,2,7.0,A197,[7],{},SBS10a,SBS10a,0.9998913844811,0.1495191294755881,True
+contrôle tabac variable,SBS10a,606,8,S + garde-fou,3,,,[],{},,,,,
+contrôle tabac variable,SBS10a,607,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS10a,607,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS10a,607,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS10a,608,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS10a,608,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS10a,608,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS10a,609,8,C,1,0.0,1441.0,,,SBS2,SBS2,0.9983793024863862,0.0117272580222584,True
+contrôle tabac variable,SBS10a,609,8,S,1,0.0,1441.0,[0],{},SBS2,SBS2,0.9983793024863862,0.0117272580222584,True
+contrôle tabac variable,SBS10a,609,8,S,2,6.0,2122.0,[6],{},SBS10a,SBS10a,0.9998623195610926,0.1539736167427505,True
+contrôle tabac variable,SBS10a,609,8,S,3,,,[],{},,,,,
+contrôle tabac variable,SBS10a,609,8,S + garde-fou,1,0.0,1441.0,[0],{},SBS2,SBS2,0.9983793024863862,0.0117272580222584,True
+contrôle tabac variable,SBS10a,609,8,S + garde-fou,2,6.0,2122.0,[6],{},SBS10a,SBS10a,0.9998623195610926,0.1539736167427505,True
+contrôle tabac variable,SBS10a,609,8,S + garde-fou,3,,,[],{},,,,,
+contrôle tabac variable,SBS18,600,8,C,1,5.0,1265.0,,,SBS4,SBS4,0.9683492591521604,0.8363909835738426,True
+contrôle tabac variable,SBS18,600,8,S,1,5.0,1265.0,[5],{},SBS4,SBS4,0.9683492591521604,0.8363909835738426,True
+contrôle tabac variable,SBS18,600,8,S,2,,,[],{},,,,,
+contrôle tabac variable,SBS18,600,8,S + garde-fou,1,5.0,1265.0,[5],{},SBS4,SBS4,0.9683492591521604,0.8363909835738426,True
+contrôle tabac variable,SBS18,600,8,S + garde-fou,2,,,[],{},,,,,
+contrôle tabac variable,SBS18,601,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS18,601,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,601,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,602,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS18,602,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,602,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,603,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS18,603,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,603,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,604,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS18,604,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,604,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,605,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS18,605,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,605,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,606,8,C,1,5.0,2042;2167,,,SBS4,SBS4,0.9652963672065192,0.8292146953682091,True
+contrôle tabac variable,SBS18,606,8,S,1,5.0,2042;2167,[5],{},SBS4,SBS4,0.9652963672065192,0.8292146953682091,True
+contrôle tabac variable,SBS18,606,8,S,2,,,[],{},,,,,
+contrôle tabac variable,SBS18,606,8,S + garde-fou,1,5.0,2042;2167,[5],{},SBS4,SBS4,0.9652963672065192,0.8292146953682091,True
+contrôle tabac variable,SBS18,606,8,S + garde-fou,2,,,[],{},,,,,
+contrôle tabac variable,SBS18,607,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS18,607,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,607,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,608,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS18,608,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,608,8,S + garde-fou,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,609,8,C,1,,,,,,,,,
+contrôle tabac variable,SBS18,609,8,S,1,,,[],{},,,,,
+contrôle tabac variable,SBS18,609,8,S + garde-fou,1,,,[],{},,,,,
+"deux artefacts, K = 8",SBS10a,500,8,C,1,5.0,0746;2244;A26M;A372,,,SBS60,SBS60,0.9999583260721971,0.0023951998709304,False
+"deux artefacts, K = 8",SBS10a,500,8,S,1,5.0,0746;2244;A26M;A372,"[5, 3, 7]",{},SBS60,SBS60,0.9999583260721971,0.0023951998709304,False
+"deux artefacts, K = 8",SBS10a,500,8,S,2,2.0,1040;A196;A197;A19A,"[2, 7]",{},SBS10a,SBS10a,0.9999079935707784,0.1505284656065948,True
+"deux artefacts, K = 8",SBS10a,500,8,S,3,7.0,A196,"[7, 3]",{},SBS13,SBS13,0.9950200257199152,0.0672520013750153,True
+"deux artefacts, K = 8",SBS10a,500,8,S + garde-fou,1,5.0,0746;2244;A26M;A372,"[5, 3, 7]",{},SBS60,SBS60,0.9999583260721971,0.0023951998709304,False
+"deux artefacts, K = 8",SBS10a,500,8,S + garde-fou,2,2.0,1040;A196;A197;A19A,"[2, 7]",{},SBS10a,SBS10a,0.9999079935707784,0.1505284656065948,True
+"deux artefacts, K = 8",SBS10a,500,8,S + garde-fou,3,7.0,A196,"[7, 3]",{},SBS13,SBS13,0.9950200257199152,0.0672520013750153,True
+"deux artefacts, K = 8",SBS10a,501,8,C,1,0.0,0746;2244;A26M;A372,,,SBS60,SBS60,0.9998383124316677,0.0025199092490423,False
+"deux artefacts, K = 8",SBS10a,501,8,S,1,0.0,0746;2244;A26M;A372,"[0, 4, 2, 6, 1]",{},SBS60,SBS60,0.9998383124316677,0.0025199092490423,False
+"deux artefacts, K = 8",SBS10a,501,8,S,2,1.0,1753;A196;A19A,"[1, 6, 5, 4]",{},SBS45,SBS45,0.995523019173454,0.995523019173454,False
+"deux artefacts, K = 8",SBS10a,501,8,S,3,3.0,A19A,"[3, 4]",{},SBS5,SBS5,0.7357495999535006,0.1533921668722011,True
+"deux artefacts, K = 8",SBS10a,501,8,S + garde-fou,1,0.0,0746;2244;A26M;A372,"[0, 4, 2, 6, 1]","{4: 0, 2: 0, 6: 0}",SBS60,SBS60,0.9998383124316677,0.0025199092490423,False
+"deux artefacts, K = 8",SBS10a,501,8,S + garde-fou,2,1.0,1753;A196;A19A,"[1, 6, 5, 4]",{6: 5},SBS45,SBS45,0.995523019173454,0.995523019173454,False
+"deux artefacts, K = 8",SBS10a,501,8,S + garde-fou,3,4.0,A197,"[3, 4]",{3: 4},SBS4,SBS45,0.9936478113274112,0.9936478113274112,True
+"deux artefacts, K = 8",SBS10a,502,8,C,1,5.0,0746;2238;A26M;A372,,,SBS60,SBS60,0.9998454448856698,0.0029536757675453,False
+"deux artefacts, K = 8",SBS10a,502,8,S,1,5.0,0746;2238;A26M;A372,"[5, 4, 2]",{},SBS60,SBS60,0.9998454448856698,0.0029536757675453,False
+"deux artefacts, K = 8",SBS10a,502,8,S,2,2.0,A196;A197;A19A,"[2, 1]",{},SBS45,SBS45,0.9996379628339428,0.9996379628339428,False
+"deux artefacts, K = 8",SBS10a,502,8,S,3,3.0,A196;A197,[3],{},SBS10a,SBS10a,0.9999014066588304,0.1499562496812405,True
+"deux artefacts, K = 8",SBS10a,502,8,S + garde-fou,1,5.0,0746;2238;A26M;A372,"[5, 4, 2]","{4: 5, 2: 5}",SBS60,SBS60,0.9998454448856698,0.0029536757675453,False
+"deux artefacts, K = 8",SBS10a,502,8,S + garde-fou,2,2.0,A196;A197;A19A,"[2, 1]",{},SBS45,SBS45,0.9996379628339428,0.9996379628339428,False
+"deux artefacts, K = 8",SBS10a,502,8,S + garde-fou,3,3.0,A196;A197,[3],{},SBS10a,SBS10a,0.9999014066588304,0.1499562496812405,True
+"deux artefacts, K = 8",SBS10a,503,8,C,1,1.0,1441;A196;A197;A19A,,,SBS10a,SBS10a,0.999909825778035,0.1522419334326701,True
+"deux artefacts, K = 8",SBS10a,503,8,S,1,1.0,1441;A196;A197;A19A,"[1, 6, 7, 2]",{},SBS10a,SBS10a,0.999909825778035,0.1522419334326701,True
+"deux artefacts, K = 8",SBS10a,503,8,S,2,0.0,1441;A196;A197;A19A,"[0, 3, 6]",{},SBS10a,SBS10a,0.999874799937226,0.1528979359638996,True
+"deux artefacts, K = 8",SBS10a,503,8,S,3,2.0,1441;A196;A197;A19A,"[2, 7, 5]",{},SBS10a,SBS10a,0.999901359161236,0.1533470690396129,True
+"deux artefacts, K = 8",SBS10a,503,8,S + garde-fou,1,6.0,0746;2238;A26M;A372,"[1, 6, 7, 2]","{1: 6, 7: 6}",SBS60,SBS60,0.9998692165562152,0.0028881014259386,False
+"deux artefacts, K = 8",SBS10a,503,8,S + garde-fou,2,2.0,A196;A197;A19A,"[2, 7]",{},SBS45,SBS45,0.9996792084155004,0.9996792084155004,False
+"deux artefacts, K = 8",SBS10a,503,8,S + garde-fou,3,7.0,A196;A197;A24D,[7],{},SBS13,SBS13,0.9455557531909063,0.2662215330378605,True
+"deux artefacts, K = 8",SBS10a,504,8,C,1,5.0,0782;1945;A196;A197;A19A,,,SBS45,SBS45,0.9975621982668684,0.9975621982668684,False
+"deux artefacts, K = 8",SBS10a,504,8,S,1,5.0,0782;1945;A196;A197;A19A,"[5, 3, 4]",{},SBS45,SBS45,0.9975621982668684,0.9975621982668684,False
+"deux artefacts, K = 8",SBS10a,504,8,S,2,4.0,0746;2238;A26M;A372,"[4, 2, 0, 7]",{},SBS60,SBS60,0.999933650353382,0.004640746167946,False
+"deux artefacts, K = 8",SBS10a,504,8,S,3,7.0,A196;A19A;A26M,"[7, 6]",{},SBS13,SBS13,0.9902657533728452,0.1500116504337975,True
+"deux artefacts, K = 8",SBS10a,504,8,S + garde-fou,1,3.0,0746;2238;A26M;A372,"[5, 3, 4]","{5: 3, 4: 3}",SBS60,SBS60,0.9999175095420318,0.0039039880796106,False
+"deux artefacts, K = 8",SBS10a,504,8,S + garde-fou,2,5.0,0782;1945;A196;A197;A19A,"[5, 1]",{},SBS45,SBS45,0.9987436053411648,0.998743605341165,False
+"deux artefacts, K = 8",SBS10a,504,8,S + garde-fou,3,7.0,A196;A19A;A26M,"[7, 6]",{},SBS13,SBS13,0.9859243208215828,0.1761461027308819,True
+"deux artefacts, K = 8",SBS10a,505,8,C,1,4.0,1441;1632;1945;A196;A197;A19A,,,SBS45,SBS45,0.9992274512192058,0.9992274512192054,False
+"deux artefacts, K = 8",SBS10a,505,8,S,1,4.0,1441;1632;1945;A196;A197;A19A,"[4, 0, 6, 7, 2, 3]",{},SBS45,SBS45,0.9992274512192058,0.9992274512192054,False
+"deux artefacts, K = 8",SBS10a,505,8,S,2,6.0,0983;A196;A197;A19A,"[6, 0, 7, 5, 1, 2]",{},SBS13,SBS13,0.951771941834141,0.2753110191645975,True
+"deux artefacts, K = 8",SBS10a,505,8,S,3,3.0,0746;A26M;A372,"[3, 1, 5, 7, 2]",{},SBS60,SBS60,0.9999782890487828,0.0038936804286763,False
+"deux artefacts, K = 8",SBS10a,505,8,S + garde-fou,1,0.0,0746;A26M;A372,"[4, 0, 6, 7, 2, 3]","{4: 0, 6: 0, 7: 4}",SBS60,SBS60,0.9998980397764048,0.0033259196099769,False
+"deux artefacts, K = 8",SBS10a,505,8,S + garde-fou,2,1.0,1441;A196;A197;A19A,"[1, 3, 4, 2, 7]",{3: 1},SBS45,SBS45,0.9986412252290576,0.9986412252290576,False
+"deux artefacts, K = 8",SBS10a,505,8,S + garde-fou,3,2.0,A196;A197,"[2, 4, 3, 7, 6]",{4: 2},SBS13,SBS13,0.9843015036386566,0.0681657123081239,True
+"deux artefacts, K = 8",SBS10a,506,8,C,1,6.0,A196;A197;A19A,,,SBS10a,SBS10a,0.9999407640597768,0.149027055484033,True
+"deux artefacts, K = 8",SBS10a,506,8,S,1,6.0,A196;A197;A19A,"[6, 7, 3, 2]",{},SBS10a,SBS10a,0.9999407640597768,0.149027055484033,True
+"deux artefacts, K = 8",SBS10a,506,8,S,2,7.0,0746;A26M;A372,"[7, 0, 4]",{},SBS60,SBS60,0.999947313462924,0.0028632630537647,False
+"deux artefacts, K = 8",SBS10a,506,8,S,3,0.0,2238;2244;A196,"[0, 4]",{},SBS10a,SBS10a,0.9273117263364524,0.1370136165785275,True
+"deux artefacts, K = 8",SBS10a,506,8,S + garde-fou,1,7.0,0746;A26M;A372,"[6, 7, 3, 2]","{6: 7, 3: 7, 2: 7}",SBS60,SBS60,0.99996406953372,0.0026864141426415,False
+"deux artefacts, K = 8",SBS10a,506,8,S + garde-fou,2,6.0,A196;A197,"[6, 3]",{},SBS10a,SBS10a,0.9999586205996802,0.1485392632488212,True
+"deux artefacts, K = 8",SBS10a,506,8,S + garde-fou,3,0.0,2238;2244;A19A,"[0, 2]",{},SBS10a,SBS10a,0.9270009385530806,0.1362607997172862,True
+"deux artefacts, K = 8",SBS10a,507,8,C,1,4.0,1945;2063;A196;A197;A19A,,,SBS45,SBS45,0.9984355476974764,0.9984355476974764,False
+"deux artefacts, K = 8",SBS10a,507,8,S,1,4.0,1945;2063;A196;A197;A19A,"[4, 2, 5, 1]",{},SBS45,SBS45,0.9984355476974764,0.9984355476974764,False
+"deux artefacts, K = 8",SBS10a,507,8,S,2,1.0,2293;A196;A197;A19A,"[1, 7, 5, 3]",{},SBS10a,SBS10a,0.9997635117645056,0.1517482311946899,True
+"deux artefacts, K = 8",SBS10a,507,8,S,3,7.0,0746;A26M;A372,"[7, 3]",{},SBS60,SBS60,0.999977549218828,0.0040224301489847,False
+"deux artefacts, K = 8",SBS10a,507,8,S + garde-fou,1,5.0,0746;A26M;A372,"[4, 2, 5, 1]","{4: 5, 2: 5}",SBS60,SBS60,0.9999139777332188,0.0027249167167128,False
+"deux artefacts, K = 8",SBS10a,507,8,S + garde-fou,2,0.0,1945;2063;A196;A197;A19A,"[0, 3]",{},SBS45,SBS45,0.998280297935458,0.9982802979354578,False
+"deux artefacts, K = 8",SBS10a,507,8,S + garde-fou,3,3.0,2293;A196;A197;A19A,"[3, 6]",{},SBS10a,SBS10a,0.9997866457764384,0.1514744578306213,True
+"deux artefacts, K = 8",SBS10a,508,8,C,1,7.0,0746;2238;A26M;A372,,,SBS60,SBS60,0.9998463229253324,0.0030587651793631,False
+"deux artefacts, K = 8",SBS10a,508,8,S,1,7.0,0746;2238;A26M;A372,"[7, 1, 2, 0, 3]",{},SBS60,SBS60,0.9998463229253324,0.0030587651793631,False
+"deux artefacts, K = 8",SBS10a,508,8,S,2,2.0,A196;A197;A19A,"[2, 6, 1]",{},SBS45,SBS45,0.9996525934413688,0.9996525934413686,False
+"deux artefacts, K = 8",SBS10a,508,8,S,3,5.0,2284;A196;A19A,"[5, 0, 6]",{},SBS13,SBS13,0.969696977539917,0.2294520334460429,True
+"deux artefacts, K = 8",SBS10a,508,8,S + garde-fou,1,7.0,0746;2238;A26M;A372,"[7, 1, 2, 0, 3]","{1: 7, 2: 7, 3: 7}",SBS60,SBS60,0.9998463229253324,0.0030587651793631,False
+"deux artefacts, K = 8",SBS10a,508,8,S + garde-fou,2,2.0,A196;A197;A19A,"[2, 6, 1]",{1: 2},SBS45,SBS45,0.9996525934413688,0.9996525934413686,False
+"deux artefacts, K = 8",SBS10a,508,8,S + garde-fou,3,5.0,2284;A196;A19A,"[5, 0, 6]",{},SBS13,SBS13,0.969696977539917,0.2294520334460429,True
+"deux artefacts, K = 8",SBS10a,509,8,C,1,4.0,0746;A26M;A372,,,SBS60,SBS60,0.9998938088264632,0.0039755305514891,False
+"deux artefacts, K = 8",SBS10a,509,8,S,1,4.0,0746;A26M;A372,"[4, 3, 5, 1, 2, 7]",{},SBS60,SBS60,0.9998938088264632,0.0039755305514891,False
+"deux artefacts, K = 8",SBS10a,509,8,S,2,0.0,A196;A197,"[0, 1, 2, 5, 6]",{},SBS45,SBS45,0.9975128240978032,0.9975128240978032,False
+"deux artefacts, K = 8",SBS10a,509,8,S,3,7.0,A196,"[7, 6, 1, 5, 3]",{},SBS13,SBS13,0.9691946964356692,0.1539452484026861,True
+"deux artefacts, K = 8",SBS10a,509,8,S + garde-fou,1,4.0,0746;A26M;A372,"[4, 3, 5, 1, 2, 7]","{3: 4, 5: 4, 2: 3, 7: 4}",SBS60,SBS60,0.9998938088264632,0.0039755305514891,False
+"deux artefacts, K = 8",SBS10a,509,8,S + garde-fou,2,0.0,A196;A197,"[0, 1, 2, 5, 6]",{},SBS45,SBS45,0.9975128240978032,0.9975128240978032,False
+"deux artefacts, K = 8",SBS10a,509,8,S + garde-fou,3,7.0,A196,"[7, 6, 1, 5, 3]",{},SBS13,SBS13,0.9691946964356692,0.1539452484026861,True
+"deux artefacts, K = 8",SBS18,500,8,C,1,5.0,A196;A197;A19A,,,SBS45,SBS45,0.999512221777214,0.999512221777214,False
+"deux artefacts, K = 8",SBS18,500,8,S,1,5.0,A196;A197;A19A,"[5, 2]",{},SBS45,SBS45,0.999512221777214,0.999512221777214,False
+"deux artefacts, K = 8",SBS18,500,8,S,2,4.0,0746;A26M;A372,"[4, 7]",{},SBS60,SBS60,0.999914129337317,0.0032062555107872,False
+"deux artefacts, K = 8",SBS18,500,8,S,3,0.0,A196;A197,[0],{},SBS13,SBS13,0.9898634164467895,0.1449843579440013,True
+"deux artefacts, K = 8",SBS18,500,8,S + garde-fou,1,2.0,0746;A26M;A372,"[5, 2]",{5: 2},SBS60,SBS60,0.9999324407844472,0.0030480225995071,False
+"deux artefacts, K = 8",SBS18,500,8,S + garde-fou,2,3.0,A196;A197;A19A,[3],{},SBS45,SBS45,0.9995060921775736,0.9995060921775736,False
+"deux artefacts, K = 8",SBS18,500,8,S + garde-fou,3,0.0,A196;A197,[0],{},SBS13,SBS13,0.9896298237779356,0.1463170166148222,True
+"deux artefacts, K = 8",SBS18,501,8,C,1,5.0,1753;A196;A197;A19A,,,SBS45,SBS45,0.999599886139728,0.999599886139728,False
+"deux artefacts, K = 8",SBS18,501,8,S,1,5.0,1753;A196;A197;A19A,"[5, 3]",{},SBS45,SBS45,0.999599886139728,0.999599886139728,False
+"deux artefacts, K = 8",SBS18,501,8,S,2,3.0,0746;A26M;A372,"[3, 6, 7, 4]",{},SBS60,SBS60,0.9999567383630292,0.0037102010218199,False
+"deux artefacts, K = 8",SBS18,501,8,S,3,4.0,A196,[4],{},SBS13,SBS13,0.977431387794069,0.1941295637640294,True
+"deux artefacts, K = 8",SBS18,501,8,S + garde-fou,1,3.0,0746;A26M;A372,"[5, 3]",{5: 3},SBS60,SBS60,0.9999530574362868,0.0032762535385724,False
+"deux artefacts, K = 8",SBS18,501,8,S + garde-fou,2,1.0,A372,"[5, 1]",{5: 1},SBS1,SBS1,0.9978783573935543,0.0303988471453358,True
+"deux artefacts, K = 8",SBS18,501,8,S + garde-fou,3,5.0,1753;A196;A197;A19A,"[5, 6]",{},SBS45,SBS45,0.9987828360766076,0.998782836076608,False
+"deux artefacts, K = 8",SBS18,502,8,C,1,5.0,0746;2238;A26M;A372,,,SBS60,SBS60,0.999913369153968,0.0030889761353346,False
+"deux artefacts, K = 8",SBS18,502,8,S,1,5.0,0746;2238;A26M;A372,"[5, 3]",{},SBS60,SBS60,0.999913369153968,0.0030889761353346,False
+"deux artefacts, K = 8",SBS18,502,8,S,2,1.0,A26M;A372,"[1, 3]",{},SBS1,SBS1,0.9996139023212248,0.0312981928501776,True
+"deux artefacts, K = 8",SBS18,502,8,S,3,7.0,A26M;A372,"[7, 3]",{},SBS1,SBS1,0.9995148630401844,0.0308186542758981,True
+"deux artefacts, K = 8",SBS18,502,8,S + garde-fou,1,5.0,0746;2238;A26M;A372,"[5, 3]",{3: 5},SBS60,SBS60,0.999913369153968,0.0030889761353346,False
+"deux artefacts, K = 8",SBS18,502,8,S + garde-fou,2,1.0,A26M;A372,"[1, 3]",{},SBS1,SBS1,0.9996139023212248,0.0312981928501776,True
+"deux artefacts, K = 8",SBS18,502,8,S + garde-fou,3,7.0,A26M;A372,"[7, 3]",{3: 7},SBS1,SBS1,0.9995148630401844,0.0308186542758981,True
+"deux artefacts, K = 8",SBS18,503,8,C,1,2.0,0746;2244;A26M;A372,,,SBS60,SBS60,0.999859766061462,0.0028780889225663,False
+"deux artefacts, K = 8",SBS18,503,8,S,1,2.0,0746;2244;A26M;A372,"[2, 5, 4, 6]",{},SBS60,SBS60,0.999859766061462,0.0028780889225663,False
+"deux artefacts, K = 8",SBS18,503,8,S,2,3.0,A196;A197;A19A,"[3, 5]",{},SBS45,SBS45,0.999671188493533,0.9996711884935332,False
+"deux artefacts, K = 8",SBS18,503,8,S,3,6.0,A19A,"[6, 1]",{},SBS4,SBS4,0.9928884274461895,0.8691807475985917,True
+"deux artefacts, K = 8",SBS18,503,8,S + garde-fou,1,2.0,0746;2244;A26M;A372,"[2, 5, 4, 6]","{5: 2, 4: 2, 6: 2}",SBS60,SBS60,0.999859766061462,0.0028780889225663,False
+"deux artefacts, K = 8",SBS18,503,8,S + garde-fou,2,3.0,A196;A197;A19A,"[3, 5]",{},SBS45,SBS45,0.999671188493533,0.9996711884935332,False
+"deux artefacts, K = 8",SBS18,503,8,S + garde-fou,3,6.0,A19A,"[6, 1]",{},SBS4,SBS4,0.9928884274461895,0.8691807475985917,True
+"deux artefacts, K = 8",SBS18,504,8,C,1,5.0,1945;A196;A197;A19A,,,SBS45,SBS45,0.999554105916176,0.9995541059161756,False
+"deux artefacts, K = 8",SBS18,504,8,S,1,5.0,1945;A196;A197;A19A,"[5, 2, 7]",{},SBS45,SBS45,0.999554105916176,0.9995541059161756,False
+"deux artefacts, K = 8",SBS18,504,8,S,2,2.0,0746;2238;A26M;A372,"[2, 6, 1]",{},SBS60,SBS60,0.9998506737179595,0.0038084938274716,False
+"deux artefacts, K = 8",SBS18,504,8,S,3,0.0,A196,[0],{},SBS13,SBS13,0.9876061105809536,0.1813490678282721,True
+"deux artefacts, K = 8",SBS18,504,8,S + garde-fou,1,2.0,0746;2238;A26M;A372,"[5, 2, 7]",{5: 2},SBS60,SBS60,0.9998651486096178,0.0036795345091253,False
+"deux artefacts, K = 8",SBS18,504,8,S + garde-fou,2,5.0,1945;A196;A197;A19A,[5],{},SBS45,SBS45,0.999560877328044,0.9995608773280442,False
+"deux artefacts, K = 8",SBS18,504,8,S + garde-fou,3,0.0,A196,[0],{},SBS13,SBS13,0.9863145894125156,0.1881757898080081,True
+"deux artefacts, K = 8",SBS18,505,8,C,1,3.0,1441;1945;A196;A197;A19A,,,SBS45,SBS45,0.9996435299291022,0.9996435299291022,False
+"deux artefacts, K = 8",SBS18,505,8,S,1,3.0,1441;1945;A196;A197;A19A,"[3, 4, 6, 5, 2]",{},SBS45,SBS45,0.9996435299291022,0.9996435299291022,False
+"deux artefacts, K = 8",SBS18,505,8,S,2,1.0,0746;A26M;A372,"[1, 6, 2, 4]",{},SBS60,SBS60,0.9997989427761158,0.0034765260703885,False
+"deux artefacts, K = 8",SBS18,505,8,S,3,7.0,A196;A197,"[7, 2, 0]",{},SBS13,SBS13,0.9603424866934124,0.2658605791456416,True
+"deux artefacts, K = 8",SBS18,505,8,S + garde-fou,1,4.0,0746;A26M;A372,"[3, 4, 6, 5, 2]","{3: 4, 6: 4, 5: 2}",SBS60,SBS60,0.9999397673088412,0.0032729927370359,False
+"deux artefacts, K = 8",SBS18,505,8,S + garde-fou,2,1.0,1441;1945;A196;A197;A19A,"[1, 3]",{3: 1},SBS45,SBS45,0.9996305992457278,0.9996305992457276,False
+"deux artefacts, K = 8",SBS18,505,8,S + garde-fou,3,7.0,A196;A197,"[7, 5, 2]","{5: 7, 2: 5}",SBS13,SBS13,0.9498175096016688,0.299525936753044,True
+"deux artefacts, K = 8",SBS18,506,8,C,1,1.0,A196;A197;A19A,,,SBS45,SBS45,0.999632071326782,0.9996320713267816,False
+"deux artefacts, K = 8",SBS18,506,8,S,1,1.0,A196;A197;A19A,"[1, 7, 6]",{},SBS45,SBS45,0.999632071326782,0.9996320713267816,False
+"deux artefacts, K = 8",SBS18,506,8,S,2,4.0,0746;A26M;A372,"[4, 6, 3]",{},SBS60,SBS60,0.999831712260769,0.0032925489407086,False
+"deux artefacts, K = 8",SBS18,506,8,S,3,2.0,A196;A197,"[2, 7, 3]",{},SBS13,SBS13,0.9734440969995316,0.2198938859384973,True
+"deux artefacts, K = 8",SBS18,506,8,S + garde-fou,1,7.0,0746;A26M;A372,"[1, 7, 6]","{1: 7, 6: 7}",SBS60,SBS60,0.9998085734583092,0.0028827207467017,False
+"deux artefacts, K = 8",SBS18,506,8,S + garde-fou,2,1.0,A196;A197;A19A,"[1, 3]",{},SBS45,SBS45,0.9996711504535842,0.999671150453584,False
+"deux artefacts, K = 8",SBS18,506,8,S + garde-fou,3,0.0,A196;A197,"[0, 4]",{},SBS4,SBS4,0.9907223669637432,0.85380125153223,True
+"deux artefacts, K = 8",SBS18,507,8,C,1,2.0,1945;2122;A196;A197;A19A,,,SBS45,SBS45,0.9995287323974278,0.9995287323974278,False
+"deux artefacts, K = 8",SBS18,507,8,S,1,2.0,1945;2122;A196;A197;A19A,"[2, 4, 3]",{},SBS45,SBS45,0.9995287323974278,0.9995287323974278,False
+"deux artefacts, K = 8",SBS18,507,8,S,2,7.0,A196;A197;A19A,"[7, 3, 0, 5]",{},SBS13,SBS13,0.984853561999464,0.182655989946737,True
+"deux artefacts, K = 8",SBS18,507,8,S,3,0.0,A196;A197;A19A,"[0, 4, 1]",{},SBS13,SBS13,0.9840217051465424,0.1597796236196115,True
+"deux artefacts, K = 8",SBS18,507,8,S + garde-fou,1,4.0,0746;A26M;A372,"[2, 4, 3]","{2: 4, 3: 4}",SBS60,SBS60,0.9999210872795984,0.0029507364631572,False
+"deux artefacts, K = 8",SBS18,507,8,S + garde-fou,2,1.0,2122;A196;A197;A19A,"[1, 5]",{},SBS45,SBS45,0.9991704708362544,0.9991704708362552,False
+"deux artefacts, K = 8",SBS18,507,8,S + garde-fou,3,5.0,A196;A197;A19A,"[5, 2]",{},SBS13,SBS13,0.9770848436877972,0.1854810519919962,True
+"deux artefacts, K = 8",SBS18,508,8,C,1,5.0,0746;2238;A26M;A372,,,SBS60,SBS60,0.9999219453407912,0.0033278556154727,False
+"deux artefacts, K = 8",SBS18,508,8,S,1,5.0,0746;2238;A26M;A372,"[5, 0, 2, 1, 6]",{},SBS60,SBS60,0.9999219453407912,0.0033278556154727,False
+"deux artefacts, K = 8",SBS18,508,8,S,2,1.0,A196;A197;A19A,"[1, 6]",{},SBS45,SBS45,0.9996037306630492,0.999603730663049,False
+"deux artefacts, K = 8",SBS18,508,8,S,3,6.0,2284;A196;A19A,"[6, 2]",{},SBS13,SBS13,0.988870804076056,0.1562618850712424,True
+"deux artefacts, K = 8",SBS18,508,8,S + garde-fou,1,5.0,0746;2238;A26M;A372,"[5, 0, 2, 1, 6]","{0: 5, 1: 5, 6: 5}",SBS60,SBS60,0.9999219453407912,0.0033278556154727,False
+"deux artefacts, K = 8",SBS18,508,8,S + garde-fou,2,1.0,A196;A197;A19A,"[1, 6]",{},SBS45,SBS45,0.9996037306630492,0.999603730663049,False
+"deux artefacts, K = 8",SBS18,508,8,S + garde-fou,3,6.0,2284;A196;A19A,"[6, 2]",{},SBS13,SBS13,0.988870804076056,0.1562618850712424,True
+"deux artefacts, K = 8",SBS18,509,8,C,1,2.0,0746;2184;A26M;A372,,,SBS60,SBS60,0.999791497267262,0.0037042674433163,False
+"deux artefacts, K = 8",SBS18,509,8,S,1,2.0,0746;2184;A26M;A372,"[2, 7, 3]",{},SBS60,SBS60,0.999791497267262,0.0037042674433163,False
+"deux artefacts, K = 8",SBS18,509,8,S,2,4.0,A196;A197;A19A,"[4, 7, 3]",{},SBS45,SBS45,0.999480240975084,0.9994802409750836,False
+"deux artefacts, K = 8",SBS18,509,8,S,3,7.0,A196,[7],{},SBS13,SBS13,0.9767701193286014,0.2010465964563001,True
+"deux artefacts, K = 8",SBS18,509,8,S + garde-fou,1,2.0,0746;2184;A26M;A372,"[2, 7, 3]","{7: 2, 3: 2}",SBS60,SBS60,0.999791497267262,0.0037042674433163,False
+"deux artefacts, K = 8",SBS18,509,8,S + garde-fou,2,4.0,A196;A197;A19A,"[4, 7, 3]",{},SBS45,SBS45,0.999480240975084,0.9994802409750836,False
+"deux artefacts, K = 8",SBS18,509,8,S + garde-fou,3,7.0,A196,[7],{},SBS13,SBS13,0.9767701193286014,0.2010465964563001,True
+"deux artefacts, K = 9",SBS10a,500,9,C,1,7.0,0746;2244;A26M;A372,,,SBS60,SBS60,0.9998086076923608,0.0020514764484497,False
+"deux artefacts, K = 9",SBS10a,500,9,S,1,7.0,0746;2244;A26M;A372,"[7, 0, 4, 3]",{},SBS60,SBS60,0.9998086076923608,0.0020514764484497,False
+"deux artefacts, K = 9",SBS10a,500,9,S,2,5.0,A196;A197;A19A,"[5, 0]",{},SBS45,SBS45,0.9990384087659482,0.9990384087659484,False
+"deux artefacts, K = 9",SBS10a,500,9,S,3,4.0,A196;A19A,"[4, 3, 0]",{},SBS10a,SBS10a,0.999918223741035,0.1508821811106772,True
+"deux artefacts, K = 9",SBS10a,500,9,S + garde-fou,1,7.0,0746;2244;A26M;A372,"[7, 0, 4, 3]",{3: 7},SBS60,SBS60,0.9998086076923608,0.0020514764484497,False
+"deux artefacts, K = 9",SBS10a,500,9,S + garde-fou,2,5.0,A196;A197;A19A,"[5, 0]",{},SBS45,SBS45,0.9990384087659482,0.9990384087659484,False
+"deux artefacts, K = 9",SBS10a,500,9,S + garde-fou,3,4.0,A196;A19A,"[4, 3, 0]",{},SBS10a,SBS10a,0.999918223741035,0.1508821811106772,True
+"deux artefacts, K = 9",SBS10a,501,9,C,1,8.0,0746;2244;A26M;A372,,,SBS60,SBS60,0.9997881907405884,0.0023731604244172,False
+"deux artefacts, K = 9",SBS10a,501,9,S,1,8.0,0746;2244;A26M;A372,"[8, 6, 5, 3, 2]",{},SBS60,SBS60,0.9997881907405884,0.0023731604244172,False
+"deux artefacts, K = 9",SBS10a,501,9,S,2,3.0,1753;A196;A19A,"[3, 5, 1, 4]",{},SBS45,SBS45,0.99738712009559,0.9973871200955896,False
+"deux artefacts, K = 9",SBS10a,501,9,S,3,6.0,0746;A26M;A372,"[6, 2]",{},SBS1,SBS1,0.9988769493132986,0.0314503251801558,True
+"deux artefacts, K = 9",SBS10a,501,9,S + garde-fou,1,8.0,0746;2244;A26M;A372,"[8, 6, 5, 3, 2]","{6: 8, 5: 8, 3: 8}",SBS60,SBS60,0.9997881907405884,0.0023731604244172,False
+"deux artefacts, K = 9",SBS10a,501,9,S + garde-fou,2,3.0,1753;A196;A19A,"[3, 5, 1, 4]",{},SBS45,SBS45,0.99738712009559,0.9973871200955896,False
+"deux artefacts, K = 9",SBS10a,501,9,S + garde-fou,3,6.0,0746;A26M;A372,"[6, 2]",{},SBS1,SBS1,0.9988769493132986,0.0314503251801558,True
+"deux artefacts, K = 9",SBS10a,502,9,C,1,4.0,0746;2238;A26M;A372,,,SBS60,SBS60,0.9999115307545698,0.0030849228280308,False
+"deux artefacts, K = 9",SBS10a,502,9,S,1,4.0,0746;2238;A26M;A372,"[4, 8, 7]",{},SBS60,SBS60,0.9999115307545698,0.0030849228280308,False
+"deux artefacts, K = 9",SBS10a,502,9,S,2,8.0,A196;A197;A19A,"[8, 2, 1]",{},SBS45,SBS45,0.9960143154773292,0.9960143154773292,False
+"deux artefacts, K = 9",SBS10a,502,9,S,3,2.0,A196;A197,"[2, 1]",{},SBS10a,SBS10a,0.9999298835269086,0.1499630210789066,True
+"deux artefacts, K = 9",SBS10a,502,9,S + garde-fou,1,4.0,0746;2238;A26M;A372,"[4, 8, 7]","{8: 4, 7: 4}",SBS60,SBS60,0.9999115307545698,0.0030849228280308,False
+"deux artefacts, K = 9",SBS10a,502,9,S + garde-fou,2,8.0,A196;A197;A19A,"[8, 2, 1]",{},SBS45,SBS45,0.9960143154773292,0.9960143154773292,False
+"deux artefacts, K = 9",SBS10a,502,9,S + garde-fou,3,2.0,A196;A197,"[2, 1]",{},SBS10a,SBS10a,0.9999298835269086,0.1499630210789066,True
+"deux artefacts, K = 9",SBS10a,503,9,C,1,4.0,1441;A196;A197;A19A,,,SBS10a,SBS10a,0.9998556184487218,0.1516797122222395,True
+"deux artefacts, K = 9",SBS10a,503,9,S,1,4.0,1441;A196;A197;A19A,"[4, 2, 8, 1, 7, 5]",{},SBS10a,SBS10a,0.9998556184487218,0.1516797122222395,True
+"deux artefacts, K = 9",SBS10a,503,9,S,2,6.0,1441;A196;A197;A19A,"[6, 5, 2]",{},SBS10a,SBS10a,0.999817230316336,0.1510970275776363,True
+"deux artefacts, K = 9",SBS10a,503,9,S,3,5.0,0746;2238;A26M;A372,"[5, 0, 2]",{},SBS60,SBS60,0.999804603094211,0.0031457175573475,False
+"deux artefacts, K = 9",SBS10a,503,9,S + garde-fou,1,2.0,0746;2238;A26M;A372,"[4, 2, 8, 1, 7, 5]","{4: 2, 8: 2, 1: 4}",SBS60,SBS60,0.9998190132054294,0.0028085280634211,False
+"deux artefacts, K = 9",SBS10a,503,9,S + garde-fou,2,6.0,A196;A197;A19A,"[6, 8, 7, 3]",{},SBS45,SBS45,0.9992935696400234,0.9992935696400236,False
+"deux artefacts, K = 9",SBS10a,503,9,S + garde-fou,3,8.0,A196;A197;A19A,"[8, 3]",{},SBS10a,SBS10a,0.999877647081988,0.1516350288022949,True
+"deux artefacts, K = 9",SBS10a,504,9,C,1,2.0,0782;1945;A196;A197;A19A,,,SBS45,SBS45,0.9969658631242304,0.9969658631242304,False
+"deux artefacts, K = 9",SBS10a,504,9,S,1,2.0,0782;1945;A196;A197;A19A,"[2, 7, 1, 3]",{},SBS45,SBS45,0.9969658631242304,0.9969658631242304,False
+"deux artefacts, K = 9",SBS10a,504,9,S,2,8.0,0746;2238;A26M;A372,"[8, 3, 4, 5]",{},SBS60,SBS60,0.9998556765059262,0.0043902474805262,False
+"deux artefacts, K = 9",SBS10a,504,9,S,3,3.0,A196;A19A;A26M,"[3, 6]",{},SBS13,SBS13,0.990083816823135,0.1638000267333256,True
+"deux artefacts, K = 9",SBS10a,504,9,S + garde-fou,1,7.0,0746;2238;A26M;A372,"[2, 7, 1, 3]","{2: 7, 1: 7, 3: 7}",SBS60,SBS60,0.9998305450904316,0.0035621612064217,False
+"deux artefacts, K = 9",SBS10a,504,9,S + garde-fou,2,8.0,0782;1945;A196;A197;A19A,"[8, 3]",{},SBS45,SBS45,0.999660701625782,0.999660701625782,False
+"deux artefacts, K = 9",SBS10a,504,9,S + garde-fou,3,5.0,A196;A19A;A26M,"[5, 6]",{},SBS13,SBS13,0.9912191488951718,0.1566131089720409,True
+"deux artefacts, K = 9",SBS10a,505,9,C,1,7.0,1441;A196;A197;A19A,,,SBS45,SBS45,0.999258290598816,0.9992582905988158,False
+"deux artefacts, K = 9",SBS10a,505,9,S,1,7.0,1441;A196;A197;A19A,"[7, 1, 0, 4, 3, 6, 8]",{},SBS45,SBS45,0.999258290598816,0.9992582905988158,False
+"deux artefacts, K = 9",SBS10a,505,9,S,2,3.0,0746;A26M;A372,"[3, 0, 2, 6, 4, 5]",{},SBS60,SBS60,0.9999459346743526,0.0036910431998651,False
+"deux artefacts, K = 9",SBS10a,505,9,S,3,4.0,0983;A196;A197,"[4, 2, 8, 6, 0]",{},SBS13,SBS13,0.9706723147339936,0.2036061643791168,True
+"deux artefacts, K = 9",SBS10a,505,9,S + garde-fou,1,1.0,0746;A26M;A372,"[7, 1, 0, 4, 3, 6, 8]","{7: 1, 0: 1, 4: 7, 3: 7, 6: 1}",SBS60,SBS60,0.9999728721924096,0.003452620590742,False
+"deux artefacts, K = 9",SBS10a,505,9,S + garde-fou,2,4.0,1441;A196;A197;A19A,"[4, 3, 8, 6, 0]",{8: 4},SBS45,SBS45,0.9993062908095574,0.9993062908095574,False
+"deux artefacts, K = 9",SBS10a,505,9,S + garde-fou,3,2.0,0983;A196;A197,"[2, 5, 8, 0, 7]",{5: 2},SBS13,SBS13,0.9664608089242912,0.2191846820551717,True
+"deux artefacts, K = 9",SBS10a,506,9,C,1,5.0,A196;A197;A19A,,,SBS10a,SBS10a,0.999930641424526,0.1489362885470505,True
+"deux artefacts, K = 9",SBS10a,506,9,S,1,5.0,A196;A197;A19A,"[5, 4, 0, 6, 7]",{},SBS10a,SBS10a,0.999930641424526,0.1489362885470505,True
+"deux artefacts, K = 9",SBS10a,506,9,S,2,0.0,0746;A26M;A372,"[0, 1, 3]",{},SBS60,SBS60,0.9999468242584332,0.0028328677259246,False
+"deux artefacts, K = 9",SBS10a,506,9,S,3,6.0,A196;A197,"[6, 7]",{},SBS10a,SBS10a,0.9999297131986316,0.1487822319370406,True
+"deux artefacts, K = 9",SBS10a,506,9,S + garde-fou,1,4.0,0746;A26M;A372,"[5, 4, 0, 6, 7]","{5: 4, 0: 4, 6: 4, 7: 4}",SBS60,SBS60,0.9999703751509692,0.0027067324050151,False
+"deux artefacts, K = 9",SBS10a,506,9,S + garde-fou,2,8.0,A196;A197;A19A,"[8, 2, 6]",{},SBS10a,SBS10a,0.9999381533466596,0.1489188778530322,True
+"deux artefacts, K = 9",SBS10a,506,9,S + garde-fou,3,7.0,A196;A197;A19A,"[7, 1]",{},SBS10a,SBS10a,0.9999146357787956,0.1497490271483185,True
+"deux artefacts, K = 9",SBS10a,507,9,C,1,6.0,1945;2063;A196;A197;A19A,,,SBS45,SBS45,0.9965067886913992,0.9965067886913994,False
+"deux artefacts, K = 9",SBS10a,507,9,S,1,6.0,1945;2063;A196;A197;A19A,"[6, 8, 1]",{},SBS45,SBS45,0.9965067886913992,0.9965067886913994,False
+"deux artefacts, K = 9",SBS10a,507,9,S,2,4.0,2293;A196;A197;A19A,"[4, 2, 7]",{},SBS10a,SBS10a,0.9997423047567904,0.1524327036927333,True
+"deux artefacts, K = 9",SBS10a,507,9,S,3,2.0,A196;A197;A19A,"[2, 5, 7, 0]",{},SBS10a,SBS10a,0.9995522458121482,0.1529148473980107,True
+"deux artefacts, K = 9",SBS10a,507,9,S + garde-fou,1,1.0,0746;A26M;A372,"[6, 8, 1]","{6: 1, 8: 1}",SBS60,SBS60,0.9999638043437348,0.0028645838901119,False
+"deux artefacts, K = 9",SBS10a,507,9,S + garde-fou,2,4.0,2063;A196;A197;A19A,"[4, 0, 2]",{0: 2},SBS45,SBS45,0.9988398201911474,0.9988398201911468,False
+"deux artefacts, K = 9",SBS10a,507,9,S + garde-fou,3,3.0,2293;A196;A197;A19A,"[3, 6]",{},SBS10a,SBS10a,0.9997407135493396,0.1516285358797509,True
+"deux artefacts, K = 9",SBS10a,508,9,C,1,5.0,0746;2238;A26M;A372,,,SBS60,SBS60,0.99989012267421,0.0031035997164883,False
+"deux artefacts, K = 9",SBS10a,508,9,S,1,5.0,0746;2238;A26M;A372,"[5, 2, 0, 6]",{},SBS60,SBS60,0.99989012267421,0.0031035997164883,False
+"deux artefacts, K = 9",SBS10a,508,9,S,2,8.0,A196;A197;A19A,"[8, 3, 7]",{},SBS45,SBS45,0.999658338035113,0.9996583380351136,False
+"deux artefacts, K = 9",SBS10a,508,9,S,3,3.0,2284;A196;A19A,"[3, 7, 0]",{},SBS13,SBS13,0.97738995953232,0.196269969263746,True
+"deux artefacts, K = 9",SBS10a,508,9,S + garde-fou,1,5.0,0746;2238;A26M;A372,"[5, 2, 0, 6]","{2: 5, 0: 5}",SBS60,SBS60,0.99989012267421,0.0031035997164883,False
+"deux artefacts, K = 9",SBS10a,508,9,S + garde-fou,2,8.0,A196;A197;A19A,"[8, 3, 7]",{},SBS45,SBS45,0.999658338035113,0.9996583380351136,False
+"deux artefacts, K = 9",SBS10a,508,9,S + garde-fou,3,3.0,2284;A196;A19A,"[3, 7, 0]",{},SBS13,SBS13,0.97738995953232,0.196269969263746,True
+"deux artefacts, K = 9",SBS10a,509,9,C,1,4.0,0746;A26M;A372,,,SBS60,SBS60,0.9998798643810224,0.0039013521943956,False
+"deux artefacts, K = 9",SBS10a,509,9,S,1,4.0,0746;A26M;A372,"[4, 3, 8, 1, 2, 6]",{},SBS60,SBS60,0.9998798643810224,0.0039013521943956,False
+"deux artefacts, K = 9",SBS10a,509,9,S,2,7.0,A196;A197,"[7, 1, 0, 3, 5]",{},SBS45,SBS45,0.9973425491636424,0.9973425491636426,False
+"deux artefacts, K = 9",SBS10a,509,9,S,3,1.0,A196,"[1, 0, 3, 5]",{},SBS13,SBS13,0.9809950966780794,0.112237675318212,True
+"deux artefacts, K = 9",SBS10a,509,9,S + garde-fou,1,4.0,0746;A26M;A372,"[4, 3, 8, 1, 2, 6]","{3: 4, 8: 4, 6: 3}",SBS60,SBS60,0.9998798643810224,0.0039013521943956,False
+"deux artefacts, K = 9",SBS10a,509,9,S + garde-fou,2,7.0,A196;A197,"[7, 1, 0, 3, 5]",{3: 7},SBS45,SBS45,0.9973425491636424,0.9973425491636426,False
+"deux artefacts, K = 9",SBS10a,509,9,S + garde-fou,3,1.0,A196,"[1, 0, 3, 5]",{},SBS13,SBS13,0.9809950966780794,0.112237675318212,True
+"deux artefacts, K = 9",SBS18,500,9,C,1,0.0,1040;A196;A197;A19A,,,SBS18,SBS18,0.94732995275805,0.367612783450816,True
+"deux artefacts, K = 9",SBS18,500,9,S,1,0.0,1040;A196;A197;A19A,"[0, 8, 5]",{},SBS18,SBS18,0.94732995275805,0.367612783450816,True
+"deux artefacts, K = 9",SBS18,500,9,S,2,8.0,0746;A26M;A372,"[8, 4, 1]",{},SBS60,SBS60,0.9999354631312104,0.003048430354256,False
+"deux artefacts, K = 9",SBS18,500,9,S,3,4.0,A196;A197,[4],{},SBS13,SBS13,0.9982424171013382,0.058650271954703,True
+"deux artefacts, K = 9",SBS18,500,9,S + garde-fou,1,0.0,1040;A196;A197;A19A,"[0, 8, 5]",{},SBS18,SBS18,0.94732995275805,0.367612783450816,True
+"deux artefacts, K = 9",SBS18,500,9,S + garde-fou,2,8.0,0746;A26M;A372,"[8, 4, 1]",{1: 8},SBS60,SBS60,0.9999354631312104,0.003048430354256,False
+"deux artefacts, K = 9",SBS18,500,9,S + garde-fou,3,4.0,A196;A197,[4],{},SBS13,SBS13,0.9982424171013382,0.058650271954703,True
+"deux artefacts, K = 9",SBS18,501,9,C,1,8.0,1753;A196;A197;A19A,,,SBS45,SBS45,0.9994748862675468,0.9994748862675468,False
+"deux artefacts, K = 9",SBS18,501,9,S,1,8.0,1753;A196;A197;A19A,"[8, 2, 7, 4]",{},SBS45,SBS45,0.9994748862675468,0.9994748862675468,False
+"deux artefacts, K = 9",SBS18,501,9,S,2,0.0,0746;A26M;A372,"[0, 7, 2, 3]",{},SBS60,SBS60,0.9999438732214934,0.0033471621829472,False
+"deux artefacts, K = 9",SBS18,501,9,S,3,2.0,A372,"[2, 3, 5]",{},SBS18,SBS60,0.9998185751169428,0.0044016545962249,True
+"deux artefacts, K = 9",SBS18,501,9,S + garde-fou,1,2.0,0746;A26M;A372,"[8, 2, 7, 4]","{8: 2, 4: 2}",SBS60,SBS60,0.9999457947179832,0.0027634513268075,False
+"deux artefacts, K = 9",SBS18,501,9,S + garde-fou,2,7.0,1753;A196;A197;A19A,"[7, 1]",{},SBS45,SBS45,0.9995889028635684,0.9995889028635686,False
+"deux artefacts, K = 9",SBS18,501,9,S + garde-fou,3,4.0,A372,"[4, 3, 6]",{6: 4},SBS18,SBS60,0.9998687551307958,0.0050666406288152,True
+"deux artefacts, K = 9",SBS18,502,9,C,1,4.0,0746;2238;A26M;A372,,,SBS60,SBS60,0.9998585914174706,0.002724251052682,False
+"deux artefacts, K = 9",SBS18,502,9,S,1,4.0,0746;2238;A26M;A372,"[4, 8, 7]",{},SBS60,SBS60,0.9998585914174706,0.002724251052682,False
+"deux artefacts, K = 9",SBS18,502,9,S,2,8.0,A26M;A372,"[8, 5]",{},SBS1,SBS1,0.9996010727364556,0.0309969731675215,True
+"deux artefacts, K = 9",SBS18,502,9,S,3,7.0,A196,[7],{},SBS45,SBS45,0.9995951613766534,0.9995951613766536,False
+"deux artefacts, K = 9",SBS18,502,9,S + garde-fou,1,4.0,0746;2238;A26M;A372,"[4, 8, 7]","{8: 4, 7: 4}",SBS60,SBS60,0.9998585914174706,0.002724251052682,False
+"deux artefacts, K = 9",SBS18,502,9,S + garde-fou,2,8.0,A26M;A372,"[8, 5]",{5: 8},SBS1,SBS1,0.9996010727364556,0.0309969731675215,True
+"deux artefacts, K = 9",SBS18,502,9,S + garde-fou,3,7.0,A196,[7],{},SBS45,SBS45,0.9995951613766534,0.9995951613766536,False
+"deux artefacts, K = 9",SBS18,503,9,C,1,7.0,0746;2244;A26M;A372,,,SBS60,SBS60,0.9998548310807782,0.0026304248043521,False
+"deux artefacts, K = 9",SBS18,503,9,S,1,7.0,0746;2244;A26M;A372,"[7, 2, 6, 4, 1]",{},SBS60,SBS60,0.9998548310807782,0.0026304248043521,False
+"deux artefacts, K = 9",SBS18,503,9,S,2,2.0,A196;A197;A19A,"[2, 1, 4]",{},SBS45,SBS45,0.9996781059081692,0.9996781059081687,False
+"deux artefacts, K = 9",SBS18,503,9,S,3,1.0,A196;A19A,"[1, 4, 3]",{},SBS4,SBS4,0.9931898222457524,0.8689154469800193,True
+"deux artefacts, K = 9",SBS18,503,9,S + garde-fou,1,7.0,0746;2244;A26M;A372,"[7, 2, 6, 4, 1]","{2: 7, 4: 7, 1: 7}",SBS60,SBS60,0.9998548310807782,0.0026304248043521,False
+"deux artefacts, K = 9",SBS18,503,9,S + garde-fou,2,2.0,A196;A197;A19A,"[2, 1, 4]",{4: 2},SBS45,SBS45,0.9996781059081692,0.9996781059081687,False
+"deux artefacts, K = 9",SBS18,503,9,S + garde-fou,3,1.0,A196;A19A,"[1, 4, 3]",{3: 1},SBS4,SBS4,0.9931898222457524,0.8689154469800193,True
+"deux artefacts, K = 9",SBS18,504,9,C,1,5.0,1945;A196;A197;A19A,,,SBS45,SBS45,0.9993526711795264,0.9993526711795264,False
+"deux artefacts, K = 9",SBS18,504,9,S,1,5.0,1945;A196;A197;A19A,"[5, 0, 7, 8]",{},SBS45,SBS45,0.9993526711795264,0.9993526711795264,False
+"deux artefacts, K = 9",SBS18,504,9,S,2,7.0,0746;2238;A26M;A372,"[7, 0, 8, 4]",{},SBS60,SBS60,0.9999028839960556,0.0037412850320072,False
+"deux artefacts, K = 9",SBS18,504,9,S,3,2.0,A196,"[2, 0]",{},SBS4,SBS4,0.9963666611312276,0.8457967283252408,True
+"deux artefacts, K = 9",SBS18,504,9,S + garde-fou,1,0.0,0746;2238;A26M;A372,"[5, 0, 7, 8]","{5: 0, 7: 0}",SBS60,SBS60,0.9998467853156856,0.0035209257438579,False
+"deux artefacts, K = 9",SBS18,504,9,S + garde-fou,2,8.0,1945;A196;A197;A19A,[8],{},SBS45,SBS45,0.9995635590793248,0.9995635590793248,False
+"deux artefacts, K = 9",SBS18,504,9,S + garde-fou,3,1.0,A196,[1],{},SBS13,SBS13,0.9915526883658,0.1567537651884297,True
+"deux artefacts, K = 9",SBS18,505,9,C,1,2.0,1441;1945;A196;A197;A19A,,,SBS45,SBS45,0.9995504632093418,0.9995504632093416,False
+"deux artefacts, K = 9",SBS18,505,9,S,1,2.0,1441;1945;A196;A197;A19A,"[2, 7, 0, 4, 1, 6]",{},SBS45,SBS45,0.9995504632093418,0.9995504632093416,False
+"deux artefacts, K = 9",SBS18,505,9,S,2,8.0,0746;A26M;A372,"[8, 5, 4, 7, 0]",{},SBS60,SBS60,0.999903834984997,0.0031405594018967,False
+"deux artefacts, K = 9",SBS18,505,9,S,3,0.0,A196;A197,"[0, 6]",{},SBS13,SBS13,0.9672814145438516,0.2631350677657134,True
+"deux artefacts, K = 9",SBS18,505,9,S + garde-fou,1,7.0,0746;A26M;A372,"[2, 7, 0, 4, 1, 6]","{2: 7, 0: 7, 4: 2, 1: 7}",SBS60,SBS60,0.9998625681159689,0.0029580299035469,False
+"deux artefacts, K = 9",SBS18,505,9,S + garde-fou,2,5.0,1441;1945;A196;A197;A19A,"[5, 6, 2]","{6: 5, 2: 5}",SBS45,SBS45,0.9996270175529112,0.9996270175529112,False
+"deux artefacts, K = 9",SBS18,505,9,S + garde-fou,3,0.0,A196;A197,"[0, 2]",{},SBS13,SBS13,0.9720161990382444,0.2505635610622507,True
+"deux artefacts, K = 9",SBS18,506,9,C,1,1.0,0746;A26M;A372,,,SBS60,SBS60,0.9997971118786037,0.0026323671293433,False
+"deux artefacts, K = 9",SBS18,506,9,S,1,1.0,0746;A26M;A372,"[1, 0, 2, 3]",{},SBS60,SBS60,0.9997971118786037,0.0026323671293433,False
+"deux artefacts, K = 9",SBS18,506,9,S,2,6.0,2238;A26M;A372,"[6, 7, 5]",{},SBS60,SBS60,0.999655972926378,0.0043134209759144,False
+"deux artefacts, K = 9",SBS18,506,9,S,3,8.0,A196;A19A,"[8, 3, 2]",{},SBS45,SBS45,0.9996382320570107,0.9996382320570104,False
+"deux artefacts, K = 9",SBS18,506,9,S + garde-fou,1,1.0,0746;A26M;A372,"[1, 0, 2, 3]","{0: 1, 2: 1, 3: 1}",SBS60,SBS60,0.9997971118786037,0.0026323671293433,False
+"deux artefacts, K = 9",SBS18,506,9,S + garde-fou,2,6.0,2238;A26M;A372,"[6, 7, 5]",{},SBS60,SBS60,0.999655972926378,0.0043134209759144,False
+"deux artefacts, K = 9",SBS18,506,9,S + garde-fou,3,8.0,A196;A19A,"[8, 3, 2]",{3: 8},SBS45,SBS45,0.9996382320570107,0.9996382320570104,False
+"deux artefacts, K = 9",SBS18,507,9,C,1,2.0,1945;2122;A196;A197;A19A,,,SBS45,SBS45,0.999534830460614,0.9995348304606136,False
+"deux artefacts, K = 9",SBS18,507,9,S,1,2.0,1945;2122;A196;A197;A19A,"[2, 7, 0, 6]",{},SBS45,SBS45,0.999534830460614,0.9995348304606136,False
+"deux artefacts, K = 9",SBS18,507,9,S,2,4.0,A196;A197;A19A,"[4, 8, 5, 7, 3, 0]",{},SBS13,SBS13,0.98605242959695,0.185115363291307,True
+"deux artefacts, K = 9",SBS18,507,9,S,3,7.0,A196;A197;A19A,"[7, 5, 1, 3]",{},SBS13,SBS13,0.9937501647241038,0.1273323360093607,True
+"deux artefacts, K = 9",SBS18,507,9,S + garde-fou,1,7.0,0746;A26M;A372,"[2, 7, 0, 6]","{2: 7, 0: 7}",SBS60,SBS60,0.999901210554704,0.0027261867352556,False
+"deux artefacts, K = 9",SBS18,507,9,S + garde-fou,2,5.0,1945;2122;A196;A197;A19A,"[5, 0, 2]",{2: 5},SBS45,SBS45,0.9995150948670576,0.9995150948670576,False
+"deux artefacts, K = 9",SBS18,507,9,S + garde-fou,3,3.0,A196;A197;A19A,"[3, 8, 6]",{6: 8},SBS13,SBS13,0.97249118299704,0.2442235916824287,True
+"deux artefacts, K = 9",SBS18,508,9,C,1,1.0,0746;2238;A26M;A372,,,SBS60,SBS60,0.9998286530536992,0.0030063079544534,False
+"deux artefacts, K = 9",SBS18,508,9,S,1,1.0,0746;2238;A26M;A372,"[1, 3, 8, 5, 7, 2]",{},SBS60,SBS60,0.9998286530536992,0.0030063079544534,False
+"deux artefacts, K = 9",SBS18,508,9,S,2,6.0,A196;A197;A19A,"[6, 8, 3, 7]",{},SBS45,SBS45,0.9996025919584068,0.999602591958407,False
+"deux artefacts, K = 9",SBS18,508,9,S,3,2.0,2284;A196;A19A,"[2, 4]",{},SBS13,SBS13,0.9895459179556284,0.1482678704748171,True
+"deux artefacts, K = 9",SBS18,508,9,S + garde-fou,1,1.0,0746;2238;A26M;A372,"[1, 3, 8, 5, 7, 2]","{3: 1, 5: 1, 7: 1, 2: 1}",SBS60,SBS60,0.9998286530536992,0.0030063079544534,False
+"deux artefacts, K = 9",SBS18,508,9,S + garde-fou,2,6.0,A196;A197;A19A,"[6, 8, 3, 7]",{3: 6},SBS45,SBS45,0.9996025919584068,0.999602591958407,False
+"deux artefacts, K = 9",SBS18,508,9,S + garde-fou,3,2.0,2284;A196;A19A,"[2, 4]",{},SBS13,SBS13,0.9895459179556284,0.1482678704748171,True
+"deux artefacts, K = 9",SBS18,509,9,C,1,4.0,0746;2184;A26M;A372,,,SBS60,SBS60,0.9998695710488962,0.0037026833000036,False
+"deux artefacts, K = 9",SBS18,509,9,S,1,4.0,0746;2184;A26M;A372,"[4, 8, 6]",{},SBS60,SBS60,0.9998695710488962,0.0037026833000036,False
+"deux artefacts, K = 9",SBS18,509,9,S,2,7.0,A196,"[7, 3]",{},SBS45,SBS45,0.9995600079841708,0.9995600079841712,False
+"deux artefacts, K = 9",SBS18,509,9,S,3,8.0,A197;A19A,"[8, 2, 3, 0]",{},SBS4,SBS45,0.9969327780440866,0.9969327780440866,True
+"deux artefacts, K = 9",SBS18,509,9,S + garde-fou,1,4.0,0746;2184;A26M;A372,"[4, 8, 6]","{8: 4, 6: 4}",SBS60,SBS60,0.9998695710488962,0.0037026833000036,False
+"deux artefacts, K = 9",SBS18,509,9,S + garde-fou,2,7.0,A196,"[7, 3]",{3: 7},SBS45,SBS45,0.9995600079841708,0.9995600079841712,False
+"deux artefacts, K = 9",SBS18,509,9,S + garde-fou,3,8.0,A197;A19A,"[8, 2, 3, 0]",{},SBS4,SBS45,0.9969327780440866,0.9969327780440866,True
+"un artefact, K = 8",SBS10a,500,8,C,1,0.0,A196;A197;A19A,,,SBS10a,SBS10a,0.999907561619412,0.1481592687354305,True
+"un artefact, K = 8",SBS10a,500,8,S,1,0.0,A196;A197;A19A,"[0, 3]",{},SBS10a,SBS10a,0.999907561619412,0.1481592687354305,True
+"un artefact, K = 8",SBS10a,500,8,S,2,5.0,1945;A196;A197;A19A,"[5, 7]",{},SBS10a,SBS10a,0.9998997201710004,0.1480674684352551,True
+"un artefact, K = 8",SBS10a,500,8,S,3,1.0,A196;A19A,[1],{},SBS13,SBS13,0.9891496770620324,0.0983499871152416,True
+"un artefact, K = 8",SBS10a,500,8,S + garde-fou,1,0.0,A196;A197;A19A,"[0, 3]",{},SBS10a,SBS10a,0.999907561619412,0.1481592687354305,True
+"un artefact, K = 8",SBS10a,500,8,S + garde-fou,2,5.0,1945;A196;A197;A19A,"[5, 7]",{},SBS10a,SBS10a,0.9998997201710004,0.1480674684352551,True
+"un artefact, K = 8",SBS10a,500,8,S + garde-fou,3,1.0,A196;A19A,[1],{},SBS13,SBS13,0.9891496770620324,0.0983499871152416,True
+"un artefact, K = 8",SBS10a,501,8,C,1,5.0,A196;A197;A19A,,,SBS10a,SBS10a,0.9999130408346708,0.1497520080675204,True
+"un artefact, K = 8",SBS10a,501,8,S,1,5.0,A196;A197;A19A,"[5, 7, 1]",{},SBS10a,SBS10a,0.9999130408346708,0.1497520080675204,True
+"un artefact, K = 8",SBS10a,501,8,S,2,3.0,A196,[3],{},SBS10a,SBS10a,0.9998918579751546,0.1503035480776787,True
+"un artefact, K = 8",SBS10a,501,8,S,3,0.0,A197,[0],{},SBS10a,SBS10a,0.9998971606904488,0.1500112024688987,True
+"un artefact, K = 8",SBS10a,501,8,S + garde-fou,1,5.0,A196;A197;A19A,"[5, 7, 1]",{1: 5},SBS10a,SBS10a,0.9999130408346708,0.1497520080675204,True
+"un artefact, K = 8",SBS10a,501,8,S + garde-fou,2,3.0,A196,[3],{},SBS10a,SBS10a,0.9998918579751546,0.1503035480776787,True
+"un artefact, K = 8",SBS10a,501,8,S + garde-fou,3,0.0,A197,[0],{},SBS10a,SBS10a,0.9998971606904488,0.1500112024688987,True
+"un artefact, K = 8",SBS10a,502,8,C,1,4.0,A196;A197,,,SBS10a,SBS10a,0.999928286415729,0.1515827265707613,True
+"un artefact, K = 8",SBS10a,502,8,S,1,4.0,A196;A197,"[4, 3]",{},SBS10a,SBS10a,0.999928286415729,0.1515827265707613,True
+"un artefact, K = 8",SBS10a,502,8,S,2,5.0,A196;A197,"[5, 1, 3]",{},SBS10a,SBS10a,0.9999226674642314,0.1514413072943634,True
+"un artefact, K = 8",SBS10a,502,8,S,3,6.0,A196;A197,"[6, 2, 1]",{},SBS13,SBS13,0.968713173330248,0.2101539291657272,True
+"un artefact, K = 8",SBS10a,502,8,S + garde-fou,1,4.0,A196;A197,"[4, 3]",{},SBS10a,SBS10a,0.999928286415729,0.1515827265707613,True
+"un artefact, K = 8",SBS10a,502,8,S + garde-fou,2,5.0,A196;A197,"[5, 1, 3]",{},SBS10a,SBS10a,0.9999226674642314,0.1514413072943634,True
+"un artefact, K = 8",SBS10a,502,8,S + garde-fou,3,6.0,A196;A197,"[6, 2, 1]",{},SBS13,SBS13,0.968713173330248,0.2101539291657272,True
+"un artefact, K = 8",SBS10a,503,8,C,1,7.0,A196;A24D,,,SBS13,SBS13,0.985217144620751,0.1548102223106934,True
+"un artefact, K = 8",SBS10a,503,8,S,1,7.0,A196;A24D,"[7, 5, 4]",{},SBS13,SBS13,0.985217144620751,0.1548102223106934,True
+"un artefact, K = 8",SBS10a,503,8,S,2,4.0,A196;A24D,"[4, 6, 0]",{},SBS13,SBS13,0.9856961129248532,0.0795900432133166,True
+"un artefact, K = 8",SBS10a,503,8,S,3,1.0,A196;A197,"[1, 3, 5]",{},SBS10a,SBS10a,0.9999056211824324,0.150182978380901,True
+"un artefact, K = 8",SBS10a,503,8,S + garde-fou,1,7.0,A196;A24D,"[7, 5, 4]",{},SBS13,SBS13,0.985217144620751,0.1548102223106934,True
+"un artefact, K = 8",SBS10a,503,8,S + garde-fou,2,4.0,A196;A24D,"[4, 6, 0]",{},SBS13,SBS13,0.9856961129248532,0.0795900432133166,True
+"un artefact, K = 8",SBS10a,503,8,S + garde-fou,3,1.0,A196;A197,"[1, 3, 5]",{},SBS10a,SBS10a,0.9999056211824324,0.150182978380901,True
+"un artefact, K = 8",SBS10a,504,8,C,1,3.0,A196;A197;A19A,,,SBS45,SBS45,0.9989318113541944,0.998931811354194,False
+"un artefact, K = 8",SBS10a,504,8,S,1,3.0,A196;A197;A19A,"[3, 4]",{},SBS45,SBS45,0.9989318113541944,0.998931811354194,False
+"un artefact, K = 8",SBS10a,504,8,S,2,5.0,A196,[5],{},SBS10a,SBS10a,0.9998976800595668,0.1500111545292767,True
+"un artefact, K = 8",SBS10a,504,8,S,3,,,[],{},,,,,
+"un artefact, K = 8",SBS10a,504,8,S + garde-fou,1,3.0,A196;A197;A19A,"[3, 4]",{},SBS45,SBS45,0.9989318113541944,0.998931811354194,False
+"un artefact, K = 8",SBS10a,504,8,S + garde-fou,2,5.0,A196,[5],{},SBS10a,SBS10a,0.9998976800595668,0.1500111545292767,True
+"un artefact, K = 8",SBS10a,504,8,S + garde-fou,3,,,[],{},,,,,
+"un artefact, K = 8",SBS10a,505,8,C,1,3.0,A196;A197;A19A,,,SBS45,SBS45,0.9970899651910192,0.9970899651910192,False
+"un artefact, K = 8",SBS10a,505,8,S,1,3.0,A196;A197;A19A,"[3, 6, 5]",{},SBS45,SBS45,0.9970899651910192,0.9970899651910192,False
+"un artefact, K = 8",SBS10a,505,8,S,2,5.0,A196;A197;A27T,"[5, 1, 7]",{},SBS10a,SBS10a,0.9999231815375336,0.1501230314355694,True
+"un artefact, K = 8",SBS10a,505,8,S,3,1.0,A196;A197;A27T,"[1, 2]",{},SBS10a,SBS10a,0.9998396311408824,0.150023061983221,True
+"un artefact, K = 8",SBS10a,505,8,S + garde-fou,1,3.0,A196;A197;A19A,"[3, 6, 5]",{5: 3},SBS45,SBS45,0.9970899651910192,0.9970899651910192,False
+"un artefact, K = 8",SBS10a,505,8,S + garde-fou,2,5.0,A196;A197;A27T,"[5, 1, 7]",{},SBS10a,SBS10a,0.9999231815375336,0.1501230314355694,True
+"un artefact, K = 8",SBS10a,505,8,S + garde-fou,3,1.0,A196;A197;A27T,"[1, 2]",{},SBS10a,SBS10a,0.9998396311408824,0.150023061983221,True
+"un artefact, K = 8",SBS10a,506,8,C,1,2.0,A196;A197;A19A,,,SBS45,SBS45,0.9961058632644736,0.996105863264474,False
+"un artefact, K = 8",SBS10a,506,8,S,1,2.0,A196;A197;A19A,"[2, 4, 3]",{},SBS45,SBS45,0.9961058632644736,0.996105863264474,False
+"un artefact, K = 8",SBS10a,506,8,S,2,0.0,A196;A197,"[0, 7, 3]",{},SBS10a,SBS10a,0.9999149954432756,0.1514532587701765,True
+"un artefact, K = 8",SBS10a,506,8,S,3,7.0,A196;A197,"[7, 6]",{},SBS13,SBS13,0.9827515202689528,0.1599170238590785,True
+"un artefact, K = 8",SBS10a,506,8,S + garde-fou,1,2.0,A196;A197;A19A,"[2, 4, 3]",{},SBS45,SBS45,0.9961058632644736,0.996105863264474,False
+"un artefact, K = 8",SBS10a,506,8,S + garde-fou,2,0.0,A196;A197,"[0, 7, 3]",{},SBS10a,SBS10a,0.9999149954432756,0.1514532587701765,True
+"un artefact, K = 8",SBS10a,506,8,S + garde-fou,3,7.0,A196;A197,"[7, 6]",{},SBS13,SBS13,0.9827515202689528,0.1599170238590785,True
+"un artefact, K = 8",SBS10a,507,8,C,1,3.0,A196;A197;A19A,,,SBS45,SBS45,0.9965185965768372,0.9965185965768372,False
+"un artefact, K = 8",SBS10a,507,8,S,1,3.0,A196;A197;A19A,"[3, 4]",{},SBS45,SBS45,0.9965185965768372,0.9965185965768372,False
+"un artefact, K = 8",SBS10a,507,8,S,2,5.0,2063;A196;A197;A19A,"[5, 1, 6]",{},SBS10a,SBS10a,0.9999181677976248,0.1507198354595832,True
+"un artefact, K = 8",SBS10a,507,8,S,3,7.0,1945,"[7, 0, 1]",{},SBS1,SBS1,0.9996024823809798,0.0304282983645255,True
+"un artefact, K = 8",SBS10a,507,8,S + garde-fou,1,3.0,A196;A197;A19A,"[3, 4]",{},SBS45,SBS45,0.9965185965768372,0.9965185965768372,False
+"un artefact, K = 8",SBS10a,507,8,S + garde-fou,2,5.0,2063;A196;A197;A19A,"[5, 1, 6]",{},SBS10a,SBS10a,0.9999181677976248,0.1507198354595832,True
+"un artefact, K = 8",SBS10a,507,8,S + garde-fou,3,7.0,1945,"[7, 0, 1]",{},SBS1,SBS1,0.9996024823809798,0.0304282983645255,True
+"un artefact, K = 8",SBS10a,508,8,C,1,4.0,A196;A197;A19A,,,SBS10a,SBS10a,0.9997968113148944,0.149661086542426,True
+"un artefact, K = 8",SBS10a,508,8,S,1,4.0,A196;A197;A19A,"[4, 3]",{},SBS10a,SBS10a,0.9997968113148944,0.149661086542426,True
+"un artefact, K = 8",SBS10a,508,8,S,2,1.0,A196;A19A,"[1, 3]",{},SBS10a,SBS10a,0.9997761998756184,0.1510828507687567,True
+"un artefact, K = 8",SBS10a,508,8,S,3,2.0,A196;A197,"[2, 7]",{},SBS10a,SBS10a,0.9997965261190914,0.1518686623017713,True
+"un artefact, K = 8",SBS10a,508,8,S + garde-fou,1,4.0,A196;A197;A19A,"[4, 3]",{},SBS10a,SBS10a,0.9997968113148944,0.149661086542426,True
+"un artefact, K = 8",SBS10a,508,8,S + garde-fou,2,1.0,A196;A19A,"[1, 3]",{},SBS10a,SBS10a,0.9997761998756184,0.1510828507687567,True
+"un artefact, K = 8",SBS10a,508,8,S + garde-fou,3,2.0,A196;A197,"[2, 7]",{},SBS10a,SBS10a,0.9997965261190914,0.1518686623017713,True
+"un artefact, K = 8",SBS10a,509,8,C,1,4.0,1267;A196;A197;A19A,,,SBS10a,SBS10a,0.999917122467706,0.1508855111740258,True
+"un artefact, K = 8",SBS10a,509,8,S,1,4.0,1267;A196;A197;A19A,"[4, 3, 1, 5]",{},SBS10a,SBS10a,0.999917122467706,0.1508855111740258,True
+"un artefact, K = 8",SBS10a,509,8,S,2,1.0,A196;A19A,"[1, 5, 6]",{},SBS10a,SBS10a,0.9999315596433768,0.151921931599491,True
+"un artefact, K = 8",SBS10a,509,8,S,3,6.0,1267;A196;A197;A19A,"[6, 7]",{},SBS10a,SBS10a,0.999930637102153,0.1521061814825698,True
+"un artefact, K = 8",SBS10a,509,8,S + garde-fou,1,4.0,1267;A196;A197;A19A,"[4, 3, 1, 5]",{},SBS10a,SBS10a,0.999917122467706,0.1508855111740258,True
+"un artefact, K = 8",SBS10a,509,8,S + garde-fou,2,1.0,A196;A19A,"[1, 5, 6]",{},SBS10a,SBS10a,0.9999315596433768,0.151921931599491,True
+"un artefact, K = 8",SBS10a,509,8,S + garde-fou,3,6.0,1267;A196;A197;A19A,"[6, 7]",{},SBS10a,SBS10a,0.999930637102153,0.1521061814825698,True
+"un artefact, K = 8",SBS18,500,8,C,1,5.0,A196;A19A,,,SBS45,SBS45,0.999421552343272,0.999421552343272,False
+"un artefact, K = 8",SBS18,500,8,S,1,5.0,A196;A19A,"[5, 4]",{},SBS45,SBS45,0.999421552343272,0.999421552343272,False
+"un artefact, K = 8",SBS18,500,8,S,2,0.0,A196;A19A,"[0, 4]",{},SBS13,SBS13,0.9935376674239672,0.1153382462478909,True
+"un artefact, K = 8",SBS18,500,8,S,3,1.0,A196;A19A,"[1, 6]",{},SBS13,SBS13,0.9950273387070114,0.0907682048396538,True
+"un artefact, K = 8",SBS18,500,8,S + garde-fou,1,5.0,A196;A19A,"[5, 4]",{},SBS45,SBS45,0.999421552343272,0.999421552343272,False
+"un artefact, K = 8",SBS18,500,8,S + garde-fou,2,0.0,A196;A19A,"[0, 4]",{},SBS13,SBS13,0.9935376674239672,0.1153382462478909,True
+"un artefact, K = 8",SBS18,500,8,S + garde-fou,3,1.0,A196;A19A,"[1, 6]",{},SBS13,SBS13,0.9950273387070114,0.0907682048396538,True
+"un artefact, K = 8",SBS18,501,8,C,1,2.0,A196;A19A,,,SBS45,SBS45,0.9995525250937882,0.9995525250937884,False
+"un artefact, K = 8",SBS18,501,8,S,1,2.0,A196;A19A,"[2, 4, 7]",{},SBS45,SBS45,0.9995525250937882,0.9995525250937884,False
+"un artefact, K = 8",SBS18,501,8,S,2,0.0,1753;A196,[0],{},SBS18,SBS4,0.7065133970677904,0.2334811443550467,True
+"un artefact, K = 8",SBS18,501,8,S,3,6.0,1753;A196;A197,[6],{},SBS4,SBS45,0.9992028465463826,0.9992028465463828,True
+"un artefact, K = 8",SBS18,501,8,S + garde-fou,1,2.0,A196;A19A,"[2, 4, 7]",{},SBS45,SBS45,0.9995525250937882,0.9995525250937884,False
+"un artefact, K = 8",SBS18,501,8,S + garde-fou,2,0.0,1753;A196,[0],{},SBS18,SBS4,0.7065133970677904,0.2334811443550467,True
+"un artefact, K = 8",SBS18,501,8,S + garde-fou,3,6.0,1753;A196;A197,[6],{},SBS4,SBS45,0.9992028465463826,0.9992028465463828,True
+"un artefact, K = 8",SBS18,502,8,C,1,3.0,A196;A197;A19A,,,SBS45,SBS45,0.999455465920599,0.999455465920599,False
+"un artefact, K = 8",SBS18,502,8,S,1,3.0,A196;A197;A19A,"[3, 4]",{},SBS45,SBS45,0.999455465920599,0.999455465920599,False
+"un artefact, K = 8",SBS18,502,8,S,2,4.0,A196;A197;A24D,"[4, 1]",{},SBS18,SBS18,0.969811535177316,0.4867521336316374,True
+"un artefact, K = 8",SBS18,502,8,S,3,,,[],{},,,,,
+"un artefact, K = 8",SBS18,502,8,S + garde-fou,1,3.0,A196;A197;A19A,"[3, 4]",{},SBS45,SBS45,0.999455465920599,0.999455465920599,False
+"un artefact, K = 8",SBS18,502,8,S + garde-fou,2,4.0,A196;A197;A24D,"[4, 1]",{},SBS18,SBS18,0.969811535177316,0.4867521336316374,True
+"un artefact, K = 8",SBS18,502,8,S + garde-fou,3,,,[],{},,,,,
+"un artefact, K = 8",SBS18,503,8,C,1,4.0,A196;A197,,,SBS18,SBS18,0.9477768266432368,0.3400484010456251,True
+"un artefact, K = 8",SBS18,503,8,S,1,4.0,A196;A197,"[4, 3, 1]",{},SBS18,SBS18,0.9477768266432368,0.3400484010456251,True
+"un artefact, K = 8",SBS18,503,8,S,2,0.0,A196;A197,"[0, 3]",{},SBS13,SBS13,0.9936652841083358,0.0860625453348143,True
+"un artefact, K = 8",SBS18,503,8,S,3,6.0,A196;A197,[6],{},SBS13,SBS13,0.9923921085764064,0.0798618143628237,True
+"un artefact, K = 8",SBS18,503,8,S + garde-fou,1,4.0,A196;A197,"[4, 3, 1]",{},SBS18,SBS18,0.9477768266432368,0.3400484010456251,True
+"un artefact, K = 8",SBS18,503,8,S + garde-fou,2,0.0,A196;A197,"[0, 3]",{},SBS13,SBS13,0.9936652841083358,0.0860625453348143,True
+"un artefact, K = 8",SBS18,503,8,S + garde-fou,3,6.0,A196;A197,[6],{},SBS13,SBS13,0.9923921085764064,0.0798618143628237,True
+"un artefact, K = 8",SBS18,504,8,C,1,3.0,A196;A197;A19A,,,SBS45,SBS45,0.9995301098532304,0.9995301098532304,False
+"un artefact, K = 8",SBS18,504,8,S,1,3.0,A196;A197;A19A,[3],{},SBS45,SBS45,0.9995301098532304,0.9995301098532304,False
+"un artefact, K = 8",SBS18,504,8,S,2,4.0,A196;A197,[4],{},SBS18,SBS18,0.9747616072440248,0.4692203874513864,True
+"un artefact, K = 8",SBS18,504,8,S,3,2.0,0782,[2],{},SBS4,SBS4,0.9955042979215204,0.863942406792245,True
+"un artefact, K = 8",SBS18,504,8,S + garde-fou,1,3.0,A196;A197;A19A,[3],{},SBS45,SBS45,0.9995301098532304,0.9995301098532304,False
+"un artefact, K = 8",SBS18,504,8,S + garde-fou,2,4.0,A196;A197,[4],{},SBS18,SBS18,0.9747616072440248,0.4692203874513864,True
+"un artefact, K = 8",SBS18,504,8,S + garde-fou,3,2.0,0782,[2],{},SBS4,SBS4,0.9955042979215204,0.863942406792245,True
+"un artefact, K = 8",SBS18,505,8,C,1,5.0,A196;A197;A19A,,,SBS45,SBS45,0.9995309969917328,0.9995309969917332,False
+"un artefact, K = 8",SBS18,505,8,S,1,5.0,A196;A197;A19A,"[5, 7, 6, 4]",{},SBS45,SBS45,0.9995309969917328,0.9995309969917332,False
+"un artefact, K = 8",SBS18,505,8,S,2,0.0,A196;A197;A19A,"[0, 7, 4]",{},SBS13,SBS13,0.9931399426877924,0.1472253889003097,True
+"un artefact, K = 8",SBS18,505,8,S,3,2.0,A196;A197;A19A,"[2, 1]",{},SBS13,SBS13,0.9928303528592892,0.1271879624965525,True
+"un artefact, K = 8",SBS18,505,8,S + garde-fou,1,5.0,A196;A197;A19A,"[5, 7, 6, 4]",{6: 5},SBS45,SBS45,0.9995309969917328,0.9995309969917332,False
+"un artefact, K = 8",SBS18,505,8,S + garde-fou,2,0.0,A196;A197;A19A,"[0, 7, 4]",{4: 0},SBS13,SBS13,0.9931399426877924,0.1472253889003097,True
+"un artefact, K = 8",SBS18,505,8,S + garde-fou,3,2.0,A196;A197;A19A,"[2, 1]",{},SBS13,SBS13,0.9928303528592892,0.1271879624965525,True
+"un artefact, K = 8",SBS18,506,8,C,1,0.0,A196;A197,,,SBS45,SBS45,0.9994500048500288,0.9994500048500288,False
+"un artefact, K = 8",SBS18,506,8,S,1,0.0,A196;A197,"[0, 6, 1]",{},SBS45,SBS45,0.9994500048500288,0.9994500048500288,False
+"un artefact, K = 8",SBS18,506,8,S,2,4.0,A197;A19A,[4],{},SBS45,SBS45,0.999348657690828,0.9993486576908276,False
+"un artefact, K = 8",SBS18,506,8,S,3,6.0,A197,[6],{},SBS13,SBS13,0.994230342465673,0.1311788390558189,True
+"un artefact, K = 8",SBS18,506,8,S + garde-fou,1,0.0,A196;A197,"[0, 6, 1]",{},SBS45,SBS45,0.9994500048500288,0.9994500048500288,False
+"un artefact, K = 8",SBS18,506,8,S + garde-fou,2,4.0,A197;A19A,[4],{},SBS45,SBS45,0.999348657690828,0.9993486576908276,False
+"un artefact, K = 8",SBS18,506,8,S + garde-fou,3,6.0,A197,[6],{},SBS13,SBS13,0.994230342465673,0.1311788390558189,True
+"un artefact, K = 8",SBS18,507,8,C,1,4.0,A196;A19A,,,SBS45,SBS45,0.9994176025655416,0.9994176025655412,False
+"un artefact, K = 8",SBS18,507,8,S,1,4.0,A196;A19A,"[4, 0]",{},SBS45,SBS45,0.9994176025655416,0.9994176025655412,False
+"un artefact, K = 8",SBS18,507,8,S,2,0.0,A196;A19A,"[0, 7, 3]",{},SBS13,SBS13,0.9908074817718142,0.1164368081185057,True
+"un artefact, K = 8",SBS18,507,8,S,3,7.0,A196;A19A,[7],{},SBS13,SBS13,0.9784089115312896,0.1348343448936221,True
+"un artefact, K = 8",SBS18,507,8,S + garde-fou,1,4.0,A196;A19A,"[4, 0]",{},SBS45,SBS45,0.9994176025655416,0.9994176025655412,False
+"un artefact, K = 8",SBS18,507,8,S + garde-fou,2,0.0,A196;A19A,"[0, 7, 3]",{},SBS13,SBS13,0.9908074817718142,0.1164368081185057,True
+"un artefact, K = 8",SBS18,507,8,S + garde-fou,3,7.0,A196;A19A,[7],{},SBS13,SBS13,0.9784089115312896,0.1348343448936221,True
+"un artefact, K = 8",SBS18,508,8,C,1,3.0,A196;A19A,,,SBS45,SBS45,0.9995093583931812,0.9995093583931812,False
+"un artefact, K = 8",SBS18,508,8,S,1,3.0,A196;A19A,[3],{},SBS45,SBS45,0.9995093583931812,0.9995093583931812,False
+"un artefact, K = 8",SBS18,508,8,S,2,7.0,A19A,[7],{},SBS13,SBS13,0.9850034163758588,0.1119178461717214,True
+"un artefact, K = 8",SBS18,508,8,S,3,6.0,A196;A19A,[6],{},SBS13,SBS13,0.979818813353974,0.1595297351354049,True
+"un artefact, K = 8",SBS18,508,8,S + garde-fou,1,3.0,A196;A19A,[3],{},SBS45,SBS45,0.9995093583931812,0.9995093583931812,False
+"un artefact, K = 8",SBS18,508,8,S + garde-fou,2,7.0,A19A,[7],{},SBS13,SBS13,0.9850034163758588,0.1119178461717214,True
+"un artefact, K = 8",SBS18,508,8,S + garde-fou,3,6.0,A196;A19A,[6],{},SBS13,SBS13,0.979818813353974,0.1595297351354049,True
+"un artefact, K = 8",SBS18,509,8,C,1,3.0,A196;A197,,,SBS45,SBS45,0.9994442735425244,0.9994442735425249,False
+"un artefact, K = 8",SBS18,509,8,S,1,3.0,A196;A197,"[3, 1]",{},SBS45,SBS45,0.9994442735425244,0.9994442735425249,False
+"un artefact, K = 8",SBS18,509,8,S,2,0.0,A196,"[0, 7, 1]",{},SBS13,SBS13,0.9908829876953948,0.1140861093083246,True
+"un artefact, K = 8",SBS18,509,8,S,3,7.0,A196,[7],{},SBS13,SBS13,0.9934189662880096,0.0897694196091431,True
+"un artefact, K = 8",SBS18,509,8,S + garde-fou,1,3.0,A196;A197,"[3, 1]",{},SBS45,SBS45,0.9994442735425244,0.9994442735425249,False
+"un artefact, K = 8",SBS18,509,8,S + garde-fou,2,0.0,A196,"[0, 7, 1]",{},SBS13,SBS13,0.9908829876953948,0.1140861093083246,True
+"un artefact, K = 8",SBS18,509,8,S + garde-fou,3,7.0,A196,[7],{},SBS13,SBS13,0.9934189662880096,0.0897694196091431,True
+"un artefact, K = 9",SBS10a,500,9,C,1,1.0,A196;A197;A19A,,,SBS10a,SBS10a,0.9999091779586788,0.148020627577081,True
+"un artefact, K = 9",SBS10a,500,9,S,1,1.0,A196;A197;A19A,"[1, 4]",{},SBS10a,SBS10a,0.9999091779586788,0.148020627577081,True
+"un artefact, K = 9",SBS10a,500,9,S,2,2.0,1945;A196;A197,"[2, 8]",{},SBS10a,SBS10a,0.9999184809605228,0.1475937594479128,True
+"un artefact, K = 9",SBS10a,500,9,S,3,5.0,A196;A19A,[5],{},SBS13,SBS13,0.9959623626008568,0.0588119014774848,True
+"un artefact, K = 9",SBS10a,500,9,S + garde-fou,1,1.0,A196;A197;A19A,"[1, 4]",{},SBS10a,SBS10a,0.9999091779586788,0.148020627577081,True
+"un artefact, K = 9",SBS10a,500,9,S + garde-fou,2,2.0,1945;A196;A197,"[2, 8]",{},SBS10a,SBS10a,0.9999184809605228,0.1475937594479128,True
+"un artefact, K = 9",SBS10a,500,9,S + garde-fou,3,5.0,A196;A19A,[5],{},SBS13,SBS13,0.9959623626008568,0.0588119014774848,True
+"un artefact, K = 9",SBS10a,501,9,C,1,5.0,A196;A197;A19A,,,SBS45,SBS45,0.997992724545995,0.9979927245459947,False
+"un artefact, K = 9",SBS10a,501,9,S,1,5.0,A196;A197;A19A,"[5, 0]",{},SBS45,SBS45,0.997992724545995,0.9979927245459947,False
+"un artefact, K = 9",SBS10a,501,9,S,2,1.0,A196,[1],{},SBS10a,SBS10a,0.9999008301594388,0.14979513252899,True
+"un artefact, K = 9",SBS10a,501,9,S,3,,,[],{},,,,,
+"un artefact, K = 9",SBS10a,501,9,S + garde-fou,1,5.0,A196;A197;A19A,"[5, 0]",{},SBS45,SBS45,0.997992724545995,0.9979927245459947,False
+"un artefact, K = 9",SBS10a,501,9,S + garde-fou,2,1.0,A196,[1],{},SBS10a,SBS10a,0.9999008301594388,0.14979513252899,True
+"un artefact, K = 9",SBS10a,501,9,S + garde-fou,3,,,[],{},,,,,
+"un artefact, K = 9",SBS10a,502,9,C,1,3.0,A196;A197,,,SBS10a,SBS10a,0.99993678794113,0.151383960127813,True
+"un artefact, K = 9",SBS10a,502,9,S,1,3.0,A196;A197,"[3, 7]",{},SBS10a,SBS10a,0.99993678794113,0.151383960127813,True
+"un artefact, K = 9",SBS10a,502,9,S,2,8.0,A196;A197,"[8, 6]",{},SBS10a,SBS10a,0.9999301559208144,0.1516001365789935,True
+"un artefact, K = 9",SBS10a,502,9,S,3,5.0,A196;A197,"[5, 6, 7]",{},SBS10a,SBS10a,0.9999239860639816,0.1511556119955198,True
+"un artefact, K = 9",SBS10a,502,9,S + garde-fou,1,3.0,A196;A197,"[3, 7]",{},SBS10a,SBS10a,0.99993678794113,0.151383960127813,True
+"un artefact, K = 9",SBS10a,502,9,S + garde-fou,2,8.0,A196;A197,"[8, 6]",{},SBS10a,SBS10a,0.9999301559208144,0.1516001365789935,True
+"un artefact, K = 9",SBS10a,502,9,S + garde-fou,3,5.0,A196;A197,"[5, 6, 7]",{},SBS10a,SBS10a,0.9999239860639816,0.1511556119955198,True
+"un artefact, K = 9",SBS10a,503,9,C,1,8.0,A196;A19A,,,SBS45,SBS45,0.9987499598488548,0.9987499598488546,False
+"un artefact, K = 9",SBS10a,503,9,S,1,8.0,A196;A19A,"[8, 2, 1]",{},SBS45,SBS45,0.9987499598488548,0.9987499598488546,False
+"un artefact, K = 9",SBS10a,503,9,S,2,3.0,A196;A24D,"[3, 0, 1]",{},SBS13,SBS13,0.986677447914067,0.1017480509110123,True
+"un artefact, K = 9",SBS10a,503,9,S,3,1.0,A196;A19A;A24D,"[1, 7]",{},SBS13,SBS13,0.975150413595639,0.1654676740017773,True
+"un artefact, K = 9",SBS10a,503,9,S + garde-fou,1,8.0,A196;A19A,"[8, 2, 1]",{},SBS45,SBS45,0.9987499598488548,0.9987499598488546,False
+"un artefact, K = 9",SBS10a,503,9,S + garde-fou,2,3.0,A196;A24D,"[3, 0, 1]",{},SBS13,SBS13,0.986677447914067,0.1017480509110123,True
+"un artefact, K = 9",SBS10a,503,9,S + garde-fou,3,1.0,A196;A19A;A24D,"[1, 7]",{},SBS13,SBS13,0.975150413595639,0.1654676740017773,True
+"un artefact, K = 9",SBS10a,504,9,C,1,3.0,A196;A197;A19A,,,SBS45,SBS45,0.999436328566856,0.9994363285668564,False
+"un artefact, K = 9",SBS10a,504,9,S,1,3.0,A196;A197;A19A,[3],{},SBS45,SBS45,0.999436328566856,0.9994363285668564,False
+"un artefact, K = 9",SBS10a,504,9,S,2,7.0,A196,[7],{},SBS10a,SBS10a,0.9999106873681292,0.1514166148566421,True
+"un artefact, K = 9",SBS10a,504,9,S,3,,,[],{},,,,,
+"un artefact, K = 9",SBS10a,504,9,S + garde-fou,1,3.0,A196;A197;A19A,[3],{},SBS45,SBS45,0.999436328566856,0.9994363285668564,False
+"un artefact, K = 9",SBS10a,504,9,S + garde-fou,2,7.0,A196,[7],{},SBS10a,SBS10a,0.9999106873681292,0.1514166148566421,True
+"un artefact, K = 9",SBS10a,504,9,S + garde-fou,3,,,[],{},,,,,
+"un artefact, K = 9",SBS10a,505,9,C,1,2.0,A196;A197;A19A,,,SBS45,SBS45,0.9942439276010212,0.994243927601022,False
+"un artefact, K = 9",SBS10a,505,9,S,1,2.0,A196;A197;A19A,"[2, 7, 1]",{},SBS45,SBS45,0.9942439276010212,0.994243927601022,False
+"un artefact, K = 9",SBS10a,505,9,S,2,4.0,A196;A197;A27T,"[4, 7, 3, 5, 8]",{},SBS10a,SBS10a,0.999876334328484,0.149876580703068,True
+"un artefact, K = 9",SBS10a,505,9,S,3,7.0,A196;A197;A27T,"[7, 3, 5]",{},SBS10a,SBS10a,0.9998518006763548,0.1502067190655117,True
+"un artefact, K = 9",SBS10a,505,9,S + garde-fou,1,2.0,A196;A197;A19A,"[2, 7, 1]",{},SBS45,SBS45,0.9942439276010212,0.994243927601022,False
+"un artefact, K = 9",SBS10a,505,9,S + garde-fou,2,4.0,A196;A197;A27T,"[4, 7, 3, 5, 8]",{},SBS10a,SBS10a,0.999876334328484,0.149876580703068,True
+"un artefact, K = 9",SBS10a,505,9,S + garde-fou,3,7.0,A196;A197;A27T,"[7, 3, 5]",{},SBS10a,SBS10a,0.9998518006763548,0.1502067190655117,True
+"un artefact, K = 9",SBS10a,506,9,C,1,6.0,A196;A197;A19A,,,SBS45,SBS45,0.997354528298368,0.997354528298368,False
+"un artefact, K = 9",SBS10a,506,9,S,1,6.0,A196;A197;A19A,"[6, 7, 5, 2]",{},SBS45,SBS45,0.997354528298368,0.997354528298368,False
+"un artefact, K = 9",SBS10a,506,9,S,2,1.0,A196;A197,"[1, 0, 7]",{},SBS10a,SBS10a,0.9999173778543892,0.1506144970588022,True
+"un artefact, K = 9",SBS10a,506,9,S,3,7.0,A196;A197,"[7, 3, 8]",{},SBS13,SBS13,0.9872633439369078,0.1545926400443322,True
+"un artefact, K = 9",SBS10a,506,9,S + garde-fou,1,6.0,A196;A197;A19A,"[6, 7, 5, 2]",{},SBS45,SBS45,0.997354528298368,0.997354528298368,False
+"un artefact, K = 9",SBS10a,506,9,S + garde-fou,2,1.0,A196;A197,"[1, 0, 7]",{},SBS10a,SBS10a,0.9999173778543892,0.1506144970588022,True
+"un artefact, K = 9",SBS10a,506,9,S + garde-fou,3,7.0,A196;A197,"[7, 3, 8]",{},SBS13,SBS13,0.9872633439369078,0.1545926400443322,True
+"un artefact, K = 9",SBS10a,507,9,C,1,5.0,A196;A197;A19A,,,SBS45,SBS45,0.9987998501598228,0.998799850159823,False
+"un artefact, K = 9",SBS10a,507,9,S,1,5.0,A196;A197;A19A,"[5, 0, 1]",{},SBS45,SBS45,0.9987998501598228,0.998799850159823,False
+"un artefact, K = 9",SBS10a,507,9,S,2,3.0,A196;A197,"[3, 6]",{},SBS10a,SBS10a,0.9999236192693818,0.1508993784877173,True
+"un artefact, K = 9",SBS10a,507,9,S,3,0.0,2063;A196;A197;A19A,"[0, 7]",{},SBS10a,SBS10a,0.9999227584039,0.1513813759611415,True
+"un artefact, K = 9",SBS10a,507,9,S + garde-fou,1,5.0,A196;A197;A19A,"[5, 0, 1]",{},SBS45,SBS45,0.9987998501598228,0.998799850159823,False
+"un artefact, K = 9",SBS10a,507,9,S + garde-fou,2,3.0,A196;A197,"[3, 6]",{},SBS10a,SBS10a,0.9999236192693818,0.1508993784877173,True
+"un artefact, K = 9",SBS10a,507,9,S + garde-fou,3,0.0,2063;A196;A197;A19A,"[0, 7]",{},SBS10a,SBS10a,0.9999227584039,0.1513813759611415,True
+"un artefact, K = 9",SBS10a,508,9,C,1,8.0,2293;A196;A197;A19A,,,SBS45,SBS45,0.9986001567982504,0.9986001567982504,False
+"un artefact, K = 9",SBS10a,508,9,S,1,8.0,2293;A196;A197;A19A,"[8, 1, 4]",{},SBS45,SBS45,0.9986001567982504,0.9986001567982504,False
+"un artefact, K = 9",SBS10a,508,9,S,2,3.0,A196;A197;A19A,"[3, 4]",{},SBS10a,SBS10a,0.9997850899562756,0.1495068513551268,True
+"un artefact, K = 9",SBS10a,508,9,S,3,0.0,A196;A19A,"[0, 7]",{},SBS10a,SBS10a,0.9997542468077631,0.1505271658649364,True
+"un artefact, K = 9",SBS10a,508,9,S + garde-fou,1,8.0,2293;A196;A197;A19A,"[8, 1, 4]",{},SBS45,SBS45,0.9986001567982504,0.9986001567982504,False
+"un artefact, K = 9",SBS10a,508,9,S + garde-fou,2,3.0,A196;A197;A19A,"[3, 4]",{},SBS10a,SBS10a,0.9997850899562756,0.1495068513551268,True
+"un artefact, K = 9",SBS10a,508,9,S + garde-fou,3,0.0,A196;A19A,"[0, 7]",{},SBS10a,SBS10a,0.9997542468077631,0.1505271658649364,True
+"un artefact, K = 9",SBS10a,509,9,C,1,5.0,A196;A197;A19A,,,SBS45,SBS45,0.9985472320684295,0.9985472320684292,False
+"un artefact, K = 9",SBS10a,509,9,S,1,5.0,A196;A197;A19A,"[5, 0, 4, 3]",{},SBS45,SBS45,0.9985472320684295,0.9985472320684292,False
+"un artefact, K = 9",SBS10a,509,9,S,2,1.0,1267;A196;A19A,"[1, 6, 8, 7]",{},SBS10a,SBS10a,0.999923290611714,0.1503820097929201,True
+"un artefact, K = 9",SBS10a,509,9,S,3,6.0,A196;A197;A19A,"[6, 7]",{},SBS10a,SBS10a,0.9999104608490428,0.1515291716422498,True
+"un artefact, K = 9",SBS10a,509,9,S + garde-fou,1,5.0,A196;A197;A19A,"[5, 0, 4, 3]",{},SBS45,SBS45,0.9985472320684295,0.9985472320684292,False
+"un artefact, K = 9",SBS10a,509,9,S + garde-fou,2,1.0,1267;A196;A19A,"[1, 6, 8, 7]",{},SBS10a,SBS10a,0.999923290611714,0.1503820097929201,True
+"un artefact, K = 9",SBS10a,509,9,S + garde-fou,3,6.0,A196;A197;A19A,"[6, 7]",{},SBS10a,SBS10a,0.9999104608490428,0.1515291716422498,True
+"un artefact, K = 9",SBS18,500,9,C,1,3.0,A196;A19A,,,SBS45,SBS45,0.9994559215688764,0.9994559215688764,False
+"un artefact, K = 9",SBS18,500,9,S,1,3.0,A196;A19A,"[3, 1]",{},SBS45,SBS45,0.9994559215688764,0.9994559215688764,False
+"un artefact, K = 9",SBS18,500,9,S,2,7.0,A196;A19A,"[7, 2, 0, 8]",{},SBS13,SBS13,0.9975500550569648,0.079665059141012,True
+"un artefact, K = 9",SBS18,500,9,S,3,1.0,A196;A197,"[1, 8]",{},SBS4,SBS45,0.9990964244993648,0.9990964244993648,True
+"un artefact, K = 9",SBS18,500,9,S + garde-fou,1,3.0,A196;A19A,"[3, 1]",{},SBS45,SBS45,0.9994559215688764,0.9994559215688764,False
+"un artefact, K = 9",SBS18,500,9,S + garde-fou,2,7.0,A196;A19A,"[7, 2, 0, 8]",{},SBS13,SBS13,0.9975500550569648,0.079665059141012,True
+"un artefact, K = 9",SBS18,500,9,S + garde-fou,3,1.0,A196;A197,"[1, 8]",{},SBS4,SBS45,0.9990964244993648,0.9990964244993648,True
+"un artefact, K = 9",SBS18,501,9,C,1,5.0,A196;A19A,,,SBS45,SBS45,0.9995115956825976,0.9995115956825976,False
+"un artefact, K = 9",SBS18,501,9,S,1,5.0,A196;A19A,"[5, 2, 7]",{},SBS45,SBS45,0.9995115956825976,0.9995115956825976,False
+"un artefact, K = 9",SBS18,501,9,S,2,4.0,1753;A196;A19A,"[4, 8, 2]",{},en trop,SBS4,0.7742545967642234,0.3798886174262332,False
+"un artefact, K = 9",SBS18,501,9,S,3,0.0,1753;A197,[0],{},SBS4,SBS45,0.9989901798097482,0.9989901798097484,True
+"un artefact, K = 9",SBS18,501,9,S + garde-fou,1,5.0,A196;A19A,"[5, 2, 7]",{},SBS45,SBS45,0.9995115956825976,0.9995115956825976,False
+"un artefact, K = 9",SBS18,501,9,S + garde-fou,2,4.0,1753;A196;A19A,"[4, 8, 2]",{},en trop,SBS4,0.7742545967642234,0.3798886174262332,False
+"un artefact, K = 9",SBS18,501,9,S + garde-fou,3,0.0,1753;A197,[0],{},SBS4,SBS45,0.9989901798097482,0.9989901798097484,True
+"un artefact, K = 9",SBS18,502,9,C,1,7.0,A196;A197;A19A,,,SBS45,SBS45,0.9994724487953524,0.9994724487953526,False
+"un artefact, K = 9",SBS18,502,9,S,1,7.0,A196;A197;A19A,"[7, 2]",{},SBS45,SBS45,0.9994724487953524,0.9994724487953526,False
+"un artefact, K = 9",SBS18,502,9,S,2,1.0,A196;A197;A24D,[1],{},SBS18,SBS18,0.9579099322647182,0.3760526710549721,True
+"un artefact, K = 9",SBS18,502,9,S,3,,,[],{},,,,,
+"un artefact, K = 9",SBS18,502,9,S + garde-fou,1,7.0,A196;A197;A19A,"[7, 2]",{},SBS45,SBS45,0.9994724487953524,0.9994724487953526,False
+"un artefact, K = 9",SBS18,502,9,S + garde-fou,2,1.0,A196;A197;A24D,[1],{},SBS18,SBS18,0.9579099322647182,0.3760526710549721,True
+"un artefact, K = 9",SBS18,502,9,S + garde-fou,3,,,[],{},,,,,
+"un artefact, K = 9",SBS18,503,9,C,1,8.0,A196;A197,,,SBS18,SBS18,0.9651837459261802,0.4493369898313892,True
+"un artefact, K = 9",SBS18,503,9,S,1,8.0,A196;A197,"[8, 4, 1]",{},SBS18,SBS18,0.9651837459261802,0.4493369898313892,True
+"un artefact, K = 9",SBS18,503,9,S,2,3.0,A196;A197,"[3, 5]",{},SBS13,SBS13,0.9948531972484258,0.1143681717436157,True
+"un artefact, K = 9",SBS18,503,9,S,3,6.0,A196;A197,"[6, 4]",{},SBS13,SBS13,0.9854952259017304,0.1715777571709467,True
+"un artefact, K = 9",SBS18,503,9,S + garde-fou,1,8.0,A196;A197,"[8, 4, 1]",{},SBS18,SBS18,0.9651837459261802,0.4493369898313892,True
+"un artefact, K = 9",SBS18,503,9,S + garde-fou,2,3.0,A196;A197,"[3, 5]",{},SBS13,SBS13,0.9948531972484258,0.1143681717436157,True
+"un artefact, K = 9",SBS18,503,9,S + garde-fou,3,6.0,A196;A197,"[6, 4]",{},SBS13,SBS13,0.9854952259017304,0.1715777571709467,True
+"un artefact, K = 9",SBS18,504,9,C,1,3.0,A196;A197;A19A,,,SBS45,SBS45,0.9992942601600536,0.9992942601600534,False
+"un artefact, K = 9",SBS18,504,9,S,1,3.0,A196;A197;A19A,"[3, 4]",{},SBS45,SBS45,0.9992942601600536,0.9992942601600534,False
+"un artefact, K = 9",SBS18,504,9,S,2,2.0,A197,[2],{},SBS18,SBS18,0.9546233193570356,0.347447228762153,True
+"un artefact, K = 9",SBS18,504,9,S,3,,,[],{},,,,,
+"un artefact, K = 9",SBS18,504,9,S + garde-fou,1,3.0,A196;A197;A19A,"[3, 4]",{},SBS45,SBS45,0.9992942601600536,0.9992942601600534,False
+"un artefact, K = 9",SBS18,504,9,S + garde-fou,2,2.0,A197,[2],{},SBS18,SBS18,0.9546233193570356,0.347447228762153,True
+"un artefact, K = 9",SBS18,504,9,S + garde-fou,3,,,[],{},,,,,
+"un artefact, K = 9",SBS18,505,9,C,1,4.0,A196;A197;A19A,,,SBS45,SBS45,0.9995549053637922,0.9995549053637924,False
+"un artefact, K = 9",SBS18,505,9,S,1,4.0,A196;A197;A19A,"[4, 1, 5, 8]",{},SBS45,SBS45,0.9995549053637922,0.9995549053637924,False
+"un artefact, K = 9",SBS18,505,9,S,2,8.0,A196;A197;A19A,"[8, 7, 1, 0]",{},SBS13,SBS13,0.9928096372644972,0.0832357472244507,True
+"un artefact, K = 9",SBS18,505,9,S,3,3.0,A196;A197;A19A,"[3, 5, 2]",{},SBS13,SBS13,0.9978966118493856,0.0887345291634739,True
+"un artefact, K = 9",SBS18,505,9,S + garde-fou,1,4.0,A196;A197;A19A,"[4, 1, 5, 8]",{5: 4},SBS45,SBS45,0.9995549053637922,0.9995549053637924,False
+"un artefact, K = 9",SBS18,505,9,S + garde-fou,2,8.0,A196;A197;A19A,"[8, 7, 1, 0]",{0: 8},SBS13,SBS13,0.9928096372644972,0.0832357472244507,True
+"un artefact, K = 9",SBS18,505,9,S + garde-fou,3,3.0,A196;A197;A19A,"[3, 5, 2]",{2: 3},SBS13,SBS13,0.9978966118493856,0.0887345291634739,True
+"un artefact, K = 9",SBS18,506,9,C,1,2.0,1945;A196;A197;A19A,,,SBS45,SBS45,0.9994046731567996,0.9994046731567992,False
+"un artefact, K = 9",SBS18,506,9,S,1,2.0,1945;A196;A197;A19A,"[2, 7, 6]",{},SBS45,SBS45,0.9994046731567996,0.9994046731567992,False
+"un artefact, K = 9",SBS18,506,9,S,2,7.0,A196;A197,"[7, 8]",{},SBS18,SBS18,0.9703726197035396,0.4330032455962006,True
+"un artefact, K = 9",SBS18,506,9,S,3,3.0,A197,[3],{},SBS13,SBS13,0.9991352662930338,0.0685248301603911,True
+"un artefact, K = 9",SBS18,506,9,S + garde-fou,1,2.0,1945;A196;A197;A19A,"[2, 7, 6]",{},SBS45,SBS45,0.9994046731567996,0.9994046731567992,False
+"un artefact, K = 9",SBS18,506,9,S + garde-fou,2,7.0,A196;A197,"[7, 8]",{},SBS18,SBS18,0.9703726197035396,0.4330032455962006,True
+"un artefact, K = 9",SBS18,506,9,S + garde-fou,3,3.0,A197,[3],{},SBS13,SBS13,0.9991352662930338,0.0685248301603911,True
+"un artefact, K = 9",SBS18,507,9,C,1,2.0,A196;A19A,,,SBS45,SBS45,0.9994249230010211,0.9994249230010216,False
+"un artefact, K = 9",SBS18,507,9,S,1,2.0,A196;A19A,"[2, 6]",{},SBS45,SBS45,0.9994249230010211,0.9994249230010216,False
+"un artefact, K = 9",SBS18,507,9,S,2,7.0,A196;A19A,"[7, 3]",{},SBS13,SBS13,0.9972402733048762,0.0764734039717878,True
+"un artefact, K = 9",SBS18,507,9,S,3,4.0,A196;A19A,[4],{},SBS13,SBS13,0.9843276405551334,0.165339607024583,True
+"un artefact, K = 9",SBS18,507,9,S + garde-fou,1,2.0,A196;A19A,"[2, 6]",{},SBS45,SBS45,0.9994249230010211,0.9994249230010216,False
+"un artefact, K = 9",SBS18,507,9,S + garde-fou,2,7.0,A196;A19A,"[7, 3]",{},SBS13,SBS13,0.9972402733048762,0.0764734039717878,True
+"un artefact, K = 9",SBS18,507,9,S + garde-fou,3,4.0,A196;A19A,[4],{},SBS13,SBS13,0.9843276405551334,0.165339607024583,True
+"un artefact, K = 9",SBS18,508,9,C,1,4.0,A196;A19A,,,SBS45,SBS45,0.9994538257269372,0.9994538257269372,False
+"un artefact, K = 9",SBS18,508,9,S,1,4.0,A196;A19A,[4],{},SBS45,SBS45,0.9994538257269372,0.9994538257269372,False
+"un artefact, K = 9",SBS18,508,9,S,2,2.0,2323;A196;A19A,"[2, 5]",{},SBS18,SBS18,0.9483196650870418,0.321346846678591,True
+"un artefact, K = 9",SBS18,508,9,S,3,7.0,A19A,[7],{},SBS13,SBS13,0.9895004056605082,0.0948913686219112,True
+"un artefact, K = 9",SBS18,508,9,S + garde-fou,1,4.0,A196;A19A,[4],{},SBS45,SBS45,0.9994538257269372,0.9994538257269372,False
+"un artefact, K = 9",SBS18,508,9,S + garde-fou,2,2.0,2323;A196;A19A,"[2, 5]",{},SBS18,SBS18,0.9483196650870418,0.321346846678591,True
+"un artefact, K = 9",SBS18,508,9,S + garde-fou,3,7.0,A19A,[7],{},SBS13,SBS13,0.9895004056605082,0.0948913686219112,True
+"un artefact, K = 9",SBS18,509,9,C,1,8.0,A196,,,SBS45,SBS45,0.9992558005368706,0.99925580053687,False
+"un artefact, K = 9",SBS18,509,9,S,1,8.0,A196,"[8, 0, 2, 4]",{},SBS45,SBS45,0.9992558005368706,0.99925580053687,False
+"un artefact, K = 9",SBS18,509,9,S,2,2.0,A196;A197;A19A,"[2, 7, 4]",{},SBS45,SBS45,0.999187904015606,0.9991879040156058,False
+"un artefact, K = 9",SBS18,509,9,S,3,0.0,A196,[0],{},SBS13,SBS13,0.993195738328062,0.1370414933121454,True
+"un artefact, K = 9",SBS18,509,9,S + garde-fou,1,8.0,A196,"[8, 0, 2, 4]",{},SBS45,SBS45,0.9992558005368706,0.99925580053687,False
+"un artefact, K = 9",SBS18,509,9,S + garde-fou,2,2.0,A196;A197;A19A,"[2, 7, 4]",{},SBS45,SBS45,0.999187904015606,0.9991879040156058,False
+"un artefact, K = 9",SBS18,509,9,S + garde-fou,3,0.0,A196,[0],{},SBS13,SBS13,0.993195738328062,0.1370414933121454,True

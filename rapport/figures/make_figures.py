@@ -201,8 +201,47 @@ def fig_tcga_tobacco():
     plt.close(fig)
 
 
+def fig_signatures_compact():
+    """Single-column version: three reference profiles, flat panels, for a two-column paper."""
+    rows = [("SBS7a", "Ultraviolet light (SBS7a)"),
+            ("SBS4", "Tobacco smoking (SBS4)"),
+            ("SBS45", "Sequencing artefact (SBS45)")]
+    fig, axes = plt.subplots(3, 1, figsize=(3.31, 1.82), sharex=True,
+                             gridspec_kw=dict(hspace=0.75, top=0.74, bottom=0.02,
+                                              left=0.135, right=0.995))
+    for k, (ax, (sig, title)) in enumerate(zip(axes, rows)):
+        v = C[sig].values
+        ax.bar(np.arange(96), v * 100, width=0.85, color=colours_96(), linewidth=0)
+        ymax = v.max() * 100 * 1.08
+        ax.set_xlim(-0.8, 95.8); ax.set_ylim(0, ymax); ax.set_xticks([])
+        for side in ["top", "right"]:
+            ax.spines[side].set_visible(False)
+        ax.spines["left"].set_color(MUTED); ax.spines["bottom"].set_color(MUTED)
+        ax.tick_params(colors=MUTED, labelsize=5, length=1.5, pad=1)
+        ax.set_yticks([0, round(v.max() * 100)])
+        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v_, _: f"{v_:.0f}%"))
+        for i in range(1, 6):
+            ax.axvline(16 * i - 0.5, color="#e2e2e2", linewidth=0.3, zorder=0)
+        if k == 0:   # class bands and labels, once
+            for i, (c, col) in enumerate(zip(CLASSES, COLOURS)):
+                ax.add_patch(plt.Rectangle((16 * i - 0.4, ymax * 1.06), 15.8, ymax * 0.10,
+                                           color=col, clip_on=False, linewidth=0))
+                ax.text(16 * i + 7.5, ymax * 1.22, c, ha="center", va="bottom", fontsize=4.6,
+                        color=INK, fontweight="bold")
+        ax.text(0.0, 1.42 if k == 0 else 1.02, title, transform=ax.transAxes, ha="left",
+                va="bottom", fontsize=5.6, color=INK, fontweight="bold")
+    axes[2].text(1.0, 1.02, f"cosine with SBS4 = {cosine(C['SBS4'].values, C['SBS45'].values):.2f}",
+                 transform=axes[2].transAxes, ha="right", va="bottom", fontsize=5.6, color=INK,
+                 fontweight="bold")
+    fig.text(0.004, 0.45, "share of mutations", rotation=90, ha="left", va="center",
+             fontsize=5, color=MUTED)
+    fig.savefig(HERE / "fig_signatures_compact.pdf", bbox_inches="tight", pad_inches=0.015)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_simulation()
+    fig_signatures_compact()
     fig_tcga_tobacco()
     cos = fig_signatures()
     # Pieces of Figure 1. The tumour profile is an illustrative mixture, not a real tumour.

@@ -1,0 +1,54 @@
+condition,detail,remplie
+1,"SBS10a, cos_SBS1 : -0.055 ± 0.023",False
+1,"SBS10a, cos_SBS2 : -0.407 ± 0.076",False
+1,"SBS10a, cos_SBS4 : +0.010 ± 0.014",True
+1,"SBS10a, cos_SBS5 : -0.160 ± 0.044",False
+1,"SBS10a, cos_SBS7a : +0.004 ± 0.021",True
+1,"SBS10a, cos_SBS13 : -0.065 ± 0.034",True
+1,"SBS10a, cos_SBS10a : -0.000 ± 0.000",True
+1,"SBS10a, cos_SBS45 : -0.000 ± 0.001",True
+1,"SBS10a, ecart_proportions : -0.152 ± 0.058",False
+1,"SBS18, cos_SBS1 : -0.001 ± 0.000",True
+1,"SBS18, cos_SBS2 : -0.385 ± 0.090",False
+1,"SBS18, cos_SBS4 : +0.074 ± 0.028",True
+1,"SBS18, cos_SBS5 : -0.031 ± 0.026",True
+1,"SBS18, cos_SBS7a : -0.027 ± 0.026",True
+1,"SBS18, cos_SBS13 : -0.013 ± 0.003",False
+1,"SBS18, cos_SBS18 : +0.029 ± 0.081",True
+1,"SBS18, cos_SBS45 : +0.000 ± 0.000",True
+1,"SBS18, ecart_proportions : -0.037 ± 0.047",True
+2 (gain),"SBS10a, cos_SBS4 : +0.042 ± 0.028, net : False",True
+2 (gain),"SBS10a, masse_hors_plaques : +0.027 ± 0.012, net : True",True
+2,"SBS10a, erreur d'exposition : -0.026 ± 0.038",True
+2 (gain),"SBS18, cos_SBS4 : +0.081 ± 0.030, net : True",True
+2 (gain),"SBS18, masse_hors_plaques : +0.024 ± 0.012, net : False",True
+2,"SBS18, erreur d'exposition : -0.012 ± 0.042",True
+2,SBS4 ou masse améliorés nettement dans au moins un scénario,True
+3,"contrôle sans artefact, SBS10a, cos_SBS4 : -0.001 ± 0.001",True
+3,"contrôle sans artefact, SBS10a, cos_rare : +0.000 ± 0.000",True
+3,"contrôle sans artefact, SBS10a, ecart_proportions : -0.023 ± 0.023",True
+3,"contrôle sans artefact, SBS18, cos_SBS4 : +0.000 ± 0.000",True
+3,"contrôle sans artefact, SBS18, cos_rare : +0.000 ± 0.000",True
+3,"contrôle sans artefact, SBS18, ecart_proportions : +0.000 ± 0.000",True
+3,"contrôle tabac variable, SBS10a, cos_SBS4 : +0.000 ± 0.000",True
+3,"contrôle tabac variable, SBS10a, cos_rare : +0.000 ± 0.000",True
+3,"contrôle tabac variable, SBS10a, ecart_proportions : -0.031 ± 0.030",True
+3,"contrôle tabac variable, SBS18, cos_SBS4 : +0.003 ± 0.002",True
+3,"contrôle tabac variable, SBS18, cos_rare : +0.001 ± 0.001",True
+3,"contrôle tabac variable, SBS18, ecart_proportions : -0.035 ± 0.023",True
+4,"contrôle sans artefact, SBS10a : vraie cause masquée dans 10%",True
+4,"contrôle sans artefact, SBS18 : vraie cause masquée dans 0%",True
+4,"contrôle tabac variable, SBS10a : vraie cause masquée dans 50%",False
+4,"contrôle tabac variable, SBS18 : vraie cause masquée dans 20%",False
+4,"deux artefacts, K = 8, SBS10a : vraie cause masquée dans 100%",False
+4,"deux artefacts, K = 8, SBS18 : vraie cause masquée dans 100%",False
+4,"deux artefacts, K = 9, SBS10a : vraie cause masquée dans 100%",False
+4,"deux artefacts, K = 9, SBS18 : vraie cause masquée dans 90%",False
+4,"un artefact, K = 8, SBS10a : vraie cause masquée dans 100%",False
+4,"un artefact, K = 8, SBS18 : vraie cause masquée dans 100%",False
+4,"un artefact, K = 9, SBS10a : vraie cause masquée dans 100%",False
+4,"un artefact, K = 9, SBS18 : vraie cause masquée dans 100%",False
+5,"SBS10a, cos_SBS4 : +0.126 ± 0.011",True
+5,"SBS10a, seconde colonne : NON ÉVALUABLE (2 simulations où elle apparaît, moins de 3), non bloquant ; variante C : 10 sur 10",True
+5,"SBS18, cos_SBS4 : +0.100 ± 0.019",True
+5,"SBS18, seconde colonne masquée dans 3 simulations sur 6 où elle apparaît ; variante C : 10 sur 10",True
