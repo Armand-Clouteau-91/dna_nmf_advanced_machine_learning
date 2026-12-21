@@ -4,7 +4,7 @@ detecter_plaques() est la procédure du notebook 02b, detecter_plaques_queue() c
 detecter_sequentiel() celle du 04.
 
 La détection ne reçoit aucune information sur la forme de l'artefact : elle ne regarde que
-le lien entre les expositions et les plaques. Procédure décidée dans notes.md :
+le lien entre les expositions et les plaques. La procédure est la suivante :
 Kruskal-Wallis par composante, puis Mann-Whitney par plaque, avec des permutations
 stratifiées (les plaques ne sont mélangées qu'entre tumeurs du même type de cancer).
 """

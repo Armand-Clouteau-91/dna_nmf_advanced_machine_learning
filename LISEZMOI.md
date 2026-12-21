@@ -22,15 +22,12 @@ Sur Google Colab : téléverser tout le dossier dans Google Drive, monter le Dri
 | `resultats/` | Les résultats par graine des calculs longs |
 | `rapport/` | Le rapport |
 
-Le notebook 01 est livré déjà exécuté : tu peux lire les résultats sans rien lancer. Certaines de ses interprétations restent à corriger (liste dans `notes.md`).
+Le notebook 01 est livré déjà exécuté : les résultats se lisent sans rien lancer.
 
 ## Où trouver quoi
 
 | Fichier | Contenu |
 | --- | --- |
-| `CLAUDE.md` | Le contexte du projet, le plan, les pièges et les règles de travail |
-| `notes.md` | L'avancement, les décisions, les résultats vérifiés et les questions ouvertes |
 | `data/LISEZMOI.md` | Les fichiers de données, leurs variables, leur rôle et leurs sources |
+| `rapport/README.md` | Le rapport LaTeX : compilation, figures, données des figures |
 | `LISEZMOI.md` | Ce fichier : installation et organisation |
-
-Le projet claude.ai ne lit pas ces fichiers tout seul : il faut y déposer les versions à jour.
