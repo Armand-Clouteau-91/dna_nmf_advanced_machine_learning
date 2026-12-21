@@ -373,7 +373,7 @@ never-smokers, and whether the artefact component falls on the plates seen in th
 % ---- Figure 3: simulation results -----------------------------------------
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_simulation.pdf}
+\includegraphics[width=0.88\textwidth]{figures/fig_simulation.pdf}
 \caption{Four ways of handling the artefact in simulation (10 simulations per scenario, one point
 each, bar = mean). Scenario A contains an easy rare signature (\sbs{10a}), scenario B a rare signature
 close to tobacco (\sbs{18}). The mask with the true plates is an oracle, not a usable method: it shows
@@ -410,7 +410,8 @@ Over 20 simulations with a known $K$, bootstrap stability finds it every time, t
 cross-validation 11 times and the BIC never (\cref{app:K}). We therefore keep stability and
 cross-validation for the real data. One more result matters for \cref{sec:results}: when $K = 8$ is
 true, the mask at $K = 6$ recovers \sbs{4} as often as at $K = 8$ (14 of 18 against 12 of 17 runs with
-cosine $\geq 0.95$), while losing other signatures. \emph{A good tobacco signature is therefore not an
+cosine $\geq 0.95$; denominators are the runs where detection selected
+the artefact, as on real tumours), while losing other signatures. \emph{A good tobacco signature is therefore not an
 argument for a value of $K$.}
 
 % ===========================================================================
@@ -440,7 +441,8 @@ Mask      & 6 & 0.974 & \textbf{0.984} & 0.990 & 0.999 & $-$0.001 \\
 \bottomrule
 \end{tabular}
 \caption{The three variants on real tumours. Cosine: best-matching column of the lowest-loss solution;
-$^\dagger$this column is closer to \sbs{45} than to \sbs{4}. Stab.: stability of the least stable
+$^\dagger$this column is closer to \sbs{45} than to \sbs{4}. For the mask at $K = 7$ it is the free
+artefact-like column (0.791), not the tobacco piece of \cref{fig:tobacco} (0.757). Stab.: stability of the least stable
 component across initialisations. $\Delta$AUC: change in smoking AUC compared with total mutations +
 histology.}
 \label{tab:tcga}
@@ -457,13 +459,15 @@ Simple baselines already find ultraviolet light: the average melanoma profile is
 \sbs{40a} (0.83 and 0.85). NMF recovers \sbs{7a} at 0.974 in every fit (\cref{tab:tcga}) and, in the free
 and masked variants, APOBEC as a single column (0.987--0.988 with a mix of \sbs{2} and \sbs{13}). At all
 three $K$ the detection selects the \sbs{45}-like component (cosine 0.99, 0.99, 0.94), never tobacco or
-ultraviolet light, and always selects plates A196, A197 and A19A. This is a consistency check rather
-than independent evidence, since we first noticed these plates through their similarity to \sbs{45}.
+ultraviolet light, and the plates it opens always include A196, A197 and A19A (plus 1632 and 1945 at
+$K = 6$ and 7, 1945 and 2063 at $K = 8$). This is a consistency check
+rather than independent evidence, since we first noticed these plates through their similarity to
+\sbs{45}.
 
 % ---- Figure 4: the tobacco signature on real tumours -----------------------
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.80\textwidth]{figures/fig_tcga_tobacco.pdf}
+\includegraphics[width=0.76\textwidth]{figures/fig_tcga_tobacco.pdf}
 \caption{Tobacco in the masked variant on real tumours (lowest-loss solutions). Left: the COSMIC
 signature and the column found at $K = 6$. Right: at $K = 7$, part of the C$>$A block moves to a second,
 unmasked column that looks like the artefact. Same vertical scale.}
@@ -631,7 +635,7 @@ shares rather than raw exposures matters: in cohorts with no artefact, tests on 
 
 \section{Choosing \texorpdfstring{$K$}{K}}
 \label{app:K}
-Over 20 simulations where the true $K$ is known (8 with the artefact, 7 without, 10 of each):
+Over 20 simulations where the true $K$ is known ($K = 8$ with the artefact, $K = 7$ without, 10 of each):
 
 \begin{center}\footnotesize
 \begin{tabular}{@{}lcc@{}}
@@ -650,7 +654,7 @@ Bayesian information criterion & 0 of 20 & $-1.80$ \\
 components, probably because the number of free parameters, $K(95+n)$, grows with the number of tumours,
 which is outside the setting where the criterion is justified; we report it but do not use it. The
 elbow depends on the grid of $K$ (4 on a grid of 2--12, 7 on 5--11), so it is only a naive reference. On
-real tumours, cross-validation gives $K = 6$, with $K = 5$ almost tied (0.6280 against 0.6296), while
+real tumours, cross-validation gives $K = 6$, with $K = 5$ almost tied (mean Kullback--Leibler divergence per hidden entry, 0.6280 against 0.6296), while
 bootstrap stability gives $K = 8$; this is why the main text compares $K = 6$, 7 and 8. As a sensitivity
 check, $K = 5$ merges \sbs{6} with the flat component (\sbs{6} falls from 0.962 to 0.838) and leaves
 tobacco, ultraviolet light and APOBEC almost unchanged.
